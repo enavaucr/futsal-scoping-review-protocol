@@ -1,0 +1,8 @@
+category,observed_in_300,observed_pct,projected_3125,margin_95_ci,ci_low,ci_high
+Confirmed Include (All),154,51.3,1632.8,159.8,1473,1793
+Confirmed Include — Full-Text (FT-*),68,22.7,699.1,135.6,564,835
+Confirmed Include — Futsal Full-Text (FT-futsal),27,9.0,285.3,84.6,201,370
+Confirmed Include — Abstract-Only (ABS-other),86,28.7,933.8,135.0,799,1069
+Maybe (Pending Adjudication),56,18.7,576.1,130.0,446,706
+Maybe — Full-Text Routes (FT-*),27,9.0,275.8,89.7,186,366
+Excluded,90,30.0,916.1,146.5,770,1063

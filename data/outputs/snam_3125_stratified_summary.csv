@@ -1,0 +1,5 @@
+stratum_key,stratum_label,n_records,raw_density,strong_tie_threshold,strong_tie_edges,strong_tie_density,fiedler_lambda2,cv_track_calib_n,cv_track_calib_pct,xg_action_val_n,xg_action_val_pct,notational_tactical_pct,top3_hubs
+Futsal,Futsal (Block A + Pilot),877,0.571,9,16,0.152,0.6031,22,2.5,1,0.1,49.4,Tactical / Collective; Load / Wearables; Notational / KPIs
+Indoor_Court,Indoor Court (BB / HB / VB),910,0.905,9,54,0.514,0.8743,356,39.1,10,1.1,47.0,Tactical / Collective; Video / Multi-Cam; Deep Learning / CNN
+Football,Association Football,1098,0.952,11,72,0.686,0.7542,394,35.9,188,17.1,54.1,Tactical / Collective; Video / Multi-Cam; Deep Learning / CNN
+All_3125,"Full Candidate Corpus (All 3,125)",3125,0.99,31,63,0.6,0.7878,820,26.2,201,6.4,49.5,Tactical / Collective; Video / Multi-Cam; Deep Learning / CNN

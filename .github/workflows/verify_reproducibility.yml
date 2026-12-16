@@ -1,0 +1,76 @@
+name: Verify PRISMA-ScR Reproducibility
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify core data integrity (3,125 master records, 300 decided & 23 nodal papers)
+        run: |
+          python -c "
+          import pandas as pd
+          master = pd.read_csv('data/screening_corpus_master_3125.csv')
+          nodal = pd.read_csv('data/nodal_papers_corpus.csv')
+          decided = master['Consolidated_Decision'].notna().sum()
+          assert len(master) == 3125, f'Expected 3125 master rows, got {len(master)}'
+          assert decided >= 300, f'Expected >=300 decided rows, got {decided}'
+          assert len(nodal) == 23, f'Expected 23 nodal papers, got {len(nodal)}'
+          print(f'Data integrity verified: {len(master)} master rows ({decided} decided), {len(nodal)} nodal papers.')
+          "
+
+      - name: Run PRISMA screening consolidation audit
+        run: python scripts/consolidate_screening_prisma.py
+
+      - name: Run 300-record pilot & extended screening audit
+        run: python scripts/evaluate_pilot_agreement.py
+
+      - name: Run v4.1 bibliometric, Tier-1 SNAM, Pilot & Nodal Evidence-Gap Map pipeline
+        run: python scripts/run_bibliometric_pipeline.py
+
+      - name: Verify all 7 publication-grade v4.1 figures and key outputs exist
+        run: |
+          python -c "
+          from pathlib import Path
+          required = [
+              'figures/fig_search_corpus_audit.pdf',
+              'figures/fig_corpus_bibliometrics_3125.pdf',
+              'figures/fig_pilot_screening_300.pdf',
+              'figures/fig_nodal_evidence_gap_matrix.pdf',
+              'figures/fig_snam_stratified_networks.pdf',
+              'figures/fig_fiedler_seriated_heatmap.pdf',
+              'figures/fig_nodal_bibliometrics.pdf',
+              'data/outputs/pipeline_summary.json',
+              'data/outputs/nodal_pipeline_evidence_gap_matrix.csv',
+              'data/outputs/nodal_rq_coverage_summary.csv',
+              'data/outputs/snam_3125_stratified_summary.csv',
+              'data/outputs/pilot_agreement_summary.json',
+              'data/outputs/pilot_300_screening_summary.csv',
+              'data/outputs/pilot_maybe_boundary_themes.csv',
+              'data/outputs/pilot_corpus_projections_3125.csv',
+              'data/outputs/pilot_maybe_adjudication_queue.xlsx',
+              'data/outputs/prisma_screening_progress.json',
+          ]
+          missing = [p for p in required if not Path(p).exists()]
+          assert not missing, f'Missing expected outputs: {missing}'
+          print(f'All {len(required)} required v4.1 outputs verified.')
+          "

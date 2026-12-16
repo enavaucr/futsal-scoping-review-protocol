@@ -1,0 +1,116 @@
+{
+  "pipeline_version": "4.1",
+  "scope": "PRISMA-ScR bibliometrics (N=3,125), 300-record pilot/initial screening audit, Two-Tier PRISMA-aligned SNAM, and Nodal Evidence & Gap Map (N=23)",
+  "corpus_3125": {
+    "total_records": 3125,
+    "year_min": 2010,
+    "year_max": 2027,
+    "early_access_2027_n": 2,
+    "growth_2010_to_2025_ratio": 7.72,
+    "published_2021_2027_pct": 63.5,
+    "type_counts": {
+      "Journal article": 1849,
+      "Conference paper": 1276
+    },
+    "language_counts": {
+      "English": 2829,
+      "Unspecified": 186,
+      "Portuguese": 74,
+      "Spanish": 36
+    },
+    "sport_strata_counts": {
+      "Football": 1098,
+      "Indoor_Court": 910,
+      "Futsal": 877,
+      "Other_Multi": 240
+    },
+    "db_present": {
+      "Scopus": 2276,
+      "Web of Science": 1676,
+      "IEEE Xplore": 925,
+      "SPORTDiscus": 611
+    },
+    "db_exclusive": {
+      "Scopus": 530,
+      "Web of Science": 210,
+      "IEEE Xplore": 389,
+      "SPORTDiscus": 186
+    },
+    "multi_database_records": 1810,
+    "metadata_corrections_n": 223,
+    "unique_venues_normalized": 1386,
+    "top_venue": {
+      "name": "Revista Brasileira de Futsal e Futebol",
+      "records": 131
+    }
+  },
+  "pilot_300_screened_n": 300,
+  "pilot_300_summary_status": "PILOT_100_AND_EXTENDED_200_CONSOLIDATED_COMPLETED",
+  "nodal_papers_n": 23,
+  "nodal_in_3125_pool": 19,
+  "snam_3125_seriation_order": [
+    "Obj. Detection / YOLO",
+    "Video / Multi-Cam",
+    "Multi-Obj. Tracking",
+    "Calibration / Homog.",
+    "Pressure / Occlusion",
+    "Deep Learning / CNN",
+    "Action / Event Recog.",
+    "Pose & Kinematics",
+    "Tactical / Collective",
+    "Pass / Social Netw.",
+    "Load / Wearables",
+    "GK / 5v4 / Set Pieces",
+    "ML / Stat. & XAI",
+    "Notational / KPIs",
+    "xG / Action Value"
+  ],
+  "nodal_evidence_gap_map": {
+    "mean_stages_per_paper": 2.43,
+    "max_stages_per_paper": 5,
+    "cv_to_metrics_bridge_n": 2,
+    "cv_to_metrics_bridge_futsal_n": 1,
+    "full_end_to_end_n": 0,
+    "futsal_xg_nodal_n": 0,
+    "football_xg_nodal_n": 5,
+    "futsal_rq5_open_xai_n": 0,
+    "transferable_rq5_open_xai_n": 9,
+    "stage_totals": {
+      "1. Video Acquis.": {
+        "futsal": 2,
+        "transferable": 2,
+        "total": 4
+      },
+      "2. Calib. / Homog.": {
+        "futsal": 1,
+        "transferable": 4,
+        "total": 5
+      },
+      "3. Object Detection": {
+        "futsal": 2,
+        "transferable": 4,
+        "total": 6
+      },
+      "4. Multi-Obj. Tracking": {
+        "futsal": 2,
+        "transferable": 5,
+        "total": 7
+      },
+      "5. Events & Taxonomy": {
+        "futsal": 7,
+        "transferable": 6,
+        "total": 13
+      },
+      "6. Metrics / KPIs / xG": {
+        "futsal": 7,
+        "transferable": 6,
+        "total": 13
+      },
+      "7. Coach Out. & XAI": {
+        "futsal": 2,
+        "transferable": 6,
+        "total": 8
+      }
+    }
+  }
+}

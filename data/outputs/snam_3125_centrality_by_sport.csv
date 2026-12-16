@@ -1,0 +1,61 @@
+stratum,method,layer,doc_count,doc_share_pct,degree_weighted,eigenvector,closeness,betweenness,fiedler_coord,rank_degree_weighted,rank_eigenvector,rank_closeness,rank_betweenness,mean_rank
+Futsal,Obj. Detection / YOLO,Vision_CV,9,1.03,18,0.0233,2.2496,0.0,0.5304,11.0,12.0,11.0,6.0,10.0
+Futsal,Multi-Obj. Tracking,Vision_CV,12,1.37,28,0.065,2.788,0.0,0.2682,9.0,9.0,9.0,6.0,8.25
+Futsal,Pose & Kinematics,Vision_CV,58,6.61,60,0.1412,3.0928,0.022,0.1409,5.0,6.0,7.0,4.0,5.5
+Futsal,Calibration / Homog.,Vision_CV,4,0.46,8,0.0139,1.329,0.0,0.2095,13.0,13.0,13.0,6.0,11.25
+Futsal,Video / Multi-Cam,Vision_CV,35,3.99,59,0.1257,3.3112,0.3297,0.4282,6.0,7.0,5.0,2.0,5.0
+Futsal,Deep Learning / CNN,Vision_CV,10,1.14,20,0.0278,2.0077,0.011,0.4611,10.0,11.0,12.0,5.0,9.5
+Futsal,Action / Event Recog.,Vision_CV,1,0.11,2,0.0031,0.8475,0.0,0.1638,14.0,15.0,14.0,6.0,12.25
+Futsal,Notational / KPIs,Tactics_Analytics,156,17.79,157,0.4522,3.5432,0.0,-0.2021,2.0,2.0,4.0,6.0,3.5
+Futsal,Tactical / Collective,Tactics_Analytics,335,38.2,257,0.5945,3.7427,0.7033,-0.1673,1.0,1.0,1.0,1.0,1.0
+Futsal,Pass / Social Netw.,Tactics_Analytics,10,1.14,10,0.0377,2.501,0.0,-0.0928,12.0,10.0,10.0,6.0,9.5
+Futsal,xG / Action Value,Tactics_Analytics,1,0.11,2,0.0053,0.8392,0.0,-0.0544,14.0,14.0,15.0,6.0,12.25
+Futsal,GK / 5v4 / Set Pieces,Tactics_Analytics,152,17.33,144,0.4282,3.5478,0.0,-0.1876,4.0,3.0,3.0,6.0,4.0
+Futsal,Pressure / Occlusion,Tactics_Analytics,21,2.39,32,0.0922,2.8441,0.0,-0.0497,8.0,8.0,8.0,6.0,7.5
+Futsal,Load / Wearables,Tactics_Analytics,158,18.02,146,0.42,3.6248,0.2088,-0.1351,3.0,4.0,2.0,3.0,3.0
+Futsal,ML / Stat. & XAI,Tactics_Analytics,41,4.68,59,0.1759,3.1519,0.0,-0.1545,6.0,5.0,6.0,6.0,5.75
+Indoor_Court,Obj. Detection / YOLO,Vision_CV,196,21.54,494,0.2648,20.6537,0.0,-0.36,5.0,5.0,5.0,4.0,4.75
+Indoor_Court,Multi-Obj. Tracking,Vision_CV,190,20.88,429,0.212,19.8421,0.0,-0.3238,7.0,7.0,7.0,4.0,6.25
+Indoor_Court,Pose & Kinematics,Vision_CV,161,17.69,441,0.2364,19.9276,0.0,0.1765,6.0,6.0,6.0,4.0,5.5
+Indoor_Court,Calibration / Homog.,Vision_CV,40,4.4,99,0.0553,12.7985,0.0,-0.2822,12.0,12.0,12.0,4.0,10.0
+Indoor_Court,Video / Multi-Cam,Vision_CV,408,44.84,962,0.4576,24.0028,0.2637,-0.0983,2.0,2.0,2.0,2.0,2.0
+Indoor_Court,Deep Learning / CNN,Vision_CV,377,41.43,918,0.4543,23.2134,0.022,0.1251,3.0,3.0,3.0,3.0,3.0
+Indoor_Court,Action / Event Recog.,Vision_CV,241,26.48,561,0.3102,21.1348,0.0,0.2986,4.0,4.0,4.0,4.0,4.0
+Indoor_Court,Notational / KPIs,Tactics_Analytics,45,4.95,111,0.0578,12.8267,0.0,-0.0417,11.0,11.0,11.0,4.0,9.25
+Indoor_Court,Tactical / Collective,Tactics_Analytics,408,44.84,987,0.4652,24.4983,0.5604,0.0003,1.0,1.0,1.0,1.0,1.0
+Indoor_Court,Pass / Social Netw.,Tactics_Analytics,15,1.65,44,0.0234,7.985,0.0,-0.1229,14.0,14.0,14.0,4.0,11.5
+Indoor_Court,xG / Action Value,Tactics_Analytics,10,1.1,21,0.0096,4.4144,0.0,0.2061,15.0,15.0,15.0,4.0,12.25
+Indoor_Court,GK / 5v4 / Set Pieces,Tactics_Analytics,20,2.2,54,0.0285,8.4003,0.0,-0.0013,13.0,13.0,13.0,4.0,10.75
+Indoor_Court,Pressure / Occlusion,Tactics_Analytics,114,12.53,359,0.1895,18.8268,0.0,-0.4065,9.0,9.0,9.0,4.0,7.75
+Indoor_Court,Load / Wearables,Tactics_Analytics,101,11.1,241,0.1221,16.4147,0.0,0.3955,10.0,10.0,10.0,4.0,8.5
+Indoor_Court,ML / Stat. & XAI,Tactics_Analytics,155,17.03,389,0.2049,19.1236,0.0,0.399,8.0,8.0,8.0,4.0,7.0
+Football,Obj. Detection / YOLO,Vision_CV,225,20.49,659,0.2949,39.494,0.0,0.2887,4.0,4.0,5.0,3.0,4.0
+Football,Multi-Obj. Tracking,Vision_CV,226,20.58,638,0.2809,39.5876,0.0,0.2555,5.0,5.0,4.0,3.0,4.25
+Football,Pose & Kinematics,Vision_CV,84,7.65,240,0.1026,25.9691,0.0,0.0699,12.0,13.0,12.0,3.0,10.0
+Football,Calibration / Homog.,Vision_CV,82,7.47,224,0.1037,28.3471,0.0,0.2176,13.0,12.0,11.0,3.0,9.75
+Football,Video / Multi-Cam,Vision_CV,499,45.45,1259,0.488,49.2609,0.3846,0.2569,2.0,1.0,2.0,2.0,1.75
+Football,Deep Learning / CNN,Vision_CV,358,32.6,910,0.3904,43.2713,0.0,0.0841,3.0,3.0,3.0,3.0,3.0
+Football,Action / Event Recog.,Vision_CV,220,20.04,524,0.2587,38.9824,0.0,0.1296,6.0,6.0,6.0,3.0,5.25
+Football,Notational / KPIs,Tactics_Analytics,146,13.3,390,0.1497,32.9803,0.0,-0.3555,9.0,9.0,9.0,3.0,7.5
+Football,Tactical / Collective,Tactics_Analytics,535,48.72,1287,0.4788,50.204,0.5824,-0.1043,1.0,2.0,1.0,1.0,1.25
+Football,Pass / Social Netw.,Tactics_Analytics,13,1.18,32,0.0132,9.5846,0.0,-0.2019,15.0,15.0,15.0,3.0,12.0
+Football,xG / Action Value,Tactics_Analytics,188,17.12,312,0.1156,33.0237,0.0,-0.5827,10.0,10.0,8.0,3.0,7.75
+Football,GK / 5v4 / Set Pieces,Tactics_Analytics,105,9.56,273,0.1087,24.7375,0.0,-0.2,11.0,11.0,13.0,3.0,9.5
+Football,Pressure / Occlusion,Tactics_Analytics,130,11.84,406,0.1772,31.845,0.0,0.0875,8.0,8.0,10.0,3.0,7.25
+Football,Load / Wearables,Tactics_Analytics,51,4.64,139,0.0564,17.9749,0.0,-0.0542,14.0,14.0,14.0,3.0,11.25
+Football,ML / Stat. & XAI,Tactics_Analytics,203,18.49,505,0.2093,36.3129,0.0,-0.3756,7.0,7.0,7.0,3.0,6.0
+All_3125,Obj. Detection / YOLO,Vision_CV,460,14.72,1218,0.2752,86.093,0.0,-0.296,4.0,5.0,5.0,3.0,4.25
+All_3125,Multi-Obj. Tracking,Vision_CV,443,14.18,1125,0.2446,84.6493,0.0,-0.2165,6.0,6.0,6.0,3.0,5.25
+All_3125,Pose & Kinematics,Vision_CV,322,10.3,785,0.1719,69.2115,0.0,-0.0581,9.0,9.0,10.0,3.0,7.75
+All_3125,Calibration / Homog.,Vision_CV,132,4.22,341,0.0793,52.5752,0.0,-0.1934,13.0,13.0,14.0,3.0,10.75
+All_3125,Video / Multi-Cam,Vision_CV,1013,32.42,2394,0.4723,112.0171,0.2308,-0.2384,2.0,2.0,2.0,2.0,2.0
+All_3125,Deep Learning / CNN,Vision_CV,818,26.18,1964,0.4187,101.7856,0.0,-0.1332,3.0,3.0,3.0,3.0,3.0
+All_3125,Action / Event Recog.,Vision_CV,510,16.32,1158,0.2793,87.5896,0.0,-0.1102,5.0,4.0,4.0,3.0,4.0
+All_3125,Notational / KPIs,Tactics_Analytics,349,11.17,661,0.1271,72.0162,0.0,0.4308,10.0,10.0,8.0,3.0,7.75
+All_3125,Tactical / Collective,Tactics_Analytics,1367,43.74,2650,0.4822,118.7143,0.6593,0.1139,1.0,1.0,1.0,1.0,1.0
+All_3125,Pass / Social Netw.,Tactics_Analytics,38,1.22,86,0.019,24.726,0.0,0.1273,15.0,15.0,15.0,3.0,12.0
+All_3125,xG / Action Value,Tactics_Analytics,201,6.43,338,0.0631,53.8821,0.0,0.5192,14.0,14.0,13.0,3.0,11.0
+All_3125,GK / 5v4 / Set Pieces,Tactics_Analytics,280,8.96,479,0.0976,60.613,0.0,0.3037,12.0,12.0,12.0,3.0,9.75
+All_3125,Pressure / Occlusion,Tactics_Analytics,287,9.18,840,0.184,72.0019,0.0,-0.1593,8.0,8.0,9.0,3.0,7.0
+All_3125,Load / Wearables,Tactics_Analytics,325,10.4,550,0.1131,65.5681,0.0,0.1934,11.0,11.0,11.0,3.0,9.0
+All_3125,ML / Stat. & XAI,Tactics_Analytics,420,13.44,989,0.2074,78.4821,0.0,0.3143,7.0,7.0,7.0,3.0,6.0

@@ -1,0 +1,14 @@
+dimension,category,futsal_n,futsal_pct,transferable_n,transferable_pct,total_n,total_pct
+1. Video Acquis.,Pipeline_Stage,2,20.0,2,15.4,4,17.4
+2. Calib. / Homog.,Pipeline_Stage,1,10.0,4,30.8,5,21.7
+3. Object Detection,Pipeline_Stage,2,20.0,4,30.8,6,26.1
+4. Multi-Obj. Tracking,Pipeline_Stage,2,20.0,5,38.5,7,30.4
+5. Events & Taxonomy,Pipeline_Stage,7,70.0,6,46.2,13,56.5
+6. Metrics / KPIs / xG,Pipeline_Stage,7,70.0,6,46.2,13,56.5
+7. Coach Out. & XAI,Pipeline_Stage,2,20.0,6,46.2,8,34.8
+RQ1: Visual Classes / GK,PRISMA_RQ_Gap,5,50.0,7,53.8,12,52.2
+RQ2: Calib. & Tracking,PRISMA_RQ_Gap,2,20.0,7,53.8,9,39.1
+RQ3: Events & Futsal Rules,PRISMA_RQ_Gap,10,100.0,11,84.6,21,91.3
+RQ4: xG / Shot Occlusion,PRISMA_RQ_Gap,0,0.0,7,53.8,7,30.4
+RQ5: XAI / Open Data / Code,PRISMA_RQ_Gap,0,0.0,9,69.2,9,39.1
+Full End-to-End (CV→xG→XAI),PRISMA_RQ_Gap,0,0.0,0,0.0,0,0.0

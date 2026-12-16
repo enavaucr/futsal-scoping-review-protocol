@@ -1,0 +1,5 @@
+database,fields_mode,block_a_futsal,block_b_indoor_cv,block_c_football_cv,block_d_xg_vaep,exported_total,unique_post_dedup,search_date
+Scopus,TITLE-ABS-KEY (combined query),535,809,746,229,2289,531,2026-11-17
+Web of Science Core Collection,Topic TS (combined query),544,504,471,190,1693,227,2026-11-12
+IEEE Xplore,Title/Abstract/Index (per-block export),21,565,322,46,954,389,2026-11-12
+SPORTDiscus with Full Text,Field-coded sport + default fields (per-block export),475,42,42,76,635,192,2026-11-17

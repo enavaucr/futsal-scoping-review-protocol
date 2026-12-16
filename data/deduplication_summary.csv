@@ -1,0 +1,12 @@
+stage,category,rule_or_reason,count,remaining_after_step
+Identification,Database exports,Total records exported across 4 databases,5571,5571
+Pre-screening removal,Out-of-scope record types,IEEE book chapters (5) and SPORTDiscus trade items (3),8,5563
+Deduplication,Exact DOI match,Shared DOI across databases,1825,3738
+Deduplication,Title and year match,Exact normalized title with year diff <= 1,509,3229
+Deduplication,Near-identical title,Title similarity >= 95% with matching author/venue,11,3218
+Deduplication,ISSN cross-language rule,Shared ISSN + year + first page + author surname,70,3148
+Deduplication,Multilingual manual audit,Spanish/Portuguese vs English title missing page numbers,6,3142
+Pre-screening removal,Retracted publications,Flagged in OpenAlex and confirmed in Crossref (2026-11-24),17,3125
+Screening workload,Pilot calibration,Random calibration sample (both reviewers; target kappa >= 0.60),100,3025
+Screening workload,Dual-screened futsal pool,Block A futsal term match (both reviewers independently),845,2180
+Screening workload,Single-screened transferable pool,Other sports split at random (seed 20261125; 1090 per reviewer),2180,0

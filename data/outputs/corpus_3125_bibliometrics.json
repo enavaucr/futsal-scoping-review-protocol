@@ -1,0 +1,43 @@
+{
+  "total_records": 3125,
+  "year_min": 2010,
+  "year_max": 2027,
+  "early_access_2027_n": 2,
+  "growth_2010_to_2025_ratio": 7.72,
+  "published_2021_2027_pct": 63.5,
+  "type_counts": {
+    "Journal article": 1849,
+    "Conference paper": 1276
+  },
+  "language_counts": {
+    "English": 2829,
+    "Unspecified": 186,
+    "Portuguese": 74,
+    "Spanish": 36
+  },
+  "sport_strata_counts": {
+    "Football": 1098,
+    "Indoor_Court": 910,
+    "Futsal": 877,
+    "Other_Multi": 240
+  },
+  "db_present": {
+    "Scopus": 2276,
+    "Web of Science": 1676,
+    "IEEE Xplore": 925,
+    "SPORTDiscus": 611
+  },
+  "db_exclusive": {
+    "Scopus": 530,
+    "Web of Science": 210,
+    "IEEE Xplore": 389,
+    "SPORTDiscus": 186
+  },
+  "multi_database_records": 1810,
+  "metadata_corrections_n": 223,
+  "unique_venues_normalized": 1386,
+  "top_venue": {
+    "name": "Revista Brasileira de Futsal e Futebol",
+    "records": 131
+  }
+}

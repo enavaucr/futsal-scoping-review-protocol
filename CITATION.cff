@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "Artificial Intelligence-Based Video Analysis for Performance Assessment in Futsal: A PRISMA-ScR Protocol and Scoping Review"
+message: "If you use this PRISMA-ScR protocol, blinded screening infrastructure, nodal corpus, or bibliometric/SNAM analysis notebook, please cite this repository."
+type: software
+authors:
+  - family-names: "Salazar-Chaves"
+    given-names: "Jorge Luis"
+    affiliation: "Sede de Occidente, Universidad de Costa Rica"
+  - family-names: "Arias-Navarro"
+    given-names: "Eduardo"
+    affiliation: "Sede de Occidente, Universidad de Costa Rica"
+  - family-names: "Rojas-Solórzano"
+    given-names: "Tomás"
+    affiliation: "Sede de Occidente, Universidad de Costa Rica"
+  - family-names: "Gamboa-Carballo"
+    given-names: "Yoselin"
+    affiliation: "Sede de Occidente, Universidad de Costa Rica"
+  - family-names: "Soto-Bustamante"
+    given-names: "Mariana"
+    affiliation: "Sede de Occidente, Universidad de Costa Rica"
+keywords:
+  - futsal
+  - PRISMA-ScR
+  - PRISMA-S
+  - computer vision
+  - expected goals
+  - social network analysis
+  - evidence and gap map
+  - sports analytics
+repository-code: "https://github.com/enavaucr/futsal-scoping-review-protocol"
+version: "4.1.0"
+date-released: "2026-12-16"
+license: "MIT"

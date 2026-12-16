@@ -1,0 +1,48 @@
+{
+  "total_records_screened_pool": 3125,
+  "screened_to_date_n": 300,
+  "screened_to_date_pct": 9.6,
+  "pending_count": 2825,
+  "assignment_breakdown": {
+    "Other_Single_Mariana": 1090,
+    "Other_Single_Yoselin": 1090,
+    "Futsal_BlockA_Dual_M_Y": 845,
+    "Pilot_Dual_M_Y": 100
+  },
+  "consolidated_status_breakdown": {
+    "Pending": 2825,
+    "Include": 154,
+    "Exclude": 90,
+    "Maybe": 56
+  },
+  "included_fulltext_n": 68,
+  "included_abstract_other_n": 86,
+  "included_routes_breakdown": {
+    "ABS-other": 86,
+    "FT-futsal": 27,
+    "FT-d-indoor-CV": 22,
+    "FT-b-dataset": 9,
+    "FT-c-xG": 7,
+    "FT-a-review": 3
+  },
+  "maybe_routes_breakdown": {
+    "ABS-other": 29,
+    "FT-futsal": 19,
+    "FT-d-indoor-CV": 4,
+    "FT-b-dataset": 4
+  },
+  "excluded_reasons_breakdown": {
+    "No performance-analysis method": 53,
+    "Not a team sport": 36,
+    "Wrong study type": 1
+  },
+  "pilot_100_completed_n": 100,
+  "extended_screening_completed_n": 200,
+  "futsal_dual_blinded_agreement": {
+    "n": 0,
+    "pct_agreement": null,
+    "kappa": null,
+    "pabak": null
+  },
+  "conflicts_needing_consensus": 0
+}

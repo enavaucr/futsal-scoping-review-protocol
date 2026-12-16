@@ -1,0 +1,7 @@
+indicator,applicable_n,yes_n,yes_pct,partial_n,partial_pct,no_n,no_pct,na_review_n
+Dataset Available,20,8,40.0,2,10.0,10,50.0,3
+Code Available,20,3,15.0,4,20.0,13,65.0,3
+Annotation Protocol Clear,20,16,80.0,4,20.0,0,0.0,3
+Unseen-Data Validation,19,10,52.6,0,0.0,9,47.4,4
+Uncertainty / Error Reported,23,16,69.6,0,0.0,7,30.4,0
+Open Access Full Text,23,19,82.6,0,0.0,4,17.4,0

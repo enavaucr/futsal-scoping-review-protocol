@@ -1,0 +1,587 @@
+% main_v4_es.tex -- Manuscrito en español con diseño editorial de artículo científico (Versión 4.1)
+% Integra el piloto completado de 100 registros + ola inicial de 200 registros (300/3,125)
+% de "Futsal screening – Mariana y Yoselyn completo.xlsx", auditoría PRISMA-S de 3,125 registros,
+% SNAM de dos niveles alineado con PRISMA (Watson et al., 2021), Mapa de Evidencia y Brechas
+% del corpus nodal (N = 23), auditoría de reproducibilidad y Material suplementario (Apéndice B).
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,left=2.15cm,right=2.15cm,top=2.35cm,bottom=2.3cm,headsep=0.55cm,headheight=16pt]{geometry}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,babel}
+\usepackage[font=small,labelfont={bf,color=navy},labelsep=period]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage{fancyhdr}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\def\UrlBreaks{\do\/\do\_\do\-\do\.}
+
+% --- Paleta editorial académica refinada ---
+\definecolor{navy}{HTML}{16324F}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{tint}{HTML}{F2F6FA}
+\definecolor{rulegray}{HTML}{CBD5E0}
+\definecolor{accentteal}{HTML}{167A70}
+
+% --- Tipografía y ritmo clásico de artículo científico ---
+\linespread{1.05}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.14}
+\setlist{itemsep=1.5pt,topsep=3pt,leftmargin=1.6em}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.65em}{}[\vspace{2pt}{\color{rulegray}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\normalsize\bfseries\color{navy!90!black}}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+% --- Encabezados y pies de página editoriales ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Salazar-Chaves et~al. (2026)}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{An\'alisis de video con IA en futsal: PRISMA-ScR y tamizaje piloto}}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\color{slate}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% --- Encabezado editorial de revista ---
+\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+{\small\bfseries\color{navy}International Journal of Computer Science in Sport} & {\small\color{slate}Revisi\'on de Alcance Original y Estudio Metodol\'ogico} \\
+{\footnotesize\color{slate}Volumen XX, N\'umero X (2026) $\cdot$ \url{http://iacss.org/index.php?id=30}} & {\footnotesize\color{slate}Proyecto UCR Pry01-135-2026 $\cdot$ Preprint de Ciencia Abierta} \\
+\end{tabular*}
+
+\vspace{4pt}
+{\color{navy}\hrule height 1.1pt}
+\vspace{14pt}
+
+% --- Título y bloque de autores ---
+{\noindent\LARGE\bfseries\color{navy}\raggedright An\'alisis de Video Basado en Inteligencia Artificial para la Evaluaci\'on del Rendimiento en Futsal: Revisi\'on de Alcance PRISMA-ScR, Auditor\'ia de Redes y An\'alisis del Tamizaje Piloto de 300 Registros\par}
+
+\vspace{10pt}
+\noindent{\normalsize\bfseries Jorge Luis Salazar-Chaves\textsuperscript{1}, Eduardo Arias-Navarro\textsuperscript{1}, Tom\'as Rojas-Sol\'orzano\textsuperscript{1}, Yoselin Gamboa-Carballo\textsuperscript{1} y Mariana Soto-Bustamante\textsuperscript{1}\par}
+\vspace{3pt}
+\noindent{\small\color{slate}\textsuperscript{1}Sede Regional de Occidente, Universidad de Costa Rica, San Ram\'on, Alajuela, Costa Rica\\
+\textit{Correspondencia institucional:} Coordinaci\'on de Investigaci\'on, Sede de Occidente, Universidad de Costa Rica, San Ram\'on, Costa Rica (Proyecto Pry01-135-2026; repositorio: \url{https://github.com/enavaucr/futsal-scoping-review-protocol}).\par}
+
+\vspace{11pt}
+
+% --- Resumen estructurado estilo revista ---
+\noindent
+\setlength{\fboxsep}{0pt}%
+\begin{tabular}{!{\color{navy}\vrule width 2.6pt}>{\columncolor{tint}}p{\dimexpr\linewidth-14.6pt\relax}}
+\vspace{2pt}
+\hspace{8pt}\parbox{\dimexpr\linewidth-30pt\relax}{%
+{\normalsize\bfseries\color{navy}Resumen}\vspace{4pt}\par
+\small
+\textbf{Antecedentes:} El futsal impone restricciones espaciales, temporales y reglamentarias propias ---una cancha cubierta de $40\times 20\text{ m}$, porter\'ia de $3.0\times 2.0\text{ m}$, alta densidad de jugadores, participaci\'on ofensiva activa del portero, dos mitades de 20 minutos a reloj efectivo, sextas faltas acumuladas sin barrera y juego 5v4 con portero-jugador--- que impiden trasladar de forma acr\'itica la anal\'itica del f\'utbol asociaci\'on. Se requiere una s\'intesis de alcance rigurosa antes de dise\~nar canalizaciones de visi\'on por computador y goles esperados (xG) para el futsal universitario.\par\vspace{3pt}
+\textbf{M\'etodos:} Siguiendo PRISMA-ScR, PRISMA-S y PRISMA 2020, se consultaron Scopus, Web of Science Core Collection, SPORTDiscus with Full Text e IEEE Xplore del 12 al 17 de noviembre de 2026 en cuatro bloques interdisciplinarios (rendimiento en futsal, visi\'on en deportes bajo techo, visi\'on en f\'utbol y modelos xG/valoraci\'on de acciones). La deduplicaci\'on y auditor\'ia de retractaciones consolidaron 5,571 exportaciones en 3,125 registros \'unicos asignados a dos revisoras cegadas. Integramos (i) una auditor\'ia emp\'irica de los primeros 300 registros tamizados manualmente (100/100 del piloto de calibraci\'on m\'as una ola extendida de 200 registros; 9.6\% del corpus), (ii) un marco de An\'alisis y Miner\'ia de Redes Sociales (SNAM) en dos niveles con seriaci\'on espectral de Fiedler sobre los 3,125 registros estratificados por deporte y (iii) un Mapa de Evidencia y Brechas en siete etapas junto con una auditor\'ia de reproducibilidad de seis indicadores sobre $N=23$ art\'iculos nodales curados.\par\vspace{3pt}
+\textbf{Resultados:} La exclusividad de una sola base alcanz\'o el 42.1\% (1,315/3,125) globalmente y el 36.4\% (56/154) entre las inclusiones confirmadas por tamizaje humano en los cuatro \'indices. En los 300 registros completados (cero errores de codificaci\'on), 154 (51.3\%) fueron incluidos (68 en rutas de texto completo \texttt{FT-*}, 86 en ruta de resumen \texttt{ABS-other}), 56 (18.7\%) se marcaron como \texttt{Maybe} con notas estructuradas de frontera y 90 (30.0\%) fueron excluidos; las proporciones permanecieron estables entre el piloto de 100 registros y la ola de 200 ($\chi^2=0.352$, $p=0.839$). Las decisiones humanas validaron contundentemente la estratificaci\'on deportiva SNAM de Nivel~1 ($\chi^2=40.86$, $p=3.08\times 10^{-7}$): los registros gen\'ericos de visi\'on sufrieron un 66.7\% de exclusi\'on (17/18 por no ser deporte de equipo) y las exclusiones en futsal provinieron casi exclusivamente de ausencia de m\'etodo de an\'alisis del rendimiento (32/33). Las proyecciones estratificadas confirman que el dise\~no de dos v\'ias reduce la carga de texto completo en un 57.2\% ($699\pm 136$ \texttt{FT-*} proyectados frente a $934\pm 135$ \texttt{ABS-other}). El SNAM de Nivel~1 revel\'o una brecha de dispersi\'on de 4.5 veces en Futsal (densidad 0.152; 2.5\% visi\'on por computador; cero modelos xG de futsal FIFA est\'andar) frente a F\'utbol Asociaci\'on (0.686; 35.9\% CV; 17.1\% xG), mientras que el Mapa de Evidencia y Brechas nodal ($N=23$; 19/19 art\'iculos indexados de futsal/CV/xG recuperados) expuso fragmentaci\'on aguda (promedio 2.43/7 etapas/art\'iculo; 2/23 enlazando CV con m\'etricas; 0/23 extremo a extremo; 50\% sin datos abiertos; 65\% sin c\'odigo; 0/10 estudios de futsal en xG o ciencia abierta).\par\vspace{3pt}
+\textbf{Conclusiones:} Una revisi\'on multibasedatos e interdeportiva es emp\'iricamente indispensable para la anal\'itica de futsal con IA. Todos los protocolos, reglas, libros de cribado, scripts automatizados, cuadernos ejecutados y archivos suplementarios se archivan abiertamente (\url{https://github.com/enavaucr/futsal-scoping-review-protocol}) para orientar el tamizaje restante (2,825 registros) y la validaci\'on emp\'irica en video del Proyecto Pry01-135-2026 de la Universidad de Costa Rica.\par\vspace{4pt}
+{\footnotesize\textbf{\color{navy}Palabras clave:} futsal; PRISMA-ScR; an\'alisis de redes sociales; tamizaje piloto; mapa de evidencia y brechas; visi\'on por computador; goles esperados; anal\'itica deportiva}
+}\vspace{4pt}
+\end{tabular}
+
+\vspace{8pt}
+
+\section{Introducci\'on}
+El an\'alisis del rendimiento basado en video se ha consolidado como un pilar fundamental de las ciencias del deporte contempor\'aneas, al vincular las ejecuciones t\'ecnicas individuales con la din\'amica t\'actica colectiva dentro de su contexto competitivo aut\'entico. En el f\'utbol asociaci\'on, los flujos comerciales de eventos y seguimiento \'optico (como StatsBomb y Opta) han catalizado avances acelerados en canalizaciones de aprendizaje profundo para la detecci\'on de jugadores y bal\'on, el seguimiento multiobjeto, la calibraci\'on de c\'amaras, los goles esperados (xG), las asistencias esperadas (xA), la amenaza esperada (xT), las redes de pases y el reconocimiento automatizado de patrones t\'acticos. Sin embargo, el futsal no puede tratarse simplemente como una variante a escala reducida del f\'utbol exterior. Disputado en una cancha cubierta de $40\times 20\text{ m}$ con una porter\'ia de $3.0\times 2.0\text{ m}$, el futsal exhibe una densidad de interacci\'on espacial marcadamente superior, cadenas de posesi\'on m\'as breves y transiciones ataque--defensa mucho m\'as veloces. Adem\'as, el portero interviene activamente en la construcci\'on ofensiva \citep{Szwarc2020}, las sustituciones volantes ilimitadas modifican continuamente las identidades en pista, el tiempo efectivo de juego se detiene en cada interrupci\'on y los momentos cr\'iticos dependientes del reglamento ---particularmente la quinta y sexta faltas acumuladas y el juego 5v4 con portero-jugador--- transforman de manera dr\'astica la geometr\'ia de remate y las tasas de anotaci\'on \citep{MendezDominguez2017,DeMoraes2022}.
+
+Esta revisi\'on de alcance responde directamente a una iniciativa interdisciplinaria aplicada de la Universidad de Costa Rica (Proyecto Pry01-135-2026: \textit{Implementaci\'on de un protocolo para el an\'alisis del rendimiento deportivo mediante videos, utilizando algoritmos de inteligencia artificial: una aplicaci\'on en F\'utbol Sala}), ejecutada conjuntamente por la Sede Regional de Occidente, la Escuela de Educaci\'on F\'isica y Deportes y el Centro de Investigaci\'on en Ciencias del Movimiento Humano (CIMOHU). El proyecto busca desplegar una canalizaci\'on calibrada multic\'amara y con dron para los equipos universitarios masculino y femenino de futsal capaz de detectar y rastrear jugadores de campo, porteros, \'arbitros y bal\'on, proyectar trayectorias sobre un plano m\'etrico de cancha, codificar eventos propios del futsal y estimar indicadores explicables como xG de futsal, xA, redes de pases y eficiencia de presi\'on. Antes de comprometer recursos de ingenier\'ia en detectores espec\'ificos, esquemas de anotaci\'on o predictores probabil\'isticos, resulta indispensable contar con una s\'intesis interdisciplinaria auditable que seleccione de forma transparente m\'etodos candidatos de f\'utbol, balonmano y baloncesto para calibrarlos emp\'iricamente sobre video real de futsal.
+
+Revisiones previas han cartografiado flujos generales de visi\'on por computador en deportes que abarcan segmentaci\'on del terreno, detecci\'on de objetos, seguimiento, estimaci\'on de trayectorias y detecci\'on de eventos \citep{Naik2022,Aliyarov2023}. Dentro del futsal propiamente dicho, la literatura emp\'irica sigue siendo fragmentada, aunque aporta anclas clave de dominio: indicadores discriminantes de rendimiento \citep{Ismail2019}, eficiencia ofensiva--defensiva del portero \citep{Szwarc2020}, din\'amica temporal fina del gol \citep{DeMoraes2022,Santi2023}, comportamiento t\'actico colectivo a partir de datos posicionales \citep{RicoGonzalez2021}, modelos de ataque cooperativo \citep{Yu2021}, monitoreo semanal de disposici\'on f\'isica \citep{Ribeiro2023}, detecci\'on YOLOv8 por transferencia \citep{Begmatov2024} y localizaci\'on multic\'amara con filtro de part\'iculas \citep{Morais2014}. Complementando estos aportes, trabajos recientes de visi\'on en deportes bajo techo y f\'utbol resuelven cuellos de botella directamente transferibles: calibraci\'on gen\'erica por Transformada Lineal Directa (DLT) auditada mediante intersecci\'on sobre uni\'on segmentada \citep{Breytenbach2025}, clasificaci\'on en tiempo real de fases t\'acticas sobre cuadros sint\'eticos 2D normalizados \citep{Cabado2026}, seguimiento multiobjeto no lineal con Filtros de Kalman Unscented y asociaci\'on Distance-IoU \citep{Na2026}, y rastreo del bal\'on centrado primero en la posesi\'on bajo oclusi\'on severa \citep{Wang2014}.
+
+Dos avances metodol\'ogicos y de dominio publicados en el \textit{International Journal of Computer Science in Sport} sustentan los pilares anal\'iticos centrales de este estudio. Primero, \citet{Watson2021} introdujeron el An\'alisis y Miner\'ia de Redes Sociales (SNAM) ---integrando multigrafos ponderados de coocurrencia, gr\'aficos de burbujas de consistencia temporal, rangos de centralidad y seriaci\'on espectral por vector de Fiedler del Laplaciano normalizado--- para diagnosticar la prevalencia de m\'etodos y los vac\'ios estructurales en corpus amplios de revisi\'on de alcance ($n=357$). De manera decisiva, su s\'intesis expuso una brecha aguda de monitoreo: los deportes de cancha ($n=67$, con apenas $n=7$ estudios de futsal) quedan muy rezagados frente a los deportes de campo ($n=257$) y carecen de se\~nal GPS en interiores, lo que subraya el valor estrat\'egico del seguimiento \'optico calibrado. Dado que aplicar an\'alisis de redes a una muestra peque\~na elegida a mano introduce un fuerte sesgo de selecci\'on, SNAM solo resulta cient\'ificamente v\'alido en un PRISMA-ScR cuando opera a escala completa de corpus y vinculado expl\'icitamente a las etapas de cribado; por ello formalizamos una arquitectura SNAM en dos niveles alineada con PRISMA. Segundo, \citet{Hassani2023} propusieron el \textit{Kos Angle} (\'angulo Kos), un predictor geom\'etrico continuo de xG en f\'utbol que sustrae los sectores angulares ocluidos por defensores y portero del \'angulo bruto de disparo mediante la ley de cosenos de Al-Kashi y la f\'ormula del \'area del agrimensor. Junto con los modelos xG por secuencias previas \citep{Bandara2024}, los ensambles explicables con sobremuestreo \citep{Cavus2022}, el xG ajustado por posici\'on con cuadros congelados \citep{Hewitt2023} y la verbalizaci\'on t\'actica asistida por LLM \citep{Rahimian2025}, estos estudios definen variables candidatas prioritarias para validaci\'on emp\'irica sobre video real de futsal en lugar de extrapolaciones sint\'eticas de f\'utbol a futsal.
+
+En consecuencia, el objetivo de este estudio es cu\'adruple: (i) establecer y auditar un protocolo reproducible conforme a PRISMA-ScR y PRISMA-S respaldado por libros cegados de cribado ($N=3,125$), un corpus nodal curado ($N=23$) y un repositorio abierto en GitHub; (ii) reportar los resultados emp\'iricos de cribado, la estabilidad estad\'istica, la validaci\'on de estratos deportivos, la calibraci\'on de reglas de frontera y las proyecciones de carga a partir de los primeros 300 registros tamizados manualmente (100/100 del piloto de calibraci\'on m\'as una ola extendida de 200 registros); (iii) mapear la topolog\'ia metodol\'ogica entre futsal, deportes de cancha cubierta y f\'utbol asociaci\'on mediante SNAM de dos niveles alineado con PRISMA \citep{Watson2021}; y (iv) cuantificar la fragmentaci\'on de canalizaciones, las familias candidatas de predictores xG y los d\'eficits de reproducibilidad mediante un Mapa de Evidencia y Brechas en siete etapas que oriente el Proyecto Pry01-135-2026 de la Universidad de Costa Rica.
+
+\section{M\'etodos}
+\subsection{Dise\~no de la revisi\'on, est\'andares de reporte y preguntas de investigaci\'on}
+Este estudio sigue la extensi\'on PRISMA para Revisiones de Alcance (PRISMA-ScR) \citep{Tricco2018}, junto con PRISMA-S para el reporte transparente de b\'usquedas bibliogr\'aficas \citep{Rethlefsen2021} y las convenciones del diagrama de flujo PRISMA 2020 \citep{Page2021}. Se adopt\'o una revisi\'on de alcance porque la base de evidencia abarca visi\'on por computador, matem\'atica aplicada, aprendizaje autom\'atico, IA explicable y ciencias del deporte observacionales, sin medidas homog\'eneas de efecto aptas para un metaan\'alisis. La revisi\'on responde una pregunta principal: \textit{``\textquestiondown Qu\'e m\'etodos de inteligencia artificial, visi\'on por computador, seguimiento, detecci\'on de eventos y m\'etricas avanzadas se han utilizado, o podr\'ian adaptarse razonablemente, para el an\'alisis del rendimiento basado en video en futsal?''} Cinco preguntas secundarias estructuran el tamizaje, la extracci\'on y la s\'intesis:
+\begin{enumerate}
+  \item \textbf{RQ1 (Clases visuales):} \textquestiondown Qu\'e clases de objetos se detectan en futsal y deportes bajo techo transferibles (jugadores de campo, porteros, bal\'on, \'arbitros, marcos de porter\'ia y l\'ineas de cancha)?
+  \item \textbf{RQ2 (Calibraci\'on y seguimiento):} \textquestiondown Qu\'e estrategias de calibraci\'on homogr\'afica y seguimiento multiobjeto preservan la precisi\'on m\'etrica y la identidad ante oclusi\'on en interiores, aceleraciones bruscas y alta densidad?
+  \item \textbf{RQ3 (Eventos y reglamento de futsal):} \textquestiondown Qu\'e taxonom\'ias de eventos, ventanas de tiempo efectivo y estados reglamentarios propios del futsal (faltas acumuladas, portero-jugador 5v4) sustentan una modelaci\'on t\'actica accionable?
+  \item \textbf{RQ4 (xG y m\'etricas avanzadas):} \textquestiondown Qu\'e predictores y familias de modelos xG del f\'utbol ---incluyendo la geometr\'ia libre de obstrucci\'on (\textit{Kos Angle}), secuencias previas al disparo y posicionamiento del portero--- constituyen candidatos emp\'iricos comprobables para futsal?
+  \item \textbf{RQ5 (Validaci\'on, XAI y ciencia abierta):} \textquestiondown Qu\'e protocolos de validaci\'on, mecanismos de explicabilidad y pr\'acticas de datos/c\'odigo abierto rigen la reproducibilidad y la adopci\'on por cuerpos t\'ecnicos?
+\end{enumerate}
+
+\subsection{Criterios de elegibilidad y fuentes de informaci\'on}
+La Tabla~\ref{tab:eligibility} define los criterios de inclusi\'on y exclusi\'on integrados literalmente en los men\'us desplegables controlados de ambos libros de tamizaje. Conforme a PRISMA-S, se consultaron cuatro bases multidisciplinarias y especializadas mediante el sistema de bibliotecas de la Universidad de Costa Rica: Scopus (Elsevier), Web of Science Core Collection (Clarivate; todas las ediciones), SPORTDiscus with Full Text (EBSCO) e IEEE Xplore (IEEE). En conjunto, estos \'indices conectan las ciencias del deporte multidisciplinarias (Scopus, Web of Science), las revistas iberoamericanas en espa\~nol y portugu\'es (SPORTDiscus) y las memorias de congresos de visi\'on por computador (IEEE Xplore, Scopus). Se evaluaron y excluyeron de la b\'usqueda primaria tres fuentes alternativas: Taylor \& Francis Online (portal de un solo editor cuyos art\'iculos elegibles de futsal posteriores a 2010 ya figuraban en Scopus/WoS; 52/90 capturados y 38 fuera de alcance), repositorios de preprints (inelegibles seg\'un la Tabla~\ref{tab:eligibility}) y Google Scholar (ordenamiento no reproducible y tope de exportaci\'on de 1,000 registros).
+
+\begin{table}[htbp]
+\centering
+\caption{Criterios de elegibilidad que rigen el tamizaje de t\'itulos/res\'umenes y la extracci\'on a texto completo.}
+\label{tab:eligibility}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{6.9cm} >{\raggedright\arraybackslash}p{6.2cm} @{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}Criterio} & \textbf{\color{navy}Incluir} & \textbf{\color{navy}Excluir} \\
+\midrule
+Poblaci\'on / contexto & Jugadores, equipos, partidos o sesiones de entrenamiento de futsal. Evidencia transferible de f\'utbol, balonmano, baloncesto u otros deportes colectivos cuando el m\'etodo informe directamente el an\'alisis de video, seguimiento, detecci\'on de eventos o modelaci\'on t\'actica (extra\'idos desde el resumen salvo que cumplan una ruta de texto completo; Secci\'on~\ref{sec:selection}). & Contextos no deportivos; estudios individuales exclusivos de laboratorio; rugby, f\'utbol americano/australiano/ga\'elico, f\'utbol rob\'otico o \textit{esports}. \\
+Intervenci\'on / m\'etodo & Visi\'on por computador, detecci\'on de objetos, seguimiento de jugadores/bal\'on, calibraci\'on de c\'amara, homograf\'ia, detecci\'on de eventos, xG/xA/xT, redes de pases, clasificaci\'on t\'actica y monitoreo de atletas vinculado al rendimiento en partido o entrenamiento. & Estudios sin m\'etodo de an\'alisis del rendimiento (fisiolog\'ia pura, antropometr\'ia, lesiones, nutrici\'on, psicolog\'ia o docencia escolar); notaci\'on manual descriptiva en otros deportes sin modelo ni instrumento transferible. \\
+Fuente de datos & Video, seguimiento \'optico/posicional, datos de eventos, notaci\'on manual (futsal) y sensores vestibles combinados con an\'alisis de rendimiento en partido o entrenamiento. & Estudios basados \'unicamente en encuestas o entrevistas salvo que definan variables t\'acticas de futsal directamente pertinentes al protocolo. \\
+Tipo de estudio & Art\'iculos de revista revisados por pares, ponencias completas de congreso, revisiones y estudios metodol\'ogicos. Reportes m\'ultiples del mismo estudio se enlazan (\texttt{linked: PF3-xxxxx}) y se cuentan una vez. & Editoriales, res\'umenes de congreso, preprints, tesis, cap\'itulos de libro, publicaciones retractadas, textos completos inaccesibles y duplicados. \\
+Idioma y ventana & Ingl\'es, espa\~nol o portugu\'es; 2010--2026 (incluidos registros \textit{Early Access} de WoS indexados en nov.\ 2026; obras seminales previas admitidas por rastreo de citas). & Otros idiomas sin traducci\'on fiable; estudios obsoletos sin relevancia metodol\'ogica ni continuidad de citaci\'on. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La estrategia booleana combin\'o cuatro bloques conceptuales enlazados con OR para evitar que las divisiones terminol\'ogicas entre disciplinas redujeran la sensibilidad: \textbf{Bloque~A} (an\'alisis del rendimiento en futsal en ingl\'es, espa\~nol y portugu\'es, m\'as t\'itulos de portero), \textbf{Bloque~B} (visi\'on por computador, seguimiento, homograf\'ia y aprendizaje profundo en video en baloncesto, balonmano y deportes bajo techo), \textbf{Bloque~C} (los mismos m\'etodos restringidos a t\'itulos de f\'utbol/\textit{soccer} con video o im\'agenes) y \textbf{Bloque~D} (modelos xG, xA, xT, VAEP y valoraci\'on de acciones en f\'utbol y futsal). Los Bloques~B--D excluyeron expl\'icitamente tareas perceptivo-cognitivas 3D-MOT, RoboCup/f\'utbol rob\'otico, rugby y otros c\'odigos de f\'utbol, \textit{esports} y educaci\'on f\'isica escolar. Web of Science e IEEE Xplore se ejecutaron el 12 de noviembre de 2026, y Scopus y SPORTDiscus se consultaron el 12 de noviembre y se reexportaron con conteos id\'enticos el 17 de noviembre de 2026 (cadenas verbatim en el Ap\'endice~A; rendimientos en la Tabla~\ref{tab:searches}). La validaci\'on iterativa frente a un conjunto de referencia de 16 estudios logr\'o un 100\% de recuperaci\'on en el acervo deduplicado (15/15 en Scopus; 12/12 en Web of Science). Las mismas consultas se reejecutar\'an antes del env\'io definitivo, complementadas con rastreo retrospectivo y prospectivo de citas en OpenAlex.
+
+\begin{table}[htbp]
+\centering
+\caption{Rendimientos de b\'usqueda PRISMA-S por bloque conceptual y contribuciones exclusivas tras eliminar retractados (12--17 de noviembre de 2026).}
+\label{tab:searches}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.3cm} rrrrrrr @{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}Base de datos} & \textbf{\color{navy}Campos y ejecuci\'on} & \textbf{\color{navy}A} & \textbf{\color{navy}B} & \textbf{\color{navy}C} & \textbf{\color{navy}D} & \textbf{\color{navy}Export.} & \textbf{\color{navy}En 3,125} & \textbf{\color{navy}Exclusivos} \\
+\midrule
+Scopus & TITLE-ABS-KEY; consulta combinada & 535 & 809 & 746 & 229 & 2,289 & 2,276 & 530 \\
+Web of Science Core Collection & Topic (TS); consulta combinada & 544 & 504 & 471 & 190 & 1,693 & 1,676 & 210 \\
+IEEE Xplore & T\'itulo, resumen e \'indice; por bloque & 21 & 565 & 322 & 46 & 954 & 925 & 389 \\
+SPORTDiscus with Full Text & Deporte por campos, m\'etodo por defecto; sin expansores & 475 & 42 & 42 & 76 & 635 & 611 & 186 \\
+\midrule
+\textbf{Total} & & & & & & \textbf{5,571} & \textbf{3,125} & \textbf{1,315} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2.5pt}
+\parbox{\linewidth}{\footnotesize\color{slate}Bloques---A: rendimiento en futsal; B: CV en deportes de equipo bajo techo; C: CV en f\'utbol; D: modelos xG y valoraci\'on de acciones. ``En 3,125'' indica registros del acervo final indexados en cada base (1,810 aparecen en $\ge 2$ bases); ``Exclusivos'' indica registros aportados \'unicamente por esa base tras deduplicaci\'on y eliminaci\'on de 17 publicaciones retractadas (exclusivos previos a retractaciones: Scopus 531, WoS 227, IEEE Xplore 389, SPORTDiscus 192).}
+\end{table}
+
+\subsection{Deduplicaci\'on, selecci\'on en dos v\'ias y ola inicial completada de 300 registros}\label{sec:selection}
+Una canalizaci\'on determinista en Python deduplic\'o las 5,571 exportaciones. Primero se retiraron ocho registros fuera de alcance (cinco cap\'itulos de libro de IEEE y tres notas comerciales de SPORTDiscus). Luego se fusionaron duplicados mediante cuatro criterios ordenados: DOI id\'entico (1,825 fusiones), t\'itulo normalizado id\'entico con a\~no dentro de $\pm 1$ (509 fusiones), t\'itulo casi id\'entico (similitud $\ge 95\%$) con coincidencia de autor y medio (11 fusiones) y emparejamiento entre bases por ISSN, a\~no, primera p\'agina y apellido (70 fusiones, resolviendo duplicados biling\"ues). Seis duplicados biling\"ues adicionales sin paginaci\'on se resolvieron durante el enriquecimiento con Crossref/OpenAlex (223 registros documentan entradas verificables en \texttt{Corrections to the record}, incluidos 82 DOI y 63 res\'umenes recuperados sin sumar registros), eliminando 2,421 duplicados en total. El 24 de noviembre de 2026 se auditaron retractaciones en OpenAlex y Crossref, retirando 17 art\'iculos retractados y consolidando exactamente \textbf{3,125 registros candidatos \'unicos no retractados} (\texttt{PF3-00001}--\texttt{PF3-03148}).
+
+El tamizaje por t\'itulo y resumen se operacionaliz\'o en dos libros Excel cegados para las revisoras M.\,S.-B.\ y Y.\,G.-C.\ (\texttt{Futsal screening - Mariana.xlsx} y \texttt{Futsal screening - Yoselin.xlsx}), cada uno con pesta\~na de instrucciones y contadores en vivo (\texttt{L\'eame}), una muestra compartida estratificada de calibraci\'on (\texttt{Pilot}: $n=100$; 32 de futsal y 68 de otros deportes) y 1,935 filas de tamizaje principal (\texttt{Screening}: los 845 registros de futsal del Bloque~A fuera del piloto insertados de manera id\'entica en ambos libros para doble tamizaje cegado, m\'as 1,090 registros de otros deportes repartidos aleatoriamente con semilla \texttt{20261125}). Men\'us desplegables controlados rigen tres campos: \texttt{Decision} (\texttt{Include}, \texttt{Exclude} o \texttt{Maybe} con nota justificativa obligatoria), \texttt{Route (if included)} en cinco rutas de texto completo (\texttt{FT-futsal}, \texttt{FT-a-review}, \texttt{FT-b-dataset}, \texttt{FT-c-xG}, \texttt{FT-d-indoor-CV}) m\'as una ruta de extracci\'on desde resumen (\texttt{ABS-other}) para estudios transferibles que no requieren texto completo, y \texttt{Reason (if excluded)} con seis motivos controlados (\texttt{Not a team sport}, \texttt{No performance-analysis method}, \texttt{Not transferable}, \texttt{Wrong study type}, \texttt{Wrong language} y \texttt{Retracted}).
+
+\textbf{Ola inicial completada de tamizaje (diciembre de 2026):} Ambas revisoras completaron y compilaron los primeros \textbf{300 registros \'unicos (9.6\% del acervo de 3,125)} en un libro consolidado (\texttt{Futsal screening - Mariana y Yoselyn completo.xlsx}), que abarca el \textbf{100/100 (100\%) del piloto estratificado original de calibraci\'on} m\'as una \textbf{ola inicial extendida de 200 registros adicionales} procedentes del tramo alfab\'etico final de las listas de ambas revisoras (100 de la lista de Y.\,G.-C.\ [18 futsal dual + 82 individuales] y 100 de la lista de M.\,S.-B.\ [33 futsal dual + 67 individuales]; cero solapamiento de identificadores), quedando \textbf{2,825 registros pendientes} (794 de futsal en doble tamizaje y 2,031 de otros deportes en tamizaje simple). La auditor\'ia autom\'atica (\path{scripts/evaluate_pilot_agreement.py}) confirm\'o \textbf{cero errores de higiene de codificaci\'on en los 300 registros} (0 rutas faltantes, 0 motivos de exclusi\'on ausentes, 0 \texttt{Maybe} sin nota y 0 valores fuera de vocabulario). Dado que este archivo consolidado almacena una sola columna de decisi\'on unificada y no columnas cegadas separadas previas al consenso, el coeficiente $\kappa$ de Cohen pareado y el PABAK previos al consenso no pueden estimarse solo desde este libro fusionado y quedan programados para calcularse autom\'aticamente al archivar las hojas individuales previas a la reuni\'on de calibraci\'on. Los 56 registros \texttt{Maybe} anotados se extrajeron y clasificaron en cinco temas operativos de frontera (\path{data/outputs/pilot_maybe_adjudication_queue.xlsx}) para afinar las reglas de consenso antes de tamizar los 2,825 registros restantes.
+
+\subsection{Extracci\'on de datos, corpus nodal de anclaje y diagrama de flujo PRISMA}\label{sec:charting}
+La extracci\'on de datos opera en dos niveles seg\'un la ruta asignada, piloteada en 10 estudios por ruta con verificaci\'on independiente en el 100\% de los estudios de futsal y una muestra aleatoria del 20\% de otros deportes. La extracci\'on a texto completo captura 11 dominios estructurados (deporte/contexto, adquisici\'on de video, clases visuales/anotaci\'on, detecci\'on/seguimiento, taxonom\'ia de eventos, calibraci\'on/homograf\'ia, familia de modelos, m\'etricas de validaci\'on, salidas t\'acticas, datos/c\'odigo abierto y predictores xG), mientras que \texttt{ABS-other} registra por separado deporte, tarea, fuente de datos, familia de modelos y m\'etricas reportadas en el resumen.
+
+Para validar el libro de c\'odigos, verificar la sensibilidad de b\'usqueda y mapear brechas estructurales antes de completar el acervo total, curamos y auditamos un \textbf{corpus nodal de anclaje} desde tres fuentes del proyecto: el dosier bibliogr\'afico del equipo (\path{revision_bibliografica_futsal.docx}, 21 entradas iniciales), dos art\'iculos metodol\'ogicos y de dominio del \textit{International Journal of Computer Science in Sport} \citep{Watson2021,Hassani2023}, y la revisi\'on sistem\'atica fundacional sobre datos posicionales en futsal \citep{RicoGonzalez2021}. La auditor\'ia de las 21 entradas detect\'o un duplicado interno ---\citet{Bandara2024} aparec\'ia dos veces (DOI \path{10.1371/journal.pone.0312278})---, concili\'o dos preprints \citep{Cavus2022,Hewitt2023} con sus ediciones publicadas revisadas por pares y verific\'o metadatos de cinco registros \citep{Aliyarov2023,DeMoraes2022,MendezDominguez2017,Santana2025,Yu2021}, conformando exactamente $N=23$ art\'iculos nodales \'unicos (\path{data/nodal_papers_corpus.csv}). El emparejamiento autom\'atico por DOI y t\'itulo normalizado confirm\'o que \textbf{19 de 23 art\'iculos nodales (82.6\% global; 19/19 [100\%] de los art\'iculos indexados revisados por pares de futsal, CV y xG)} fueron capturados de forma independiente en el conjunto de 3,125 registros; los cuatro ausentes corresponden a \citet{Watson2021} (referencia metodol\'ogica multideporte sobre carga de atletas ajena a los Bloques~A--D) y tres trabajos regionales no indexados o descriptivos ajenos al futsal \citep{Aliyarov2023,Santana2025,Yu2021}. La Figura~\ref{fig:prisma} presenta el diagrama PRISMA 2020 integrando todos los recuentos completados de identificaci\'on, deduplicaci\'on, retractaciones y tamizaje inicial de 300 registros junto con los 2,825 registros pendientes.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=navy!75, rounded corners=2pt, fill=tint!65, align=left, inner sep=3.2pt, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  head/.style={draw=navy, rounded corners=2pt, fill=navy!14, text=navy, align=center, inner sep=3.2pt, font=\footnotesize\bfseries},
+  phase/.style={draw=navy, rounded corners=2pt, fill=navy!14, text=navy, minimum height=0.5cm, inner sep=1pt, font=\footnotesize\bfseries, rotate=90},
+  arr/.style={-{Latex[length=2mm]}, thick, draw=navy!80}]
+\newcommand{\li}{\par\hangindent=0.7em\hspace*{0.35em}}
+\node[head, minimum width=11.95cm] (H1) at (6.675,2.15) {Identificaci\'on de estudios mediante bases de datos};
+\node[head, minimum width=3.75cm, text width=3.5cm] (H2) at (14.825,2.15) {Identificaci\'on mediante\\otros m\'etodos};
+\node[box, text width=4.4cm] (L1) at (6.25,0) {\textbf{Registros identificados} (n~=~5,571):
+\li Scopus (n~=~2,289)\li Web of Science Core Collection (n~=~1,693)\li IEEE Xplore (n~=~954)\li SPORTDiscus (n~=~635)};
+\node[box, text width=3.5cm, anchor=west] (X1) at (8.9,0) {\textbf{Eliminados antes del cribado:}
+\li registros duplicados (n~=~2,421)\li tipos fuera de alcance (n~=~8)\li art\'iculos retractados (n~=~17)};
+\node[box, text width=3.5cm] (R1) at (14.825,0) {\textbf{Registros identificados por:}
+\li rastreo de citas OpenAlex (pend.)\li corpus nodal curado (n~=~23; 19 ya en bases)};
+\node[box, text width=4.4cm] (L2) at (6.25,-2.65) {\textbf{Registros a tamizar} (n~=~3,125):
+\li Completados a la fecha: \textbf{n~=~300 (9.6\%)}\li -- Piloto calibraci\'on: 100/100 listos\li -- Ola extendida: 200 listos\li Restantes pendientes: n~=~2,825};
+\node[box, text width=3.5cm, anchor=west] (X2) at (8.9,-2.65) {\textbf{Excluidos en 300 tamizados} (n~=~90):
+\li Sin m\'etodo rendim.\ (n~=~53)\li No es deporte equipo (n~=~36)\li Tipo de estudio (n~=~1)\par\textbf{Maybe} (adjudicaci\'on): n~=~56};
+\node[box, text width=2.65cm] (A3) at (2.15,-5.25) {\textbf{Elegibles de otros deportes, ruta resumen (\texttt{ABS-other})}:\\86 incluidos (+29 Maybe) en los 300 iniciales; resto pend.};
+\node[box, text width=4.4cm] (L3) at (6.25,-5.25) {\textbf{Rutas texto completo (\texttt{FT-futsal}, \texttt{FT-a}--\texttt{FT-d})}:\\68 incluidos (+27 Maybe) en los 300 iniciales (27 futsal, 22 CV cubierta, 9 dataset, 7 xG, 3 rev.); resto pend.};
+\node[box, text width=3.5cm, anchor=west] (X3) at (8.9,-5.25) {\textbf{Reportes no recuperados}\\(se poblar\'a al recuperar textos completos)};
+\node[box, text width=3.5cm] (R2) at (14.825,-5.25) {\textbf{Reportes buscados}\\(nodal n~=~23 recuperados; citas pendientes)};
+\node[box, text width=4.4cm] (L4) at (6.25,-7.45) {\textbf{Textos completos evaluados por elegibilidad}\\(tras completar los 2,825 registros pendientes)};
+\node[box, text width=3.5cm, anchor=west] (X4) at (8.9,-7.45) {\textbf{Textos completos excluidos}\\(registrados por motivo controlado al finalizar)};
+\node[box, text width=3.5cm] (R3) at (14.825,-7.45) {\textbf{Estudios nodales auditados}\\(n~=~23 texto completo; 10 futsal, 13 transferibles)};
+\node[box, text width=7.6cm] (I) at (4.6,-9.85) {\textbf{S\'intesis actual y estado de inclusi\'on en curso:}
+\li Corpus nodal de anclaje analizado en Secci\'on~4: \textbf{n~=~23}\li Ola inicial de 300 registros: \textbf{154 Include} (68 \texttt{FT-*}, 86 \texttt{ABS-other}), 56 Maybe, 90 Exclude\li Conteos definitivos de Nivel~2 se actualizar\'an al completar los 2,825 registros pendientes};
+\node[phase, minimum width=2.9cm] at (0.25,0) {Identificaci\'on};
+\node[phase, minimum width=6.4cm] at (0.25,-4.85) {Tamizaje};
+\node[phase, minimum width=1.9cm] at (0.25,-9.85) {S\'intesis};
+\draw[arr] (L1) -- (L2);
+\draw[arr] (L1.east) -- (X1.west);
+\draw[arr] (L2.east) -- (X2.west);
+\draw[arr] (L2) -- (L3);
+\draw[arr] (L3.east) -- (X3.west);
+\draw[arr] (L3) -- (L4);
+\draw[arr] (L4.east) -- (X4.west);
+\draw[arr] (L4.south) -- (L4.south |- I.north);
+\draw[arr] (L2.west) -| (A3.north);
+\draw[arr] (A3.south) -- (A3.south |- I.north);
+\draw[arr] (R1) -- (R2);
+\draw[arr] (R2) -- (R3);
+\draw[arr] (R3.south) |- (I.east);
+\end{tikzpicture}}
+\caption{Diagrama de flujo PRISMA 2020 que documenta la recuperaci\'on en bases de datos, deduplicaci\'on y eliminaci\'on de retractados ($N=3,125$), los resultados emp\'iricos de los primeros 300 registros tamizados (100/100 piloto + 200 ola extendida; 2,825 pendientes) y los $N=23$ estudios nodales auditados.}
+\label{fig:prisma}
+\end{figure}
+
+\subsection{Transparencia metodol\'ogica, SNAM de dos niveles, estad\'istica piloto y archivo abierto}\label{sec:synthesis}
+Todos los estudios extra\'idos a texto completo se eval\'uan mediante seis indicadores de transparencia metodol\'ogica (orientadores de la interpretaci\'on y no de exclusi\'on; \citealp{Tricco2018}): (1) disponibilidad abierta de datos, (2) acceso abierto al c\'odigo fuente, (3) claridad del protocolo de anotaci\'on/observaci\'on, (4) validaci\'on en datos no vistos, (5) reporte de incertidumbre o cotas de error y (6) aplicabilidad directa al futsal. Todos los an\'alisis cuantitativos se restringen estrictamente a datos bibliogr\'aficos emp\'iricos, resultados del tamizaje humano y estudios nodales auditados ---evitando deliberadamente extrapolaciones sint\'eticas entre deportes--- a lo largo de cinco capas reproducibles:
+\begin{enumerate}
+  \item \textbf{Bibliometr\'ia PRISMA-S ($N=3,125$):} exclusividad por base de datos, embudo de deduplicaci\'on, crecimiento 2010--2026 (+2 registros anticipados 2027), revistas/congresos, idiomas y gr\'afico de burbujas temporal al estilo de \citet{Watson2021} ordenado por desviaci\'on est\'andar anual.
+  \item \textbf{Estad\'istica emp\'irica de los 300 registros tamizados:} auditor\'ia de higiene de codificaci\'on, prueba $\chi^2$ de homogeneidad entre el piloto estratificado de 100 registros y la ola extendida de 200, prueba $\chi^2$ de asociaci\'on entre estratos deportivos SNAM de Nivel~1 y decisiones humanas, auditor\'ia de inclusiones exclusivas por base de datos, codificaci\'on tem\'atica en cinco categor\'ias de las 56 notas \texttt{Maybe}, y proyecciones estratificadas corregidas por poblaci\'on finita ($\hat{T}=\sum_h N_h \hat{p}_h$, $\widehat{\mathrm{Var}}(\hat{T})=\sum_h N_h^2(1-n_h/N_h)\hat{p}_h(1-\hat{p}_h)/(n_h-1)$) con intervalos de confianza al 95\% sobre los 3,125 registros.
+  \item \textbf{SNAM de dos niveles alineado con PRISMA \citep{Watson2021}:} El \textit{Nivel~1 (panorama pre-cribado, $N=3,125$)} estratifica los registros en Futsal ($n=877$), Deportes de Cancha Cubierta ($n=910$: baloncesto, balonmano, voleibol) y F\'utbol Asociaci\'on ($n=1,098$), aislando 240 registros gen\'ericos/multideporte de visi\'on. Cada registro se codifica en $K=15$ nodos metodol\'ogicos auditables (7 de visi\'on/percepci\'on y 8 t\'acticos/xG/carga) mediante expresiones regulares sobre t\'itulos, res\'umenes y palabras clave, generando matrices de incidencia $M^{(s)}\in\{0,1\}^{n_s\times 15}$ y de adyacencia ponderada $A^{(s)}=(M^{(s)})^\top M^{(s)}$ ($\mathrm{diag}=0$). Para cada estrato se calculan la densidad bruta, la densidad de v\'inculos fuertes (aristas en $\ge 1\%$ del estrato), cuatro medidas de centralidad (Grado ponderado, Autovector, Cercan\'ia e Intermediaci\'on) y la seriaci\'on espectral por vector de Fiedler del Laplaciano normalizado \citep[Ec.~1]{Watson2021}:
+  \begin{equation}\label{eq:laplacian}
+    L = D^{-1/2}(D - A)D^{-1/2},
+  \end{equation}
+  ordenando los nodos seg\'un el autovector asociado al segundo valor propio m\'as peque\~no $\lambda_2>0$. Los hallazgos del Nivel~1 se interpretan siempre junto con recuentos absolutos para controlar la asimetr\'ia de denominadores entre el Bloque~A y los Bloques~B--D, mientras que el \textit{Nivel~2 (SNAM definitivo post-cribado)} se ejecutar\'a de forma id\'entica sobre la matriz de textos completos verificados manualmente al concluir los 3,125 registros.
+  \item \textbf{Mapa de Evidencia y Brechas nodal en siete etapas ($N=23$):} mapeo exacto de tokens de etapa sobre los 23 estudios nodales frente a las siete etapas de la canalizaci\'on conceptual y RQ1--RQ5, contrastando evidencia directa en futsal ($n=10$) frente a evidencia transferible ($n=13$).
+  \item \textbf{Archivo abierto y reproducibilidad (\label{sec:github_arch}Material suplementario):} Los manuscritos biling\"ues, ap\'endices verbatim de b\'usqueda, listas PRISMA-ScR, reglas FIFA Futsal y de anotaci\'on, libros de tamizaje cegados y consolidados, scripts Python, cuaderno Jupyter ejecutado, figuras vectoriales y flujo de verificaci\'on continua en GitHub Actions se archivan abiertamente en GitHub (\url{https://github.com/enavaucr/futsal-scoping-review-protocol}; paquete \path{github_futsal_prisma_scr_v4/}). El cat\'alogo detallado (Archivos~S1--S8) figura en la secci\'on de Material suplementario y el Ap\'endice~B (Tabla~\ref{tab:supp_github}).
+\end{enumerate}
+
+\section{Marco conceptual: canalizaci\'on de an\'alisis de video en siete etapas para futsal}
+La evidencia t\'ecnica se organiza en torno a una canalizaci\'on aplicada de an\'alisis de video en siete etapas adaptada al futsal (Figura~\ref{fig:pipeline}). A diferencia de los sistemas de f\'utbol exterior dise\~nados sobre transmisiones panor\'amicas y flujos 11v11, una canalizaci\'on bajo techo debe integrar de forma nativa la geometr\'ia y din\'amica reglamentaria FIFA Futsal 2024--2025 en cada fase: (i) calibraci\'on espec\'ifica de cancha de $40\times 20\text{ m}$ anclando el arco penal de 6\,m, el punto de doble penal de 10\,m y el marco de porter\'ia de $3.0\times 2.0\text{ m}$; (ii) esquema visual de cinco clases (\texttt{player}, \texttt{goalkeeper}, \texttt{referee}, \texttt{ball}, \texttt{goal\_frame}) que separa al portero de los jugadores de campo; (iii) seguimiento multiobjeto no lineal resistente a oclusiones y sustituciones volantes ilimitadas; (iv) sincronizaci\'on al reloj efectivo parado ($2\times 20\text{ min}$ en ocho bloques de 5 minutos); y (v) codificaci\'on expl\'icita de tiempos muertos, inferioridades de 2 minutos por tarjeta roja, sextas faltas acumuladas (tiros libres sin barrera) y transiciones 5v4 con portero-jugador.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  stage/.style={draw=navy!80, rounded corners=3pt, fill=tint, align=center, inner sep=4pt, minimum width=3.55cm},
+  arr/.style={-{Latex[length=2mm]}, thick, draw=navy!80}]
+\node[stage] (va) at (0,0) {\textbf{\color{navy}1.\ Adquisici\'on de video}\\3+ c\'amaras HD fijas / dron};
+\node[stage] (ca) at (5.2,0) {\textbf{\color{navy}2.\ Calibraci\'on}\\DLT 4 pts / mapa 40$\times$20\,m};
+\node[stage] (de) at (10.4,0) {\textbf{\color{navy}3.\ Detecci\'on (5 clases)}\\jugador / portero / \'arb.\ / bal\'on / arco};
+\node[stage] (tr) at (10.4,-1.95) {\textbf{\color{navy}4.\ Seguimiento y posesi\'on}\\UKF-DIoU / CRF-BOM};
+\node[stage] (ev) at (5.2,-1.95) {\textbf{\color{navy}5.\ Eventos y fases}\\8$\times$5\,min / 5v4 / 6.\textordfeminine{} falta};
+\node[stage] (am) at (0,-1.95) {\textbf{\color{navy}6.\ M\'etricas avanzadas}\\xG futsal / xA / redes / presi\'on};
+\node[stage] (co) at (5.2,-3.9) {\textbf{\color{navy}7.\ Salida para entrenadores}\\SHAP / verbalizaci\'on / tableros};
+\draw[arr] (va) -- (ca);
+\draw[arr] (ca) -- (de);
+\draw[arr] (de) -- (tr);
+\draw[arr] (tr) -- (ev);
+\draw[arr] (ev) -- (am);
+\draw[arr] (am.south) |- (co.west);
+\draw[arr] (tr.south) -- (co.north east);
+\end{tikzpicture}
+\caption{Canalizaci\'on conceptual de siete etapas para el an\'alisis del rendimiento en futsal asistido por IA integrando adquisici\'on multic\'amara, calibraci\'on de 40$\times$20\,m, detecci\'on de cinco clases, seguimiento resistente a oclusiones, codificaci\'on reglamentaria de eventos, m\'etricas avanzadas/xG y salidas explicables para cuerpos t\'ecnicos. Los $N=23$ estudios nodales se auditan frente a estas etapas en la Secci\'on~\ref{sec:egm}.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Resultados}
+\subsection{Necesidad de rastreo multibasedatos y perfil del corpus candidato de 3,125 registros}
+En las cuatro bases de datos se exportaron 5,571 registros (Scopus 2,289; Web of Science 1,693; IEEE Xplore 954; SPORTDiscus 635), reducidos a 3,125 registros \'unicos no retractados tras eliminar 8 tipos fuera de alcance, 2,421 duplicados (tasa de duplicaci\'on del 43.5\%) y 17 publicaciones retractadas (Figura~\ref{fig:search_audit}). De modo decisivo, cada \'indice aport\'o un volumen sustancial de registros exclusivos al acervo final ---Scopus 530, IEEE Xplore 389, Web of Science 210 y SPORTDiscus 186, totalizando \textbf{1,315 registros exclusivos de una sola base (42.1\%)} frente a 1,810 registros multibasedatos (57.9\%)---, confirmando que ninguna base individual conecta por s\'i sola las ciencias del deporte con la visi\'on por computador.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_search_corpus_audit.pdf}
+\caption{Rendimientos PRISMA-S por base de datos, embudo de deduplicaci\'on y avance vivo del tamizaje: (a) registros recuperados por base y bloque conceptual con recuentos exclusivos tras eliminar retractados (42.1\% exclusivos); (b) embudo de depuraci\'on y avance del tamizaje inicial (300/3,125 completados: 100/100 piloto de calibraci\'on m\'as 200 de ola extendida; 2,825 pendientes).}
+\label{fig:search_audit}
+\end{figure}
+
+La bibliometr\'ia del corpus completo de 3,125 registros (Figura~\ref{fig:corpus_3125}) muestra una expansi\'on acelerada del campo: el volumen anual creci\'o 7.7 veces, de 57 registros en 2010 a 440 en 2025, con 398 registros ya indexados en 2026 m\'as dos art\'iculos \textit{Early Access} de Web of Science con fecha de volumen 2027 (\texttt{PF3-01969}, \texttt{PF3-02756}); en conjunto, el 63.5\% del acervo se public\'o entre 2021 y 2027. Los art\'iculos de revista representan el 59.2\% (1,849) y las ponencias de congreso el 40.8\% (1,276) en 1,386 revistas y congresos normalizados por may\'usculas, encabezados por \textit{Revista Brasileira de Futsal e Futebol} (131 registros, 124 en futsal), \textit{International Journal of Performance Analysis in Sport} (48), \textit{Lecture Notes in Computer Science} (44), \textit{Scientific Reports} (43) e \textit{IEEE Access} (42). El ingl\'es concentra el 90.5\% (2,829), el portugu\'es el 2.4\% (74), el espa\~nol el 1.2\% (36) y 186 registros carecen de etiqueta de idioma (en su mayor\'ia memorias de IEEE Xplore en ingl\'es). Al ordenar los 15 temas metodol\'ogicos por desviaci\'on est\'andar anual entre 2015 y 2026 (Figura~\ref{fig:corpus_3125}c, siguiendo a \citealp{Watson2021}), los nichos estables quedan a la izquierda (\textit{Pass/Social Networks}, \textit{Calibration/Homography}, \textit{Load/Wearables}) y los motores de crecimiento posterior a 2021 se concentran a la derecha (\textit{Deep Learning/CNN}, \textit{ML/Stat.\ \& XAI}, \textit{Tactical/Collective}, \textit{Video/Multi-Cam}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_corpus_bibliometrics_3125.pdf}
+\caption{Perfil bibliom\'etrico completo de los 3,125 registros deduplicados de cribado: (a) producci\'on anual (2010--2026 m\'as 2 registros anticipados 2027 de WoS) apilada por estrato deportivo exclusivo; (b) 10 principales medios de publicaci\'on normalizados; (c) gr\'afico de burbujas de consistencia temporal al estilo de \citet{Watson2021} entre 2015 y 2026 ordenado de izquierda a derecha por desviaci\'on est\'andar anual.}
+\label{fig:corpus_3125}
+\end{figure}
+
+\subsection{Resultados emp\'iricos de la ola completada de 300 registros (piloto y cribado inicial)}\label{sec:pilot300}
+El an\'alisis de los primeros \textbf{300 registros tamizados manualmente} (100/100 del piloto estratificado de calibraci\'on m\'as 200 registros de la ola extendida; 9.6\% del acervo de 3,125; cero errores de higiene de codificaci\'on) arroja cinco hallazgos emp\'iricos que validan y calibran directamente el protocolo PRISMA-ScR (Tabla~\ref{tab:pilot300} y Figura~\ref{fig:pilot300}):
+
+\begin{enumerate}
+  \item \textbf{Estabilidad estad\'istica entre olas de tamizaje:} En los 300 registros evaluados, \textbf{154 (51.3\%)} fueron incluidos ---divididos en \textbf{68 de texto completo (\texttt{FT-*}, 22.7\%)} y \textbf{86 de extracci\'on por resumen (\texttt{ABS-other}, 28.7\%)}---, \textbf{56 (18.7\%)} se clasificaron como \texttt{Maybe} (27 \texttt{FT-*}, 29 \texttt{ABS-other}, todos los 56 con notas de verificaci\'on espec\'ificas) y \textbf{90 (30.0\%)} fueron excluidos (53 por \textit{Sin m\'etodo de an\'alisis del rendimiento}, 36 por \textit{No es un deporte de equipo} y 1 por \textit{Tipo de estudio no elegible}; cero retractados ni idiomas fuera de criterio, confirmando la eficacia de los filtros previos). De manera crucial, las proporciones de decisi\'on no mostraron deriva estad\'istica entre el piloto estratificado original de 100 registros (49.0\% Include, 20.0\% Maybe, 31.0\% Exclude) y la ola extendida de 200 registros (52.5\% Include, 18.0\% Maybe, 29.5\% Exclude; $\chi^2=0.352$, $\mathrm{gl}=2$, $p=0.839$; Figura~\ref{fig:pilot300}a). Las 68 inclusiones confirmadas a texto completo se distribuyen en \texttt{FT-futsal} (27), \texttt{FT-d-indoor-CV} (22), \texttt{FT-b-dataset} (9), \texttt{FT-c-xG} (7) y \texttt{FT-a-review} (3).
+  \item \textbf{Validaci\'on emp\'irica de la estratificaci\'on deportiva SNAM de Nivel~1:} Las decisiones humanas variaron de forma altamente significativa entre los cuatro estratos autom\'aticos del SNAM de Nivel~1 ($\chi^2=40.86$, $\mathrm{gl}=6$, $p=3.08\times 10^{-7}$; Figura~\ref{fig:pilot300}b). F\'utbol Asociaci\'on ($n=96$) registr\'o la mayor tasa de inclusi\'on (69.8\%, derivando el 86.3\% de sus elegibles a \texttt{ABS-other}), seguido por Deportes de Cancha Cubierta ($n=94$; 55.3\% Include, aportando 25 candidatos \texttt{FT-d-indoor-CV} y 7 \texttt{FT-b-dataset}). En Futsal ($n=83$), el 37.3\% fue incluido y el 22.9\% marcado \texttt{Maybe} (46 candidatos totales en \texttt{FT-futsal}), mientras que \textbf{32 de las 33 exclusiones en futsal (97.0\%)} obedecieron a \textit{Sin m\'etodo de an\'alisis del rendimiento} (fisiolog\'ia, lesiones, antropometr\'ia o docencia), confirmando emp\'iricamente la amplitud deliberada del Bloque~A. En contraste, en los registros no estratificados de \textit{Otros / CV gen\'erica} ($n=27$), el \textbf{66.7\% (18/27) fue excluido} ---17/18 por \textit{No es un deporte de equipo}---, validando nuestra decisi\'on de aislar los 240 registros gen\'ericos de IEEE Xplore de los estratos deportivos del SNAM.
+  \item \textbf{Prueba humana de necesidad multibasedatos y calibraci\'on nodal:} Los registros exclusivos de una sola base aportaron \textbf{56 de las 154 inclusiones humanas confirmadas (36.4\%)} m\'as 26 registros \texttt{Maybe} en los cuatro \'indices: Scopus aport\'o 31 inclusiones exclusivas, Web of Science 12, IEEE Xplore 9 y SPORTDiscus 4. Omitir cualquiera de las cuatro bases implicar\'ia perder evidencia revisada por pares elegible. Adem\'as, dos art\'iculos del corpus nodal ($N=23$) aparecieron en la muestra de 300 registros: \citet{RicoGonzalez2021} (\texttt{N21}, \texttt{PF3-00187}) fue codificado correctamente como \texttt{Include $\rightarrow$ FT-futsal}, mientras que \citet{MendezDominguez2017} (\texttt{N10}, \texttt{PF3-02981}) fue marcado \texttt{Maybe $\rightarrow$ FT-futsal} con la nota \textit{``Confirmar si se admiten cuestionarios t\'acticos sin observaci\'on directa de partidos''}, detectando con precisi\'on la excepci\'on de encuestas t\'acticas de la Tabla~\ref{tab:eligibility} para su refuerzo en reuni\'on de consenso.
+  \item \textbf{Taxonom\'ia en cinco temas de los 56 casos frontera \texttt{Maybe}:} El an\'alisis de contenido de las 56 notas agrup\'o toda la ambig\"uedad de tamizaje en cinco reglas operativas concretas antes de abordar los 2,825 registros restantes: (i) \textit{juego real frente a ejercicios aislados o pruebas t\'ecnicas} ($n=19$, 33.9\%); (ii) \textit{herramientas de transmisi\'on, control de c\'amara, realidad virtual o espectadores sin extracci\'on confirmada de eventos t\'acticos} ($n=11$, 19.6\%, todos \texttt{ABS-other}); (iii) \textit{fronteras espec\'ificas de futsal} ($n=10$, 17.9\%, todos \texttt{FT-futsal}: encuestas t\'acticas, seguimiento ocular, rastreo de \'arbitros, lesiones/cabeceos y carga interna/sRPE); (iv) \textit{conjuntos de datos multideporte donde debe confirmarse si existen subconjuntos separables de deportes de equipo} ($n=9$, 16.1\%); y (v) \textit{revisiones, transferibilidad notacional y un registro de SPORTDiscus sin resumen} ($n=7$, 12.5\%, \texttt{PF3-02991}).
+  \item \textbf{Proyecciones estratificadas de carga que validan la Opci\'on~B:} La estimaci\'on estratificada corregida por poblaci\'on finita sobre los 3,125 registros (Tabla~\ref{tab:pilot300} y Figura~\ref{fig:pilot300}c) proyecta \textbf{1,633 $\pm$ 160 inclusiones confirmadas} (IC 95\%: 1,473--1,793), \textbf{576 $\pm$ 130 registros \texttt{Maybe}} para adjudicaci\'on (276 $\pm$ 90 en rutas \texttt{FT-*}) y \textbf{916 $\pm$ 146 exclusiones}. Crucialmente, solo \textbf{699 $\pm$ 136 inclusiones confirmadas (IC 95\%: 564--835)} ---incluidos \textbf{285 $\pm$ 85 estudios \texttt{FT-futsal}} (IC 95\%: 201--370)--- requerir\'an recuperaci\'on de texto completo, frente a \textbf{934 $\pm$ 135} en \texttt{ABS-other}, reduciendo en un \textbf{57.2\%} la carga de texto completo sin sacrificar exhaustividad en futsal.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados emp\'iricos de la ola completada de 300 registros tamizados manualmente (100/100 piloto + 200 ola extendida) por cohorte y estrato deportivo SNAM de Nivel~1, junto con proyecciones estratificadas para el acervo completo ($N=3,125$).}
+\label{tab:pilot300}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.45cm} rrrrrrr >{\raggedright\arraybackslash}p{2.9cm} @{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}Cohorte / Estrato deportivo} & \textbf{\color{navy}$n$} & \textbf{\color{navy}Inc.\ FT} & \textbf{\color{navy}Inc.\ ABS} & \textbf{\color{navy}Maybe} & \textbf{\color{navy}Excl.} & \textbf{\color{navy}Inc.\ \%} & \textbf{\color{navy}Exc.\ \%} & \textbf{\color{navy}Motivo excl.\ principal} \\
+\midrule
+Piloto original (1--100) & 100 & 25 & 24 & 20 & 31 & 49.0\% & 31.0\% & Sin m\'et.\ (20); No eq.\ (11) \\
+Ola extendida (101--300) & 200 & 43 & 62 & 36 & 59 & 52.5\% & 29.5\% & Sin m\'et.\ (33); No eq.\ (25) \\
+\midrule
+Futsal (Bloque~A + piloto) & 83 & 28 & 3 & 19 & 33 & 37.3\% & 39.8\% & Sin m\'etodo rend.\ (32/33) \\
+Cancha cubierta (BB/HB/VB) & 94 & 28 & 24 & 20 & 22 & 55.3\% & 23.4\% & Sin m\'et.\ (11); No eq.\ (11) \\
+F\'utbol Asociaci\'on & 96 & 10 & 57 & 12 & 17 & 69.8\% & 17.7\% & Sin m\'et.\ (9); No eq.\ (7) \\
+Otros / CV gen\'erica & 27 & 2 & 2 & 5 & 18 & 14.8\% & 66.7\% & No es deporte eq.\ (17/18) \\
+\midrule
+\textbf{Total tamizado} & \textbf{300} & \textbf{68} & \textbf{86} & \textbf{56} & \textbf{90} & \textbf{51.3\%} & \textbf{30.0\%} & \textbf{Sin m\'et.\ (53); No eq.\ (36)} \\
+\rowcolor{tint}\textbf{\color{navy}Proyecci\'on 3,125 (IC 95\%)} & \textbf{3,125} & \textbf{699$\pm$136} & \textbf{934$\pm$135} & \textbf{576$\pm$130} & \textbf{916$\pm$146} & \textbf{52.3\%} & \textbf{29.3\%} & \textbf{Futsal FT: 285$\pm$85} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2.5pt}
+\parbox{\linewidth}{\footnotesize\color{slate}Inc.\ FT: inclusiones confirmadas en las cinco rutas de texto completo (\texttt{FT-futsal} 27, \texttt{FT-d-indoor-CV} 22, \texttt{FT-b-dataset} 9, \texttt{FT-c-xG} 7, \texttt{FT-a-review} 3); Inc.\ ABS: inclusiones en \texttt{ABS-other}. Homogeneidad (Piloto 100 frente a Ola 200): $\chi^2=0.352$, $\mathrm{gl}=2$, $p=0.839$. Asociaci\'on con estrato deportivo: $\chi^2=40.864$, $\mathrm{gl}=6$, $p=3.08\times 10^{-7}$. Una exclusi\'on de f\'utbol correspondi\'o a \textit{Tipo de estudio no elegible}. Errores de codificaci\'on $=0/300$.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_pilot_screening_300.pdf}
+\caption{Resultados emp\'iricos de la ola completada de 300 registros tamizados manualmente ($9.6\%$ del conjunto de 3,125): (a) estabilidad de decisiones entre el piloto estratificado de 100 registros y la ola extendida de 200 ($\chi^2=0.35$, $p=0.839$); (b) decisiones humanas por estrato deportivo SNAM de Nivel~1 ($\chi^2=40.86$, $p=3.1\times 10^{-7}$); (c) proyecciones estratificadas corregidas por poblaci\'on finita para todo el corpus ($N=3,125$; IC 95\%) validando la reducci\'on del 57\% en carga de texto completo con la Opci\'on~B.}
+\label{fig:pilot300}
+\end{figure}
+
+\subsection{S\'intesis t\'ecnica de evidencia del corpus nodal de anclaje (\texorpdfstring{$N=23$}{N=23})}
+La Tabla~\ref{tab:nodal_corpus} cataloga los $N=23$ art\'iculos nodales curados (10 de futsal, 9 de f\'utbol, 2 de deportes de cancha cubierta y 2 revisiones multideporte; 19/23 recuperados de forma independiente en el conjunto de 3,125 registros) sintetizados a lo largo de las siete etapas de canalizaci\'on.
+
+\begin{table}[htbp]
+\centering
+\caption{Corpus nodal de anclaje curado ($N = 23$ estudios \'unicos; 19/23 verificados dentro del conjunto de 3,125 registros).}
+\label{tab:nodal_corpus}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.9cm}l>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{4.05cm}>{\raggedright\arraybackslash}p{4.35cm}@{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}ID} & \textbf{\color{navy}Estudio} & \textbf{\color{navy}Deporte} & \textbf{\color{navy}Pilar} & \textbf{\color{navy}M\'etodo / Modelo principal} & \textbf{\color{navy}Hallazgo publicado clave / Valor PRISMA} \\
+\midrule
+N01 & \citet{Ismail2019}$^\dagger$ & Futsal & T\'actica/KPI & Regresi\'on log\'istica binaria; posesi\'on h\'ibrida & Remates e \'indice de posesi\'on total ($p<0.01$; 40 partidos Mundial); \% bruto no predice. \\
+N02 & \citet{Naik2022}$^\dagger$ & Multideporte & CV/Tracking & Revisi\'on integral de canalizaciones CV & Mapea canalizaciones cancha/jugador/bal\'on, retos de iluminaci\'on y datasets p\'ublicos. \\
+N03 & \citet{Begmatov2024}$^\dagger$ & Futsal & CV/Tracking & YOLOv8 + transferencia en Roboflow & Detecci\'on de jugadores/bal\'on en futsal; se\~nala oclusi\'on y desenfoque; sin mAP/MOT. \\
+N04 & \citet{Aliyarov2023} & F\'utbol & CV/Tracking & Revisi\'on de CV, ML, vestibles y big data & Marco conceptual de \textit{scouting} en 4 pilares (revista regional no indexada). \\
+N05 & \citet{DeMoraes2022}$^\dagger$ & Futsal & T\'actica/KPI & Modelos mixtos medidas repetidas (AIC/BIC) & 8$\times$5\,min supera 4$\times$10\,min ($p<0.001$; 1,122 goles); 33.4\% al final (+39.1\% 8.\textordmasculine{} bloque). \\
+N06 & \citet{Santana2025} & F\'utbol & T\'actica/KPI & An\'alisis notacional descriptivo & 163 goles (64 partidos); 19.8\% tard\'ios; ventana de 15\,min muy gruesa para futsal. \\
+N07 & \citet{Szwarc2020}$^\dagger$ & Futsal & T\'actica/KPI & Modelo observacional eficiencia portero & Portero: 58\% ofensivo / 42\% defensivo (62 partidos); 97\% retenci\'on, 87\% prevenci\'on. \\
+N08 & \citet{Yu2021} & Futsal & T\'actica/KPI & 12 KPIs ofensivos; distancia Mahalanobis & Zonas 1--2 ($\le 10$\,m) = 87\% de goles Mundial; min 36--40 = 20.1\%; falta validaci\'on. \\
+N09 & \citet{Bandara2024}$^\dagger$ & F\'utbol & xG/XAI & Random Forest en secuencias de 1--5 eventos & Factor de avance + 3--4 eventos; AUC val.\ 0.833, Brier 0.166; Euro 2020 AUC 0.827. \\
+N10 & \citet{MendezDominguez2017}$^\dagger$ & Futsal & T\'actica/KPI & Encuesta entrenadores ($n=129$); escala 1--5 & M\'axima criticidad: desventaja $\le 2$ goles, \'ultimos 8--10\,min, 5.\textordfeminine{}/6.\textordfeminine{} falta $\rightarrow$ 5v4. \\
+N11 & \citet{Cavus2022}$^\dagger$ & F\'utbol & xG/XAI & RF/GBDT + sobremuestreo ROSE; APs XAI & 315,430 remates; AUC 0.985, Brier 0.071, MCC 0.879; c\'odigo GitHub abierto y APs. \\
+N12 & \citet{Hewitt2023}$^\dagger$ & F\'utbol & xG/XAI & GBDT + variables portero/presi\'on (\textit{freeze}) & 15,575 remates StatsBomb; $r=0.902$ vs.\ referencia; xG ajustado por rol. \\
+N13 & \citet{Morais2014}$^\dagger$ & Futsal & CV/Tracking & 4 c\'am.\ Viola-Jones + homograf\'ia + PF & 7 partidos Full-HD (40$\times$20\,m); RMSE 0.60\,m con apariencia ($-20\%$); sin bal\'on/\'arb. \\
+N14 & \citet{Cabado2026}$^\dagger$ & Cancha cub. & CV/Tracking & YOLOv4 + homograf\'ia 4 pts + DenseNet23 & F1-macro 96.1\% balonmano / 92.5\% baloncesto; 34.04\,ms ($>25$\,fps); dataset Zenodo. \\
+N15 & \citet{Breytenbach2025}$^\dagger$ & F\'utbol & CV/Tracking & Homograf\'ia DLT; plantilla gen\'erica; $\mathrm{IoU_{seg}}$ & 132,000 pares campo--c\'amara; $\mathrm{IoU_{part}}=95.3\%$ vs.\ $\mathrm{IoU_{seg}}=83.9\%$ ($\sim$11\,pp oculto). \\
+N16 & \citet{Wang2014}$^\dagger$ & Cancha cub. & CV/Tracking & Inferencia de posesi\'on CRF + BOM + RF & Tracking del bal\'on centrado en posesi\'on; SR $>0.78$ a 100\,cm (+30--50\% en 8,480 cuad.). \\
+N17 & \citet{Rahimian2025}$^\dagger$ & F\'utbol & xG/XAI & xG log\'istico + $\beta_j(x_j-\mu_j)$ + LLM & ``Verbalizaci\'on'' autom\'atica para entrenadores; ROC-AUC 76--84\%, Brier 0.05--0.09. \\
+N18 & \citet{Na2026}$^\dagger$ & F\'utbol & CV/Tracking & CBAM-YOLOv5 + DeepSORT + UKF + DIoU & mAP@0.5 90.56\%, MOTA 76.84\%, prec.\ equipo 91.46\%, 34.6\,FPS, $-35.4\%$ cambios ID. \\
+N19 & \citet{Ribeiro2023}$^\dagger$ & Futsal & Monitoreo & An\'alisis de rutas (sRPE, TQR, WBs, CMJ-cv) & 2 temporadas (46 sem.); explica 31\% rendimiento en partido; CMJ-cv $r=-0.33^*$. \\
+N20 & \citet{Santi2023}$^\dagger$ & Futsal & T\'actica/KPI & Notaci\'on en video (Focus X2; Zonas A--I) & 364 partidos, 6,603 eventos; Zona B 48.0\%, juego abierto 77.0\%, contra 36.4\%, min 35--40 19.8\%. \\
+N21 & \citet{RicoGonzalez2021}$^\dagger$ & Futsal & T\'actica/KPI & Revisi\'on sistem\'atica datos posicionales & Sintetiza m\'etricas LPS/UWB/\'opticas (centroides, distancia interpersonal, sincron\'ia). \\
+N22 & \citet{Watson2021} & Multideporte & Monitoreo & PRISMA-ScR + SNAM + seriaci\'on Fiedler & Ancla metodol\'ogica SNAM: 357 art\'iculos (67 cancha, 7 futsal); densidad 0.16--0.22; MATLAB. \\
+N23 & \citet{Hassani2023}$^\dagger$ & F\'utbol & xG/XAI & F\'ormula oclusi\'on Kos Angle + GBC/RFC & 68,382 remates de f\'utbol; Recall $+7.7\%$ a $+33.0\%$, Brier 0.0787; SHAP 37.1--53.6\%. \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\linewidth}{\footnotesize\color{slate}$^\dagger$Recuperado de forma independiente dentro del conjunto de 3,125 registros de noviembre de 2026 (19/23 en total; 19/19 [100\%] de los art\'iculos indexados de futsal/CV/xG).}
+\end{table}
+
+\paragraph{Adquisici\'on de video, geometr\'ia de cancha y calibraci\'on.}
+La proyecci\'on precisa de p\'ixeles a coordenadas m\'etricas resulta indispensable para derivar velocidades, radios de presi\'on y \'angulos de disparo. \citet{Morais2014} establecieron la \'unica referencia multic\'amara de futsal sobre siete partidos Full-HD (30\,fps) grabados por cuatro c\'amaras cenitales fijas en una cancha de $40\times 20\text{ m}$, logrando un RMSE global de 0.73\,m mediante mezclas gaussianas 2D fusionadas por homograf\'ia y reduciendo el error un 20\% hasta 0.60\,m con un modelo adaptativo de apariencia. En f\'utbol, \citet{Breytenbach2025} auditaron la homograf\'ia DLT en 132,000 configuraciones sint\'eticas e introdujeron la intersecci\'on sobre uni\'on segmentada ($\mathrm{IoU_{seg}}$): aunque la $\mathrm{IoU_{part}}$ de toda la cancha promedi\'o 95.3\%, la $\mathrm{IoU_{seg}}$ sobre demarcaciones internas cay\'o al 83.9\% ($\sim 11$ puntos porcentuales de error oculto en zonas de remate). En consecuencia, los despliegues en gimnasios universitarios fijos deben calibrarse directamente contra las medidas f\'isicas reales (40$\times$20\,m, arco de 6\,m, punto de 10\,m y porter\'ia de 3\,m) y verificarse con $\mathrm{IoU_{seg}}$ sobre el arco de 6\,m antes de extraer variables espaciales. Cuando basta el reconocimiento grueso de fases t\'acticas, \citet{Cabado2026} demostraron que proyectar detecciones y vectores de velocidad mediante homograf\'ia de cuatro puntos a un cuadro sint\'etico 2D de $224\times 224$ desacopla la clasificaci\'on de la iluminaci\'on del gimnasio y de la perspectiva angular \citep{Naik2022}.
+
+\paragraph{Detecci\'on de objetos, seguimiento multiobjeto e inferencia de posesi\'on.}
+Los detectores profundos de una etapa reemplazan a los algoritmos cl\'asicos como Viola--Jones \citep{Morais2014}. \citet{Begmatov2024} entrenaron YOLOv8 por transferencia en Roboflow sobre video de futsal, confirmando viabilidad para jugadores y bal\'on pero documentando degradaci\'on severa por desenfoque del bal\'on y aglomeraciones densas, sin reportar mAP completo, clase de portero ni seguimiento multicuadro. Para manejar aceleraciones no lineales y oclusiones, \citet{Na2026} integraron m\'odulos de atenci\'on CBAM en YOLOv5 y sustituyeron el filtro lineal de DeepSORT por un Filtro de Kalman Unscented (UKF) con asociaci\'on Distance-IoU (DIoU), alcanzando $\mathrm{mAP@0.5}=90.56\%$, $\mathrm{MOTA}=76.84\%$, precisi\'on de equipo de 91.46\% y 34.6\,FPS mientras reduc\'ian los cambios de identidad en un 35.4\%. Para el bal\'on altamente ocluido bajo techo, \citet{Wang2014} invirtieron el paradigma tradicional infiriendo primero qui\'en posee el bal\'on mediante un Campo Aleatorio Condicional (CRF), un Mapa de Ocupaci\'on del Bal\'on (BOM) multic\'amara y Random Forest, logrando una Tasa de \'Exito $>0.78$ dentro de 100\,cm (+30--50\% sobre detecci\'on directa en secuencias de 8,480 cuadros). Combinar seguimiento YOLO+UKF/DIoU con recuperaci\'on CRF centrada en posesi\'on y clasificaci\'on compacta DenseNet23 en cuadros sint\'eticos 2D \citep{Cabado2026} (F1-macro 96.1\% en balonmano y 92.5\% en baloncesto a 34.04\,ms/cuadro) ofrece una arquitectura integral directamente adaptable al futsal.
+
+\paragraph{Taxonom\'ia de eventos, din\'amica reglamentaria y KPIs t\'acticos.}
+Los estudios nodales de futsal establecen cinco reglas estructurales. Primero, el porcentaje bruto de posesi\'on no discrimina resultados, mientras que los remates totales y un \textit{\'indice compuesto de posesi\'on total} que separa posesi\'on ofensiva y defensiva diferencian significativamente a los ganadores mundialistas ($p<0.01$; \citealp{Ismail2019}). Segundo, el 58\% de las acciones del portero de futsal son ofensivas (41\% ganancia territorial, 12.6\% retenci\'on con 97\% de efectividad) frente al 42\% defensivas (28.2\% prevenci\'on de gol con 87\% de efectividad; \citealp{Szwarc2020}), exigiendo una clase visual expl\'icita \texttt{goalkeeper}. Tercero, los modelos mixtos sobre 1,122 goles de la Liga Brasile\~na probaron que ocho bloques de 5 minutos a reloj efectivo superan a cuatro de 10 minutos ($p<0.001$), concentrando el 33.4\% de goles en el tramo final con un repunte de $+39.1\%$ en el octavo bloque \citep{DeMoraes2022} ---corroborado en Mundiales (20.1\% en min 36--40; \citealp{Yu2021}) y Liga Tailandesa (19.8\% en min 35--40; \citealp{Santi2023}), impulsado por desventajas $\le 2$ goles y quintas/sextas faltas que activan el portero-jugador 5v4 \citep{MendezDominguez2017}---, mientras que ventanas de 15 minutos propias del f\'utbol \citep{Santana2025} ocultan este cierre. Cuarto, la anotaci\'on se concentra en sectores centrales (87\% de goles mundialistas dentro de 10\,m, \citealp{Yu2021}; 48.0\% en Zona~B central-frontal y 36.4\% por contraataque, \citealp{Santi2023}). Quinto, la sincron\'ia posicional \citep{RicoGonzalez2021} y el monitoreo semanal de carga/disposici\'on (sRPE, bienestar y CMJ-cv explicando el 31\% de la varianza del rendimiento; \citealp{Ribeiro2023}) subrayan por qu\'e el seguimiento \'optico resuelve el vac\'io de monitoreo en interiores sin GPS documentado por \citet{Watson2021}.
+
+\paragraph{Modelaci\'on de goles esperados (xG) y salidas explicables.}
+Los cinco estudios nodales de xG se desarrollaron exclusivamente en f\'utbol asociaci\'on ($n=5/23$; cero en futsal), progresando sobre cinco ejes: secuencias de 3--4 eventos previos con factor de avance (Random Forest AUC val.\ $=0.833$, Euro~2020 AUC $=0.827$; \citealp{Bandara2024}); sobremuestreo ROSE con Perfiles Agregados (AP) para explicabilidad condicional sobre 315,430 remates (AUC $=0.985$, Brier $=0.071$; \citealp{Cavus2022}); distancia del portero y radio de presi\'on en cuadros congelados ($r=0.902$ frente a modelos comerciales; \citealp{Hewitt2023}); oclusi\'on angular continua mediante el \textit{Kos Angle} en 68,382 remates, elevando la exhaustividad de Random Forest en $+33.04\%$ y de Gradient Boosting en $+22.81\%$ (Brier $=0.0787$) con 37.1--53.6\% de importancia SHAP ---m\'as del doble que el \'angulo bruto $\theta$--- \citep{Hassani2023}; y verbalizaci\'on autom\'atica con LLMs (\textit{wordalisation}) traduciendo contribuciones log-odds $\beta_j(x_j-\mu_j)$ en reportes t\'acticos (ROC-AUC 76--84\%, Brier 0.05--0.09; \citealp{Rahimian2025}). Dado que trasladar pesos o anchos de oclusi\'on calibrados en f\'utbol a una cancha de $40\times 20\text{ m}$ sin datos emp\'iricos de futsal introducir\'ia sesgos no validados, la Tabla~\ref{tab:xg_features} codifica estos hallazgos estrictamente como familias candidatas de predictores para calibraci\'on emp\'irica sobre video real de la UCR.
+
+\begin{table}[htbp]
+\centering
+\caption{Especificaci\'on de predictores xG candidatos para futsal sintetizada del corpus nodal ($N=23$) para calibraci\'on emp\'irica en video real.}
+\label{tab:xg_features}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}p{6.6cm} @{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}Familia} & \textbf{\color{navy}Variables candidatas para futsal} & \textbf{\color{navy}Ancla nodal y regla de validaci\'on emp\'irica} \\
+\midrule
+Geometr\'ia del remate & Coordenadas calibradas $(x,y)$ en cancha de $40\times 20\text{ m}$; distancia $d$; \'angulo bruto $\theta$; \'angulo libre (\textit{Kos Angle}); zona (Zonas 1--3 / A--I). & \citet{Hassani2023,Cavus2022,Yu2021,Santi2023}; calibrar emp\'iricamente los anchos efectivos de oclusi\'on en remates anotados de futsal en vez de importar constantes de f\'utbol. \\
+Estado defensivo y portero & Distancia del portero al centro del arco; cobertura angular; defensores en radio de presi\'on; indicador de arco vac\'io (5v4). & \citet{Hewitt2023,Szwarc2020,Hassani2023}; requiere clase YOLO independiente \texttt{goalkeeper}. \\
+Secuencia previa & Secuencia de 1--4 eventos previos (pase, regate, pared, robo, segundo palo); factor de avance; origen de posesi\'on. & \citet{Bandara2024,Wang2014,Ismail2019}; evaluar horizontes cortos ($k=1\text{--}4$) acordes a transiciones bajo techo. \\
+Tipo de jugada y t\'ecnica & Tipo de jugada (posicional, contraataque, bal\'on parado, penal 6\,m, tiro libre 10\,m sin barrera); borde interno vs.\ puntera. & \citet{Santi2023,Cabado2026,Santana2025}; modelar tiros libres sin barrera por $\ge 6.$\textordfeminine{} falta como r\'egimen propio. \\
+Reglas y tiempo & Minuto efectivo; bloque de 5\,min (1--8); diferencia en marcador; faltas acumuladas (0--5, $\ge 6$); estado 5v4 y tarjeta roja. & \citet{DeMoraes2022,MendezDominguez2017}; sincronizar estrictamente al reloj efectivo detenido. \\
+Disposici\'on (opcional) & sRPE semanal previo, bienestar y estabilidad CMJ-cv cuando se monitoreen. & \citet{Ribeiro2023,Watson2021}; modificador contextual de disposici\'on f\'isica. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mapa de Evidencia y Brechas del corpus nodal en siete etapas y RQ1--RQ5}\label{sec:egm}
+El mapeo de cada estudio nodal sobre las siete etapas de la canalizaci\'on conceptual y las cinco preguntas PRISMA (Figura~\ref{fig:egm}) cuantifica tanto la fragmentaci\'on disciplinaria como los vac\'ios propios del futsal. En los $N=23$ estudios, cada art\'iculo cubre un promedio de apenas \textbf{2.43 de 7 etapas} (m\'aximo 5/7 en \citealp{Cabado2026} y \citealp{Naik2022}; m\'aximo 4/7 entre estudios emp\'iricos de futsal en \citealp{Morais2014}). Solo \textbf{2 de 23 estudios (8.7\%)} enlazan visi\'on por computador/seguimiento con m\'etricas avanzadas (\citealp{RicoGonzalez2021}; \citealp{Hassani2023}), y \textbf{0 de 23 (0.0\%)} implementan una canalizaci\'on completa extremo a extremo de video a xG y XAI para entrenadores. En los estudios directos de futsal ($n=10$), la s\'olida cobertura en eventos (7/10, 70\%) y KPIs (7/10, 70\%) colapsa en las etapas iniciales y finales: solo \textbf{1/10 (10\%)} aborda calibraci\'on \citep{Morais2014}, \textbf{2/10 (20\%)} adquisici\'on y detecci\'on, \textbf{2/10 (20\%)} seguimiento, \textbf{0/10} modelaci\'on xG (frente a 5/13 en f\'utbol; RQ4) y \textbf{0/10} datos abiertos, c\'odigo abierto o XAI (frente a 9/13 [69.2\%] transferibles; RQ5). Cada brecha cr\'itica del futsal es compensada por los Bloques~B--D transferibles, validando emp\'iricamente el dise\~no interdeportivo de la revisi\'on.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_nodal_evidence_gap_matrix.pdf}
+\caption{Mapa de Evidencia y Brechas del corpus nodal curado ($N=23$): (a) matriz exacta de cobertura por etapa agrupada por dominio deportivo ($\dagger$ indica los 19/23 estudios verificados en el conjunto de 3,125; ``xG'' se\~nala modelos xG dedicados; promedio $=2.43$ etapas/art\'iculo; flujo extremo a extremo $=0/23$); (b) evidencia directa en futsal ($n=10$) frente a evidencia transferible ($n=13$) en las siete etapas y brechas cr\'iticas de s\'intesis.}
+\label{fig:egm}
+\end{figure}
+
+\subsection{Topolog\'ia SNAM de Nivel~1 alineada con PRISMA y auditor\'ia de reproducibilidad nodal}
+La ejecuci\'on del SNAM estratificado de Nivel~1 \citep{Watson2021} sobre los 3,125 registros candidatos confirma que las brechas nodales reflejan una fractura estructural global de la literatura recuperada (Tabla~\ref{tab:snam_strata} y Figura~\ref{fig:snam_net}). En \textbf{Futsal ($n=877$)}, la densidad de coocurrencia de v\'inculos fuertes ($\ge 1\%$ del estrato) es de apenas \textbf{0.152} (16/105 aristas; $\lambda_2=0.603$), frente a \textbf{0.514} en \textbf{Deportes de Cancha Cubierta ($n=910$)} y \textbf{0.686} en \textbf{F\'utbol Asociaci\'on ($n=1,098$)}: una \textbf{brecha de dispersi\'on de 4.5 veces}. El n\'ucleo de futsal se compone casi exclusivamente de \textit{Tactical/Collective} (38.2\%), \textit{Load/Wearables} (18.0\%), \textit{Notational/KPIs} (17.8\%) y \textit{GK/5v4/Set Pieces} (17.3\%), mientras que la visi\'on por computador, detecci\'on, seguimiento y calibraci\'on aparecen en solo el \textbf{2.5\% de los registros de futsal (22 trabajos en 2010--2026)} frente al 39.1\% (356) en cancha cubierta y 35.9\% (394) en f\'utbol. Adem\'as, aparecieron \textbf{cero modelos xG de futsal FIFA est\'andar} en 877 registros (el \'unico acierto, \texttt{PF3-00352}, analiza f\'utbol 5 para ciegos), frente a 188 registros de xG/valoraci\'on de acciones (17.1\%) en f\'utbol. Esta disparidad en recuentos absolutos (22 frente a 356/394 en CV; 0 frente a 188 en xG est\'andar) demuestra rigurosamente la necesidad de los bloques transferibles.
+
+\begin{table}[htbp]
+\centering
+\caption{Topolog\'ia SNAM pre-cribado de Nivel~1 alineada con PRISMA por estrato deportivo del corpus candidato de 3,125 registros.}
+\label{tab:snam_strata}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.85cm} rrrrrr >{\raggedright\arraybackslash}p{3.85cm} @{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}Estrato deportivo} & \textbf{\color{navy}$n$} & \textbf{\color{navy}$\rho$ bruta} & \textbf{\color{navy}$\rho$ fuerte} & \textbf{\color{navy}$\lambda_2$} & \textbf{\color{navy}CV/Track $n$ (\%)} & \textbf{\color{navy}xG/VA $n$ (\%)} & \textbf{\color{navy}3 nodos centrales SNAM} \\
+\midrule
+Futsal (Bloque~A + piloto) & 877 & 0.571 & 0.152 & 0.603 & 22 (2.5\%) & 1$^*$ (0.1\%) & Tactical/Collective; Load/Wearables; Notational/KPIs \\
+Cancha cubierta (BB/HB/VB) & 910 & 0.905 & 0.514 & 0.874 & 356 (39.1\%) & 10 (1.1\%) & Tactical/Collective; Video/Multi-Cam; Deep Learning/CNN \\
+F\'utbol Asociaci\'on & 1,098 & 0.952 & 0.686 & 0.754 & 394 (35.9\%) & 188 (17.1\%) & Tactical/Collective; Video/Multi-Cam; Deep Learning/CNN \\
+\textbf{Todos los candidatos}$^\ddagger$ & \textbf{3,125} & \textbf{0.990} & \textbf{0.600} & \textbf{0.788} & \textbf{820 (26.2\%)} & \textbf{201 (6.4\%)} & \textbf{Tactical/Collective; Video/Multi-Cam; Deep Learning/CNN} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2.5pt}
+\parbox{\linewidth}{\footnotesize\color{slate}$\rho$ bruta: densidad sin ponderar en $K=15$ nodos; $\rho$ fuerte: densidad con aristas en $\ge 1\%$ del estrato; $\lambda_2$: conectividad algebraica de Fiedler de $L=D^{-1/2}(D-A)D^{-1/2}$. $^*$\'Unico acierto xG en futsal (\texttt{PF3-00352}) modela f\'utbol 5 para ciegos; xG futsal FIFA est\'andar $=0$. $^\ddagger$Incluye 240 registros gen\'ericos/multideporte de CV (confirmados 66.7\% excluidos en la Secci\'on~\ref{sec:pilot300}).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_snam_stratified_networks.pdf}
+\caption{Topolog\'ia SNAM de Nivel~1 alineada con PRISMA en los tres estratos deportivos exclusivos ($N=3,125$; aristas con coocurrencia $\ge 1\%$ en el estrato, siguiendo a \citealp{Watson2021}). El \'area escala con la prevalencia (\%), los nodos centrales se atraen al n\'ucleo y el color distingue visi\'on por computador/percepci\'on (azul) de anal\'itica t\'actica, xG, reglamentaria y f\'isica (rojo).}
+\label{fig:snam_net}
+\end{figure}
+
+La seriaci\'on espectral por vector de Fiedler sobre los 3,125 registros ($\lambda_2=0.788$; Figura~\ref{fig:fiedler}a) particion\'o autom\'aticamente la literatura en dos bloques diagonales coherentes ---un bloque superior izquierdo de visi\'on por computador (\textit{Obj.\ Detection/YOLO} hasta \textit{Pose \& Kinematics}) y un bloque inferior derecho de anal\'itica deportiva (\textit{Tactical/Collective} hasta \textit{xG/Action Value})--- enlazados globalmente por \textit{Tactical/Collective}. Los rangos comparativos de centralidad (Figura~\ref{fig:fiedler}b) revelan una inversi\'on estructural completa: en Futsal, \textit{Notational/KPIs} (rango~2), \textit{Load/Wearables} (rango~3) y \textit{GK/5v4/Set Pieces} (rango~3--4) ocupan el centro mientras \textit{YOLO} (rango~11--12), \textit{Deep Learning} (rango~10--11), \textit{Action Recognition} (rango~14--15) y \textit{xG} (rango~14) quedan en la periferia, en tanto \textit{Video/Multi-Cam}, \textit{Deep Learning} y \textit{YOLO} anclan Cancha Cubierta y F\'utbol. Complementariamente, la auditor\'ia de reproducibilidad en seis indicadores del corpus nodal ($N=23$; Figura~\ref{fig:nodal_bib}) evidencia que, pese al 82.6\% de acceso abierto y al 80.0\% de protocolos de anotaci\'on claros, persisten d\'eficits severos en los estudios emp\'iricos ($n=19$--20): \textbf{50.0\% no comparte datos}, \textbf{65.0\% no comparte c\'odigo} (solo 15.0\% abierto: \citealp{Cavus2022,Breytenbach2025,Watson2021}) y \textbf{47.4\% carece de validaci\'on en partidos no vistos}, sin ning\'un estudio de futsal con datos abiertos de video o seguimiento.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_fiedler_seriated_heatmap.pdf}
+\caption{Seriaci\'on espectral por vector de Fiedler y rangos comparativos de centralidad sobre los 3,125 registros candidatos siguiendo a \citet{Watson2021}: (a) matriz de similitud coseno permutada por el vector de Fiedler de $L=D^{-1/2}(D-A)D^{-1/2}$ ($\lambda_2=0.788$); (b) rangos de centralidad (1 = nodo central, 15 = perif\'erico) en Futsal, Cancha Cubierta y F\'utbol Asociaci\'on.}
+\label{fig:fiedler}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_nodal_bibliometrics.pdf}
+\caption{Corpus nodal de anclaje curado ($N=23$): (a) perfil anual por pilar metodol\'ogico; (b) auditor\'ia de recuperaci\'on en el conjunto de 3,125 registros (19/19 art\'iculos indexados de futsal/CV/xG capturados); (c) auditor\'ia de transparencia metodol\'ogica en los seis indicadores.}
+\label{fig:nodal_bib}
+\end{figure}
+
+\section{Discusi\'on}
+\subsection{Hoja de ruta aplicada para el Proyecto Pry01-135-2026 de la Universidad de Costa Rica}
+La evidencia convergente de la ola inicial de 300 registros, la topolog\'ia SNAM de Nivel~1, el Mapa de Evidencia y Brechas en siete etapas y la auditor\'ia de reproducibilidad se traduce en cinco recomendaciones concretas para el Proyecto Pry01-135-2026 de la UCR (2026--2027), orientado a anotar al menos 250 secuencias de video de los equipos masculino y femenino de la Sede de Occidente en San Ram\'on:
+\begin{enumerate}
+  \item \textbf{Captura multi\'angulo y adquisici\'on de alto contraste:} El Proyecto Pry01-135-2026 integra tres c\'amaras HD fijas sensibles al movimiento m\'as un dron HD cenital y balones reflectivos. Nuestra s\'intesis respalda este hardware: la triangulaci\'on multic\'amara reduce el error de localizaci\'on a 0.60\,m en futsal \citep{Morais2014}, mientras que el contraste del bal\'on contrarresta el desenfoque de movimiento documentado por \citet{Begmatov2024}.
+  \item \textbf{Calibraci\'on DLT espec\'ifica del sitio verificada con $\mathrm{IoU_{seg}}$:} Ante apenas 1/10 estudios de calibraci\'on en futsal, las matrices de homograf\'ia deben ajustarse directamente a las l\'ineas f\'isicas medidas de 40$\times$20\,m del gimnasio de la UCR y auditarse con $\mathrm{IoU_{seg}}$ \citep{Breytenbach2025} en el arco de 6\,m y el punto de 10\,m antes de extraer m\'etricas espaciales.
+  \item \textbf{Esquema Roboflow de cinco clases y seguimiento resistente a oclusiones:} La anotaci\'on debe separar \texttt{player}, \texttt{goalkeeper}, \texttt{referee}, \texttt{ball} y \texttt{goal\_frame} para preservar el rol ofensivo del portero \citep{Szwarc2020} y los estados 5v4 \citep{MendezDominguez2017}. Integrar detecci\'on YOLO con atenci\'on CBAM, seguimiento UKF+DIoU \citep{Na2026} y recuperaci\'on del bal\'on CRF/BOM centrada en posesi\'on \citep{Wang2014} apunta directamente al umbral $>85\%$ en Precisi\'on/Exhaustividad/F1 controlando cambios de identidad ante sustituciones volantes, acoplado a clasificaci\'on de fases con DenseNet23 en cuadros sint\'eticos 2D ($>25$\,fps; \citealp{Cabado2026}).
+  \item \textbf{Calibraci\'on emp\'irica del primer modelo abierto xG de futsal FIFA:} Al confirmarse cero modelos xG para futsal FIFA est\'andar en 877 registros y $N=23$ nodos, calibrar emp\'iricamente los predictores de la Tabla~\ref{tab:xg_features} ---oclusi\'on angular libre siguiendo a \citet{Hassani2023}, secuencias de 3--4 eventos previos \citep{Bandara2024}, bloques efectivos de 8$\times$5 minutos \citep{DeMoraes2022}, \'indices de posesi\'on h\'ibrida \citep{Ismail2019} y estados de faltas/5v4--- sobre video real de la UCR representa una contribuci\'on cient\'ifica original de alto impacto. Integrar SHAP / Perfiles Agregados \citep{Cavus2022}, \textit{wordalisation} \citep{Rahimian2025} y redes SNAM \citep{Watson2021} generar\'a reportes semanales accionables para entrenadores.
+  \item \textbf{Liderazgo en ciencia abierta:} Resolver las cinco reglas frontera de los 56 casos \texttt{Maybe} identificadas en la Secci\'on~\ref{sec:pilot300}, completar los 2,825 registros pendientes en GitHub y liberar posteriormente el conjunto anonimizado de m\'as de 250 secuencias de futsal de la UCR junto con su c\'odigo Python cerrar\'a directamente el d\'eficit de 0/10 estudios abiertos en futsal.
+\end{enumerate}
+
+\subsection{Brechas metodol\'ogicas sist\'emicas y riesgos de transferencia}
+La s\'intesis conjunta de la topolog\'ia de 3,125 registros y la matriz nodal expone cuatro limitaciones sist\'emicas del campo. Primero, \textbf{los benchmarks abiertos y modelos xG de futsal son inexistentes}: ning\'un estudio nodal de futsal libera video anotado ni trayectorias, y existen cero modelos xG de futsal FIFA est\'andar en cuatro grandes bases de datos. Segundo, \textbf{la fragmentaci\'on de extremo a extremo es generalizada}: la seriaci\'on de Fiedler (Figura~\ref{fig:fiedler}a) y el Mapa de Evidencia y Brechas (0/23 extremo a extremo; 2.43/7 etapas/art\'iculo; 2/23 enlazando CV con m\'etricas) confirman que la visi\'on por computador rara vez propaga trayectorias hacia m\'etricas t\'acticas mientras la ciencia del futsal depende de la notaci\'on manual, dejando sin estudiar la propagaci\'on de errores extremo a extremo. Tercero, \textbf{transferir par\'ametros de f\'utbol a futsal sin validaci\'on conlleva sesgos sistem\'aticos}: la cancha menor, porter\'ia m\'as estrecha, reloj efectivo, sextas faltas sin barrera y juego 5v4 invalidan la importaci\'on acr\'itica de coeficientes xG o anchos corporales de f\'utbol. Cuarto, \textbf{los l\'imites de proyecci\'on planar 2D} se\~nalados por \citet{Hassani2023} y \citet{Breytenbach2025} omiten la elevaci\'on vertical del bal\'on y la orientaci\'on corporal 3D, motivando la triangulaci\'on multic\'amara o estimaci\'on ligera de pose 2D/3D en futuras iteraciones.
+
+\subsection{Limitaciones}
+Cuatro l\'imites metodol\'ogicos transparentes acotan estos hallazgos. Primero, consultar cuatro bases en ingl\'es, espa\~nol y portugu\'es puede omitir preprints, tesis o revistas regionales no indexadas \citep{Aliyarov2023,Yu2021}, mitigado mediante el rastreo planificado de citas en OpenAlex; una prueba piloto en arXiv solo hall\'o un registro de futsal posterior a 2010. Segundo, aunque los primeros 300 registros (100/100 piloto de calibraci\'on m\'as 200 de ola extendida) est\'an completamente tamizados con cero errores de codificaci\'on, restan 2,825 registros pendientes; adem\'as, dado que el archivo entregado consolid\'o las decisiones en una sola columna de consenso, el $\kappa$ de Cohen pareado y el PABAK previos al consenso aguardan el archivo de las hojas individuales separadas, y los 200 registros de la ola extendida provinieron del tramo alfab\'etico final (\texttt{T}--\texttt{Y}) en lugar de un sorteo aleatorio adicional (mitigado al verificar homogeneidad distribucional frente al piloto aleatorio de 100 registros, $p=0.839$, y estratificar las proyecciones por deporte). Tercero, el SNAM de Nivel~1 se basa en miner\'ia textual sobre t\'itulos, res\'umenes y palabras clave con asimetr\'ia de denominadores entre el Bloque~A y los Bloques~B--D, mitigada reportando recuentos absolutos, validando emp\'iricamente los estratos contra las 300 decisiones humanas ($p=3.08\times 10^{-7}$) y reservando el SNAM definitivo de Nivel~2 para el corpus verificado post-cribado. Cuarto, al no existir a\'un datos emp\'iricos de seguimiento de remates en futsal, esta revisi\'on evita simulaciones geom\'etricas sint\'eticas y restringe su s\'intesis de xG a hallazgos publicados auditados y especificaciones comprobables.
+
+\section{Conclusiones}
+Este estudio aporta un marco de revisi\'on conforme a PRISMA-ScR y PRISMA-S, una infraestructura verificada de cribado multibasedatos de 3,125 registros, resultados emp\'iricos de calibraci\'on sobre los primeros 300 registros tamizados manualmente, una auditor\'ia SNAM de dos niveles adaptada de \citet{Watson2021}, un Mapa de Evidencia y Brechas auditado en siete etapas sobre $N=23$ estudios nodales y un archivo abierto reproducible en GitHub. Emergen cinco conclusiones respaldadas por evidencia: (1) el rastreo multibasedatos es emp\'iricamente indispensable ---el 42.1\% de los registros candidatos y el 36.4\% (56/154) de las inclusiones humanas confirmadas provienen de registros exclusivos de una sola base en los cuatro \'indices, captur\'andose 19/19 art\'iculos nodales indexados de futsal/CV/xG---; (2) la ola completada de 300 registros demuestra estabilidad operativa ($p=0.839$), valida de forma contundente la estratificaci\'on deportiva del SNAM ($p=3.08\times 10^{-7}$), codifica cinco reglas de frontera a partir de 56 casos \texttt{Maybe} y confirma que la Opci\'on~B reduce la carga de texto completo en un 57.2\% ($699\pm 136$ \texttt{FT-*} proyectados frente a $934\pm 135$ \texttt{ABS-other}); (3) la literatura global de futsal exhibe una brecha de dispersi\'on de 4.5 veces en SNAM frente al f\'utbol (densidad 0.152 frente a 0.686), con solo 22 registros de visi\'on/seguimiento y cero modelos xG de futsal FIFA est\'andar; (4) el Mapa de Evidencia y Brechas nodal revela una fragmentaci\'on aguda (2.43/7 etapas/art\'iculo, 0/23 extremo a extremo, 0/10 estudios de futsal en xG o ciencia abierta) junto con d\'eficits severos de datos (50\%) y c\'odigo abierto (65\%); y (5) completar los 2,825 registros pendientes y calibrar emp\'iricamente predictores candidatos de xG sobre video real anotado constituyen la principal oportunidad cient\'ifica del Proyecto Pry01-135-2026 de la Universidad de Costa Rica.
+
+\section*{Disponibilidad de datos}
+Todos los datos, libros de tamizaje, scripts Python, cuadernos Jupyter ejecutados y salidas de auditor\'ia que respaldan este estudio se archivan abiertamente en el repositorio GitHub del proyecto (\url{https://github.com/enavaucr/futsal-scoping-review-protocol}; paquete \path{github_futsal_prisma_scr_v4/}). Las decisiones completadas de los 2,825 registros restantes, los registros pareados de $\kappa$ previo al consenso y las salidas del SNAM definitivo de Nivel~2 se depositar\'an en el mismo repositorio al finalizar el tamizaje.
+
+\section*{Material suplementario}
+El paquete completo de material suplementario en l\'inea que acompa\~na a este art\'iculo ---integrado por la lista PRISMA-ScR y los manuales operativos (Archivo~S1), las reglas FIFA Futsal 2024--2025 y de anotaci\'on (Archivo~S2), los libros Excel cegados y el libro consolidado de 300 registros junto con el corpus maestro de 3,125 registros (Archivo~S3), las matrices del corpus nodal ($N=23$), las tablas estad\'isticas de los 300 registros y la cola de adjudicaci\'on de 56 casos \texttt{Maybe} (Archivo~S4), los scripts deterministas en Python (Archivo~S5), el cuaderno Jupyter ejecutado (Archivo~S6), las siete figuras vectoriales PDF/PNG de alta resoluci\'on y la biblioteca BibTeX (Archivo~S7), as\'i como los manuscritos biling\"ues, metadatos de citaci\'on, licencias y flujo de verificaci\'on continua en GitHub Actions (Archivo~S8)--- se encuentra disponible p\'ublicamente en el repositorio GitHub del proyecto (\url{https://github.com/enavaucr/futsal-scoping-review-protocol}, directorio \path{github_futsal_prisma_scr_v4/}) y se cataloga elemento por elemento en el Ap\'endice~B (Tabla~\ref{tab:supp_github}).
+
+\section*{Agradecimientos}
+Los autores agradecen sinceramente al Cl\'uster de C\'omputo de Alto Rendimiento de la Universidad de Costa Rica, a la Vicerrector\'ia de Investigaci\'on de la Universidad de Costa Rica y a la Coordinaci\'on de Investigaci\'on de la Sede de Occidente por su apoyo institucional, computacional y log\'istico en el marco del Proyecto Pry01-135-2026 (\textit{Implementaci\'on de un protocolo para el an\'alisis del rendimiento deportivo mediante videos, utilizando algoritmos de inteligencia artificial: una aplicaci\'on en F\'utbol Sala}). Asimismo, los autores agradecen a los equipos masculino y femenino de futsal de la Universidad de Costa Rica, Sede de Occidente, por su colaboraci\'on y participaci\'on en esta iniciativa de investigaci\'on.
+
+\section*{Contribuciones de los autores}
+\textbf{J.\,L.\,S.-C., E.\,A.-N.\ y T.\,R.-S.:} conceptualizaci\'on, dise\~no metodol\'ogico, arquitectura de b\'usqueda PRISMA-S, an\'alisis bibliom\'etrico, SNAM y Mapa de Evidencia y Brechas, reproducibilidad computacional, supervisi\'on y redacci\'on del borrador original. \textbf{Y.\,G.-C.\ y M.\,S.-B.:} ejecuci\'on del tamizaje de t\'itulos y res\'umenes, codificaci\'on del piloto de calibraci\'on y ola inicial de 300 registros, anotaci\'on de casos frontera y refinamiento del protocolo. Todos los autores revisaron, editaron y aprobaron la versi\'on final del manuscrito.
+
+\section*{Conflicto de intereses}
+Los autores declaran no tener conflictos de inter\'es financieros ni no financieros relacionados con este trabajo.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt}
+\small
+\bibitem[Aliyarov et~al.(2023)]{Aliyarov2023} Aliyarov, Kh., Rikhsivoev, M., Arabboev, M., Begmatov, Sh., Saydiakbarov, S., Nosirov, Kh., Khamidjonov, Z., y Vakhkhobov, S. (2023). Artificial intelligence in performance analysis of football matches and players. \textit{Bulletin of TUIT: Management and Communication Technologies}, 3(19).
+\bibitem[Bandara et~al.(2024)]{Bandara2024} Bandara, I., Shelyag, S., Rajasegarar, S., Dwyer, D., Kim, E.-j., y Angelova, M. (2024). Predicting goal probabilities with improved xG models using event sequences in association football. \textit{PLOS ONE}, 19(10), e0312278. doi: 10.1371/journal.pone.0312278.
+\bibitem[Begmatov et~al.(2024)]{Begmatov2024} Begmatov, S., Arabboev, M., et al. (2024). Ball and player detection in futsal videos using YOLOv8 model. \textit{CEUR Workshop Proceedings}, 3885.
+\bibitem[Breytenbach y Grobler(2025)]{Breytenbach2025} Breytenbach, G. y Grobler, J. (2025). Evaluating the accuracy of a generic field template for camera calibration in soccer broadcast footage. \textit{SN Computer Science}, 6, 107. doi: 10.1007/s42979-024-03636-0.
+\bibitem[Cabado et~al.(2026)]{Cabado2026} Cabado, B., Guijarro-Berdi\~nas, B., y Padr\'on, E.\,J. (2026). Real-time analysis of indoor sports game situations through deep learning-based classification. \textit{Expert Systems With Applications}, 322, 132318. doi: 10.1016/j.eswa.2026.132318.
+\bibitem[Cavus y Biecek(2022)]{Cavus2022} Cavus, M. y Biecek, P. (2022). Explainable expected goal models for performance analysis in football analytics. En \textit{2022 IEEE 9th International Conference on Data Science and Advanced Analytics (DSAA)}, 1--9. doi: 10.1109/DSAA54385.2022.10032440.
+\bibitem[De~Moraes et~al.(2022)]{DeMoraes2022} De~Moraes, G.\,A., Soares, V.\,N., y Chiminazzo, J.\,G.\,C. (2022). Temporal analysis of goals scored in futsal: A comparison of two models. \textit{Human Movement}, 23(4), 63--69. doi: 10.5114/hm.2022.108319.
+\bibitem[Hassani y Lotfi(2023)]{Hassani2023} Hassani, K. y Lotfi, M. (2023). The Kos Angle, an optimizing parameter for football expected goals (xG) models. \textit{International Journal of Computer Science in Sport}, 22(2), 49--61. doi: 10.2478/ijcss-2023-0010.
+\bibitem[Hewitt y Karaku\c{s}(2023)]{Hewitt2023} Hewitt, J.\,H. y Karaku\c{s}, O. (2023). A machine learning approach for player and position adjusted expected goals in football (soccer). \textit{Franklin Open}, 4, 100034. doi: 10.1016/j.fraope.2023.100034.
+\bibitem[Ismail y Nunome(2019)]{Ismail2019} Ismail, S.\,I. y Nunome, H. (2019). The key performance indicators that discriminate winning and losing, and successful and unsuccessful teams during 2016 FIFA Futsal World Cup. \textit{Science and Medicine in Football}, 4(1), 68--75. doi: 10.1080/24733938.2019.1662937.
+\bibitem[M\'endez-Dom\'inguez et~al.(2017)]{MendezDominguez2017} M\'endez-Dom\'inguez, C., G\'omez-Ruano, M.\,\'A., Ruiz-P\'erez, L.\,M., y Cui, Y. (2017). Unfavorable critical moments and way of facing them from the futsal coach's point of view through ad hoc questionnaire. \textit{RICYDE. Revista Internacional de Ciencias del Deporte}, 13(50), 339--355. doi: 10.5232/ricyde2017.05002.
+\bibitem[Morais et~al.(2014)]{Morais2014} Morais, E., Ferreira, A., Cunha, S.\,A., Barros, R.\,M.\,L., Rocha, A., y Goldenstein, S. (2014). A multiple camera methodology for automatic localization and tracking of futsal players. \textit{Pattern Recognition Letters}, 39, 21--30. doi: 10.1016/j.patrec.2013.09.007.
+\bibitem[Na(2026)]{Na2026} Na, C. (2026). Football player tracking and discrimination by integrating improved YOLOv5 and deep DIoU strategy. \textit{Discover Artificial Intelligence}. doi: 10.1007/s44163-026-01257-5.
+\bibitem[Naik et~al.(2022)]{Naik2022} Naik, B.\,T., Hashmi, M.\,F., y Bokde, N.\,D. (2022). A comprehensive review of computer vision in sports: Open issues, future trends and research directions. \textit{Applied Sciences}, 12(9), 4429. doi: 10.3390/app12094429.
+\bibitem[Page et~al.(2021)]{Page2021} Page, M.\,J., McKenzie, J.\,E., Bossuyt, P.\,M., et al. (2021). The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. \textit{BMJ}, 372, n71. doi: 10.1136/bmj.n71.
+\bibitem[Rahimian et~al.(2025)]{Rahimian2025} Rahimian, P., Flisar, J., y Sumpter, D. (2025). Automated explanation of machine learning models of footballing actions in words. \textit{Journal of Sports Analytics}. doi: 10.1177/22150218251353089.
+\bibitem[Rethlefsen et~al.(2021)]{Rethlefsen2021} Rethlefsen, M.\,L., Kirtley, S., Waffenschmidt, S., et al. (2021). PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. \textit{Systematic Reviews}, 10, 39. doi: 10.1186/s13643-020-01542-z.
+\bibitem[Ribeiro et~al.(2023)]{Ribeiro2023} Ribeiro, J.\,N., Monteiro, D., Sampaio, J., Couceiro, M., y Travassos, B. (2023). How weekly monitoring variables influence players' and teams' match performance in elite futsal players. \textit{Biology of Sport}, 40(1), 77--83. doi: 10.5114/biolsport.2023.112091.
+\bibitem[Rico-Gonz\'alez et~al.(2021)]{RicoGonzalez2021} Rico-Gonz\'alez, M., Pino-Ortega, J., Clemente, F.\,M., Rojas-Valverde, D., y Arcos, A.\,L. (2021). A systematic review of collective tactical behaviour in futsal using positional data. \textit{Biology of Sport}, 38(1), 23--36. doi: 10.5114/biolsport.2020.96321.
+\bibitem[Santana et~al.(2025)]{Santana2025} Santana, M.\,C., Seno, A., y Santos, I.\,A. (2025). An\'alise quantitativa em diferentes aspectos dos gols da Copa do Mundo Feminina de 2023. \textit{Revista Brasileira de Futsal e Futebol}, 17(69), 631--639.
+\bibitem[Santi y Rangubhet(2023)]{Santi2023} Santi, K. y Rangubhet, K.\,R. (2023). Analysis of goal scoring indicators in the Futsal Thailand League 2021. \textit{Journal of Current Science and Technology}, 13(3). doi: 10.59796/jcst.V13N3.2023.1114.
+\bibitem[Szwarc y Oszmaniec(2020)]{Szwarc2020} Szwarc, A. y Oszmaniec, M. (2020). A model of the efficiency of goalkeepers' actions in futsal. \textit{Human Movement}, 21(4), 44--53. doi: 10.5114/hm.2020.95990.
+\bibitem[Tricco et~al.(2018)]{Tricco2018} Tricco, A.\,C., Lillie, E., Zarin, W., O'Brien, K., Colquhoun, H., Levac, D., Moher, D., Peters, M.\,D.\,J., Horsley, T., Weeks, L., et al. (2018). PRISMA Extension for Scoping Reviews (PRISMA-ScR): Checklist and explanation. \textit{Annals of Internal Medicine}, 169(7), 467--473. doi: 10.7326/M18-0850.
+\bibitem[Wang et~al.(2014)]{Wang2014} Wang, X., Ablavsky, V., Ben~Shitrit, H., y Fua, P. (2014). Take your eyes off the ball: Improving ball-tracking by focusing on team play. \textit{Computer Vision and Image Understanding}, 119, 102--115. doi: 10.1016/j.cviu.2013.11.010.
+\bibitem[Watson et~al.(2021)]{Watson2021} Watson, P.\,J., Fieldsend, J.\,E., y Stiles, V.\,H. (2021). A scoping review using social network analysis techniques to summarise the prevalence of methods used to acquire data for athlete surveillance in sport. \textit{International Journal of Computer Science in Sport}, 20(2), 175--197. doi: 10.2478/ijcss-2021-0011.
+\bibitem[Yu et~al.(2021)]{Yu2021} Yu, T., Dai, D., Zhao, Z., y Man, X. (2021). Research on the optimal calculation model of team cooperative attack strategy based on intermediate speed confrontation statistics. Sports informatics and cooperative futsal attack analysis (2000--2016 FIFA Futsal World Cups).
+\end{thebibliography}
+
+\clearpage
+\appendix
+\input{appendix_search_strings_v4_es}
+
+\clearpage
+\section*{Ap\'endice B. Material suplementario: recursos del repositorio GitHub}\label{app:supp}
+\addcontentsline{toc}{section}{Ap\'endice B. Material suplementario: recursos del repositorio GitHub}
+
+Todos los archivos suplementarios referenciados a lo largo de este art\'iculo se distribuyen abiertamente mediante el repositorio GitHub del proyecto (\url{https://github.com/enavaucr/futsal-scoping-review-protocol}; paquete aut\'onomo de publicaci\'on \path{github_futsal_prisma_scr_v4/}). Los scripts y cuadernos computacionales se liberan bajo licencia MIT, mientras que los protocolos, especificaciones reglamentarias de futsal, tablas auditadas y figuras se distribuyen bajo licencia Creative Commons Atribuci\'on 4.0 Internacional (CC BY 4.0). Los metadatos estandarizados de citaci\'on se incluyen en \path{CITATION.cff}.
+
+Para reproducir todas las auditor\'ias PRISMA-S, la estad\'istica de los 300 registros tamizados, las redes SNAM de Nivel~1, la seriaci\'on espectral de Fiedler, el Mapa de Evidencia y Brechas en siete etapas y las siete figuras editoriales desde los archivos fuente, ejecute:
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, breaklines=true, frame=single, xleftmargin=4pt, xrightmargin=4pt]
+pip install -r requirements.txt
+python scripts/consolidate_screening_prisma.py
+python scripts/evaluate_pilot_agreement.py
+python scripts/run_bibliometric_pipeline.py
+jupyter nbconvert --to notebook --execute --inplace notebooks/bibliometric_snam_analysis.ipynb
+\end{lstlisting}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\begin{table}[htbp]
+\centering
+\caption[Inventario del material suplementario en l\'inea archivado en el repositorio GitHub]{Inventario del material suplementario en l\'inea archivado en el repositorio GitHub del proyecto (\href{https://github.com/enavaucr/futsal-scoping-review-protocol}{\texttt{github.com/enavaucr/futsal-scoping-review-protocol}}; paquete de publicaci\'on \texttt{github\_futsal\_prisma\_scr\_v4/}).}
+\label{tab:supp_github}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{5.35cm} >{\raggedright\arraybackslash}p{5.8cm} @{}}
+\toprule
+\rowcolor{tint}\textbf{\color{navy}ID} & \textbf{\color{navy}M\'odulo suplementario} & \textbf{\color{navy}Directorio y archivos principales} & \textbf{\color{navy}Formato y funci\'on en la reproducibilidad PRISMA-ScR} \\
+\midrule
+Archivo~S1 & Lista PRISMA-ScR y protocolos & \path{protocol/PRISMA_ScR_checklist.md}, \path{screening_and_charting_protocol.md}, \path{manual_pilot_guide_mariana_yoselin.md}, \path{ucr_project_alignment.md} & Markdown. Mapea los 22 \'items PRISMA-ScR hacia \path{main_v4_es}/\path{main_v4}, documenta las reglas Opci\'on~B y las 5 reglas de adjudicaci\'on \texttt{Maybe} para las revisoras, y alinea con UCR Pry01-135-2026. \\[2.5pt]
+Archivo~S2 & Reglas de futsal, anotaci\'on y gobernanza & \path{rules/futsal_rules_2024_2025.md}, \path{annotation_and_event_taxonomy.md}, \path{repository_governance.md} & Markdown. Formaliza las restricciones FIFA Futsal 2024--2025 ($40\times 20\text{ m}$, 6.\textordfeminine{} falta, 5v4, reloj efectivo), esquema visual de 5 clases en Roboflow, taxonom\'ia de 17 eventos y reglas de no extrapolaci\'on. \\[2.5pt]
+Archivo~S3 & Libros de cribado y corpus de 3,125 registros & \texttt{data/Futsal screening - Mariana y Yoselyn completo.xlsx}, \texttt{Futsal screening - Mariana.xlsx}, \texttt{Futsal screening - Yoselin.xlsx}, \path{screening_corpus_master_3125.csv}, \path{search_corpus_summary.csv}, \path{deduplication_summary.csv} & Excel (\texttt{.xlsx}) y CSV. Libro consolidado de 300 registros completados (100/100 piloto + 200 ola extendida; 0 errores), hojas cegadas originales, tabla maestra de 3,125 registros y auditor\'ias PRISMA-S de deduplicaci\'on y retractaciones. \\[2.5pt]
+Archivo~S4 & Corpus nodal ($N=23$) y salidas computadas & \path{data/nodal_papers_corpus.csv}, \path{nodal_method_matrix.csv}; \path{data/outputs/*.csv}, \path{*.json}, \path{pilot_maybe_adjudication_queue.xlsx} & CSV, JSON y Excel. Los 23 estudios nodales auditados, Mapa de Evidencia y Brechas de 7 etapas, tablas estad\'isticas/proyecciones de los 300 registros, cola de adjudicaci\'on de 56 \texttt{Maybe}, tablas SNAM de Nivel~1 y reproducibilidad. \\[2.5pt]
+Archivo~S5 & Scripts deterministas en Python & \path{scripts/consolidate_screening_prisma.py}, \path{evaluate_pilot_agreement.py}, \path{run_bibliometric_pipeline.py} & Python 3.12 (\texttt{.py}). Consolida 3,125 registros, audita higiene de codificaci\'on, pruebas $\chi^2$, proyecciones y $\kappa$/PABAK pareado, y regenera todas las tablas y siete figuras. \\[2.5pt]
+Archivo~S6 & Cuaderno computacional ejecutado & \path{notebooks/bibliometric_snam_analysis.ipynb} & Jupyter Notebook (\texttt{.ipynb}). Ejecutado de extremo a extremo con salidas y gr\'aficos incrustados que reproducen las Secciones~4.1--4.5 desde los archivos fuente. \\[2.5pt]
+Archivo~S7 & Figuras editoriales y trazabilidad bibliogr\'afica & \path{figures/fig_*.pdf}, \path{figures/fig_*.png} (7 pares de figuras, 14 archivos); \path{references/references.bib}, \path{nodal_papers_audit.md} & PDF vectorial, PNG a 300~DPI, BibTeX y Markdown. Las siete figuras anal\'iticas del manuscrito (Figuras~3--9), biblioteca BibTeX de 26 entradas y auditor\'ia de recuperaci\'on de 19/23 nodos. \\[2.5pt]
+Archivo~S8 & Manuscritos biling\"ues, metadatos y CI & \path{main_v4.tex}, \path{main_v4.pdf}, \path{main_v4_es.tex}, \path{main_v4_es.pdf}, \path{appendix_search_strings_v4*.tex}, \path{README.md}, \path{CITATION.cff}, \path{LICENSE}, \path{CONTRIBUTING.md}, \path{requirements.txt}, \path{.github/workflows/verify_reproducibility.yml} & LaTeX, PDF, YAML y Markdown. Manuscritos con dise\~no editorial en ingl\'es y espa\~nol, ap\'endices verbatim de b\'usqueda, dependencias fijadas, licencias (MIT + CC BY 4.0) y flujo autom\'atico de GitHub Actions. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

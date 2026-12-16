@@ -1,0 +1,316 @@
+{
+  "status": "PILOT_100_AND_EXTENDED_200_CONSOLIDATED_COMPLETED",
+  "blinded_pairwise_audit": {
+    "pilot_total_records": 100,
+    "mariana_blinded_decided": 0,
+    "yoselin_blinded_decided": 0,
+    "both_blinded_decided": 0,
+    "pairwise_kappa_status": "AWAITING_INDIVIDUAL_PRECONSENSUS_WORKBOOKS"
+  },
+  "consolidated_screening_audit": {
+    "source_workbook": "Futsal screening – Mariana y Yoselyn completo.xlsx",
+    "total_screened_unique": 300,
+    "share_of_3125_pct": 9.6,
+    "remaining_pending_of_3125": 2825,
+    "remaining_in_combined_screening_tab": 1817,
+    "coding_hygiene": {
+      "include_or_maybe_missing_route": 0,
+      "exclude_with_route": 0,
+      "exclude_missing_reason": 0,
+      "include_or_maybe_with_reason": 0,
+      "maybe_missing_note": 0,
+      "invalid_decisions": 0,
+      "invalid_routes": 0,
+      "invalid_reasons": 0,
+      "total_coding_errors": 0
+    },
+    "original_pilot_100": {
+      "n": 100,
+      "include_n": 49,
+      "include_pct": 49.0,
+      "include_ft_n": 25,
+      "include_ft_pct": 25.0,
+      "include_abs_n": 24,
+      "include_abs_pct": 24.0,
+      "maybe_n": 20,
+      "maybe_pct": 20.0,
+      "maybe_ft_n": 10,
+      "maybe_abs_n": 10,
+      "exclude_n": 31,
+      "exclude_pct": 31.0,
+      "routes_include": {
+        "ABS-other": 24,
+        "FT-futsal": 10,
+        "FT-d-indoor-CV": 9,
+        "FT-c-xG": 3,
+        "FT-b-dataset": 3
+      },
+      "routes_maybe": {
+        "ABS-other": 10,
+        "FT-futsal": 8,
+        "FT-d-indoor-CV": 2
+      },
+      "routes_all_eligible": {
+        "ABS-other": 34,
+        "FT-futsal": 18,
+        "FT-d-indoor-CV": 11,
+        "FT-c-xG": 3,
+        "FT-b-dataset": 3
+      },
+      "exclusion_reasons": {
+        "No performance-analysis method": 20,
+        "Not a team sport": 11
+      }
+    },
+    "extended_wave_200": {
+      "n": 200,
+      "include_n": 105,
+      "include_pct": 52.5,
+      "include_ft_n": 43,
+      "include_ft_pct": 21.5,
+      "include_abs_n": 62,
+      "include_abs_pct": 31.0,
+      "maybe_n": 36,
+      "maybe_pct": 18.0,
+      "maybe_ft_n": 17,
+      "maybe_abs_n": 19,
+      "exclude_n": 59,
+      "exclude_pct": 29.5,
+      "routes_include": {
+        "ABS-other": 62,
+        "FT-futsal": 17,
+        "FT-d-indoor-CV": 13,
+        "FT-b-dataset": 6,
+        "FT-c-xG": 4,
+        "FT-a-review": 3
+      },
+      "routes_maybe": {
+        "ABS-other": 19,
+        "FT-futsal": 11,
+        "FT-b-dataset": 4,
+        "FT-d-indoor-CV": 2
+      },
+      "routes_all_eligible": {
+        "ABS-other": 81,
+        "FT-futsal": 28,
+        "FT-d-indoor-CV": 15,
+        "FT-b-dataset": 10,
+        "FT-c-xG": 4,
+        "FT-a-review": 3
+      },
+      "exclusion_reasons": {
+        "No performance-analysis method": 33,
+        "Not a team sport": 25,
+        "Wrong study type": 1
+      }
+    },
+    "combined_300": {
+      "n": 300,
+      "include_n": 154,
+      "include_pct": 51.3,
+      "include_ft_n": 68,
+      "include_ft_pct": 22.7,
+      "include_abs_n": 86,
+      "include_abs_pct": 28.7,
+      "maybe_n": 56,
+      "maybe_pct": 18.7,
+      "maybe_ft_n": 27,
+      "maybe_abs_n": 29,
+      "exclude_n": 90,
+      "exclude_pct": 30.0,
+      "routes_include": {
+        "ABS-other": 86,
+        "FT-futsal": 27,
+        "FT-d-indoor-CV": 22,
+        "FT-b-dataset": 9,
+        "FT-c-xG": 7,
+        "FT-a-review": 3
+      },
+      "routes_maybe": {
+        "ABS-other": 29,
+        "FT-futsal": 19,
+        "FT-d-indoor-CV": 4,
+        "FT-b-dataset": 4
+      },
+      "routes_all_eligible": {
+        "ABS-other": 115,
+        "FT-futsal": 46,
+        "FT-d-indoor-CV": 26,
+        "FT-b-dataset": 13,
+        "FT-c-xG": 7,
+        "FT-a-review": 3
+      },
+      "exclusion_reasons": {
+        "No performance-analysis method": 53,
+        "Not a team sport": 36,
+        "Wrong study type": 1
+      }
+    },
+    "homogeneity_pilot100_vs_ext200": {
+      "chi2": 0.352,
+      "dof": 2,
+      "p_value": 0.8386
+    },
+    "sport_stratum_association": {
+      "chi2": 40.864,
+      "dof": 6,
+      "p_value": 3.079e-07
+    },
+    "single_db_exclusive_inclusions_n": 56,
+    "single_db_exclusive_inclusions_pct": 36.4,
+    "single_db_exclusive_maybes_n": 26,
+    "exclusive_database_breakdown": {
+      "Scopus": {
+        "screened_n": 56,
+        "include_n": 31,
+        "maybe_n": 11,
+        "exclude_n": 14
+      },
+      "Web of Science": {
+        "screened_n": 26,
+        "include_n": 12,
+        "maybe_n": 4,
+        "exclude_n": 10
+      },
+      "IEEE Xplore": {
+        "screened_n": 41,
+        "include_n": 9,
+        "maybe_n": 8,
+        "exclude_n": 24
+      },
+      "SPORTDiscus": {
+        "screened_n": 13,
+        "include_n": 4,
+        "maybe_n": 3,
+        "exclude_n": 6
+      }
+    },
+    "maybe_boundary_themes": [
+      {
+        "Boundary_Theme": "Match play vs. isolated drills / skill tests",
+        "total_n": 19,
+        "ft_n": 11,
+        "abs_n": 8,
+        "futsal_n": 7,
+        "share_pct": 33.9
+      },
+      {
+        "Boundary_Theme": "Broadcast / VR / spectator / non-tactical CV",
+        "total_n": 11,
+        "ft_n": 0,
+        "abs_n": 11,
+        "futsal_n": 0,
+        "share_pct": 19.6
+      },
+      {
+        "Boundary_Theme": "Futsal borderline scope (surveys/gaze/load/refs)",
+        "total_n": 10,
+        "ft_n": 10,
+        "abs_n": 0,
+        "futsal_n": 10,
+        "share_pct": 17.9
+      },
+      {
+        "Boundary_Theme": "Multi-sport dataset / sport specificity",
+        "total_n": 9,
+        "ft_n": 4,
+        "abs_n": 5,
+        "futsal_n": 0,
+        "share_pct": 16.1
+      },
+      {
+        "Boundary_Theme": "Review / notational / missing metadata",
+        "total_n": 7,
+        "ft_n": 2,
+        "abs_n": 5,
+        "futsal_n": 2,
+        "share_pct": 12.5
+      }
+    ],
+    "nodal_papers_in_300_sample": [
+      {
+        "nodal_id": "N21",
+        "cite_key": "RicoGonzalez2021",
+        "record_id": "PF3-00187",
+        "cohort": "Original_Pilot_100",
+        "decision": "Include",
+        "route": "FT-futsal",
+        "note": ""
+      },
+      {
+        "nodal_id": "N10",
+        "cite_key": "MendezDominguez2017",
+        "record_id": "PF3-02981",
+        "cohort": "Extended_Wave_200",
+        "decision": "Maybe",
+        "route": "FT-futsal",
+        "note": "Confirmar si se admiten cuestionarios tácticos sin observación directa de partidos."
+      }
+    ],
+    "stratified_projections_3125": [
+      {
+        "category": "Confirmed Include (All)",
+        "observed_in_300": 154,
+        "observed_pct": 51.3,
+        "projected_3125": 1632.8,
+        "margin_95_ci": 159.8,
+        "ci_low": 1473,
+        "ci_high": 1793
+      },
+      {
+        "category": "Confirmed Include — Full-Text (FT-*)",
+        "observed_in_300": 68,
+        "observed_pct": 22.7,
+        "projected_3125": 699.1,
+        "margin_95_ci": 135.6,
+        "ci_low": 564,
+        "ci_high": 835
+      },
+      {
+        "category": "Confirmed Include — Futsal Full-Text (FT-futsal)",
+        "observed_in_300": 27,
+        "observed_pct": 9.0,
+        "projected_3125": 285.3,
+        "margin_95_ci": 84.6,
+        "ci_low": 201,
+        "ci_high": 370
+      },
+      {
+        "category": "Confirmed Include — Abstract-Only (ABS-other)",
+        "observed_in_300": 86,
+        "observed_pct": 28.7,
+        "projected_3125": 933.8,
+        "margin_95_ci": 135.0,
+        "ci_low": 799,
+        "ci_high": 1069
+      },
+      {
+        "category": "Maybe (Pending Adjudication)",
+        "observed_in_300": 56,
+        "observed_pct": 18.7,
+        "projected_3125": 576.1,
+        "margin_95_ci": 130.0,
+        "ci_low": 446,
+        "ci_high": 706
+      },
+      {
+        "category": "Maybe — Full-Text Routes (FT-*)",
+        "observed_in_300": 27,
+        "observed_pct": 9.0,
+        "projected_3125": 275.8,
+        "margin_95_ci": 89.7,
+        "ci_low": 186,
+        "ci_high": 366
+      },
+      {
+        "category": "Excluded",
+        "observed_in_300": 90,
+        "observed_pct": 30.0,
+        "projected_3125": 916.1,
+        "margin_95_ci": 146.5,
+        "ci_low": 770,
+        "ci_high": 1063
+      }
+    ]
+  }
+}

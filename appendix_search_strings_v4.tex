@@ -1,0 +1,345 @@
+% appendix_search_strings_v3.tex (2026-11-12). Needs \usepackage{listings}. Generated from the tested strings.
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true, frame=none, xleftmargin=0pt,
+  literate={á}{{\'a}}1 {ã}{{\~a}}1 {ç}{{\c{c}}}1 {é}{{\'e}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1}
+\section*{Appendix A. Search strings}
+\addcontentsline{toc}{section}{Appendix A. Search strings}
+\subsection*{A.1 Scopus (advanced document search; searched 12/11/2026, re-run and exported 17/11/2026)}
+\paragraph{Block A}
+\begin{lstlisting}
+((TITLE-ABS-KEY(futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR
+"fútbol de salón" OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")
+AND (TITLE-ABS-KEY("match analys*" OR "game analys*" OR "performance analys*" OR notational OR "observational
+methodolog*" OR "systematic observation" OR "observational analys*" OR "observational stud*" OR "match
+performance" OR "game performance" OR "competitive performance" OR "performance indicator*" OR kpi* OR "match
+statistic*" OR "game statistic*" OR "match outcome*" OR "match result*" OR "game outcome*" OR "match status"
+OR "home advantage" OR "critical moment*" OR timeout* OR "time-out*" OR scout* OR "análise do jogo" OR
+"análisis del juego" OR "indicadores de rendimiento" OR "indicadores de desempenho" OR tactic* OR tatic* OR
+táctic* OR "technical-tactical" OR "technical and tactical" OR "technical action*" OR "technical performance"
+OR "technical fundamental*" OR "technical efficiency" OR "fundamentos técnicos" OR "acciones técnicas" OR
+"ações técnicas" OR "goal scor*" OR "goals scored" OR "goals conceded" OR scoring OR gol OR gols OR goles OR
+golo OR golos OR shots OR shooting OR finaliz* OR finalis* OR "set piece*" OR "set play*" OR "set ball*" OR
+"dead ball*" OR "bola parada" OR "balón parado" OR corner* OR "free kick*" OR penalt* OR "power play" OR "fly
+goalkeeper" OR "goalkeeper-player" OR attack* OR offensive OR ofensiv* OR defensive OR defensiv* OR
+counterattack* OR "counter-attack*" OR "contra-ataque" OR contraataque OR possession* OR "posse de bola" OR
+posesión OR "ball recovery" OR "playing system*" OR "game system*" OR "sistemas de jogo" OR "sistema de juego"
+OR "decision making" OR "tomada de decisão" OR "toma de decisiones" OR "game understanding" OR "game
+intelligence" OR "tactical knowledge" OR "interpersonal distance*" OR "interpersonal coordination" OR
+"interpersonal positioning" OR "pass* network*" OR "passing action*" OR "passing sequence*" OR "passing
+pattern*" OR "imbalance pass*" OR video* OR tracking OR "positional data" OR "position data" OR spatiotemporal
+OR "spatio-temporal" OR "collective behavio*" OR "team behavio*" OR synchron* OR "network analys*" OR
+"computer vision" OR "machine learning" OR "artificial intelligence" OR "deep learning" OR "neural network*"
+OR camera* OR homograph* OR "local positioning" OR "expected goal*" OR xg OR "match event*" OR "event data" OR
+"time-motion" OR "match demand*" OR "match running" OR "activity profile*" OR "worst-case scenario*" OR
+"locomotor demand*" OR "running demand*" OR "external load") OR TITLE(goalkeeper* OR goleiro* OR goleira* OR
+portero* OR "guarda-redes")))) AND PUBYEAR > 2009 AND PUBYEAR < 2027 AND LANGUAGE(english OR spanish OR
+portuguese) AND DOCTYPE(ar OR cp OR re)
+\end{lstlisting}
+\paragraph{Block B}
+\begin{lstlisting}
+((TITLE-ABS-KEY(basketball OR handball OR "indoor sport*" OR "indoor team sport*") AND
+(TITLE-ABS-KEY("computer vision" OR "object detection" OR "player detection" OR "ball detection" OR "player
+tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR "multi-target
+tracking" OR "re-identification" OR "pose estimation" OR homograph* OR "camera calibration" OR "court
+detection" OR "field registration" OR "pitch registration" OR "action recognition" OR "action spotting" OR
+"event detection" OR "event recognition" OR "activity recognition" OR "trajectory prediction" OR "optical
+tracking" OR yolo*) OR (TITLE-ABS-KEY("deep learning" OR "machine learning" OR "artificial intelligence" OR
+"neural network*" OR convolutional OR transformer*) AND TITLE-ABS-KEY(video* OR footage OR broadcast* OR
+camera*))) AND NOT (TITLE-ABS(neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR
+"perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR TITLE(retracted OR teaching OR
+"physical education" OR "PE class*" OR classroom OR curriculum)))) AND PUBYEAR > 2009 AND PUBYEAR < 2027 AND
+LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
+\end{lstlisting}
+\paragraph{Block C}
+\begin{lstlisting}
+((TITLE(football* OR soccer) AND (TITLE-ABS-KEY("computer vision" OR "object detection" OR "player detection"
+OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object
+tracking" OR "multi-target tracking" OR "re-identification" OR "pose estimation" OR homograph* OR "camera
+calibration" OR "court detection" OR "field registration" OR "pitch registration" OR "action recognition" OR
+"action spotting" OR "event detection" OR "event recognition" OR "activity recognition" OR "trajectory
+prediction" OR "optical tracking" OR yolo*) OR (TITLE-ABS-KEY("deep learning" OR "machine learning" OR
+"artificial intelligence" OR "neural network*" OR convolutional OR transformer*) AND TITLE-ABS-KEY(video* OR
+footage OR broadcast* OR camera*))) AND TITLE-ABS-KEY(video* OR footage OR broadcast* OR camera* OR image* OR
+visual* OR vision) AND NOT (TITLE-ABS(robot* OR robocup OR humanoid* OR "american football" OR "australian
+football" OR "australian rules" OR rugby OR gaelic OR "national football league" OR nfl OR helmet* OR "video
+game*" OR esport* OR "e-sport*" OR neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR
+"perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR TITLE(retracted OR teaching OR
+"physical education" OR "PE class*" OR classroom OR curriculum)))) AND PUBYEAR > 2009 AND PUBYEAR < 2027 AND
+LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
+\end{lstlisting}
+\paragraph{Block D}
+\begin{lstlisting}
+((TITLE-ABS-KEY(football* OR soccer OR futsal) AND (TITLE-ABS-KEY("expected goal*" OR xg OR "expected assist*"
+OR "expected threat" OR "possession value*" OR "action value*" OR vaep OR "goal probabilit*" OR "scoring
+probabilit*" OR "shot probabilit*" OR "shot quality" OR "valuing action*" OR "valuing player action*" OR
+"value of action*" OR "action valuation" OR "valuation of action*" OR "on-ball value*" OR "value of player
+action*") OR (TITLE-ABS-KEY("goal-scoring opportunit*" OR "goal scoring opportunit*") AND
+TITLE-ABS-KEY(predict* OR model* OR probabilit* OR "machine learning" OR expected))) AND NOT
+TITLE-ABS("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*"))) AND
+PUBYEAR > 2009 AND PUBYEAR < 2027 AND LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
+\end{lstlisting}
+\paragraph{Final query}
+\begin{lstlisting}
+((TITLE-ABS-KEY(futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR
+"fútbol de salón" OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")
+AND (TITLE-ABS-KEY("match analys*" OR "game analys*" OR "performance analys*" OR notational OR "observational
+methodolog*" OR "systematic observation" OR "observational analys*" OR "observational stud*" OR "match
+performance" OR "game performance" OR "competitive performance" OR "performance indicator*" OR kpi* OR "match
+statistic*" OR "game statistic*" OR "match outcome*" OR "match result*" OR "game outcome*" OR "match status"
+OR "home advantage" OR "critical moment*" OR timeout* OR "time-out*" OR scout* OR "análise do jogo" OR
+"análisis del juego" OR "indicadores de rendimiento" OR "indicadores de desempenho" OR tactic* OR tatic* OR
+táctic* OR "technical-tactical" OR "technical and tactical" OR "technical action*" OR "technical performance"
+OR "technical fundamental*" OR "technical efficiency" OR "fundamentos técnicos" OR "acciones técnicas" OR
+"ações técnicas" OR "goal scor*" OR "goals scored" OR "goals conceded" OR scoring OR gol OR gols OR goles OR
+golo OR golos OR shots OR shooting OR finaliz* OR finalis* OR "set piece*" OR "set play*" OR "set ball*" OR
+"dead ball*" OR "bola parada" OR "balón parado" OR corner* OR "free kick*" OR penalt* OR "power play" OR "fly
+goalkeeper" OR "goalkeeper-player" OR attack* OR offensive OR ofensiv* OR defensive OR defensiv* OR
+counterattack* OR "counter-attack*" OR "contra-ataque" OR contraataque OR possession* OR "posse de bola" OR
+posesión OR "ball recovery" OR "playing system*" OR "game system*" OR "sistemas de jogo" OR "sistema de juego"
+OR "decision making" OR "tomada de decisão" OR "toma de decisiones" OR "game understanding" OR "game
+intelligence" OR "tactical knowledge" OR "interpersonal distance*" OR "interpersonal coordination" OR
+"interpersonal positioning" OR "pass* network*" OR "passing action*" OR "passing sequence*" OR "passing
+pattern*" OR "imbalance pass*" OR video* OR tracking OR "positional data" OR "position data" OR spatiotemporal
+OR "spatio-temporal" OR "collective behavio*" OR "team behavio*" OR synchron* OR "network analys*" OR
+"computer vision" OR "machine learning" OR "artificial intelligence" OR "deep learning" OR "neural network*"
+OR camera* OR homograph* OR "local positioning" OR "expected goal*" OR xg OR "match event*" OR "event data" OR
+"time-motion" OR "match demand*" OR "match running" OR "activity profile*" OR "worst-case scenario*" OR
+"locomotor demand*" OR "running demand*" OR "external load") OR TITLE(goalkeeper* OR goleiro* OR goleira* OR
+portero* OR "guarda-redes"))) OR (TITLE-ABS-KEY(basketball OR handball OR "indoor sport*" OR "indoor team
+sport*") AND (TITLE-ABS-KEY("computer vision" OR "object detection" OR "player detection" OR "ball detection"
+OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR
+"multi-target tracking" OR "re-identification" OR "pose estimation" OR homograph* OR "camera calibration" OR
+"court detection" OR "field registration" OR "pitch registration" OR "action recognition" OR "action spotting"
+OR "event detection" OR "event recognition" OR "activity recognition" OR "trajectory prediction" OR "optical
+tracking" OR yolo*) OR (TITLE-ABS-KEY("deep learning" OR "machine learning" OR "artificial intelligence" OR
+"neural network*" OR convolutional OR transformer*) AND TITLE-ABS-KEY(video* OR footage OR broadcast* OR
+camera*))) AND NOT (TITLE-ABS(neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR
+"perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR TITLE(retracted OR teaching OR
+"physical education" OR "PE class*" OR classroom OR curriculum))) OR (TITLE(football* OR soccer) AND
+(TITLE-ABS-KEY("computer vision" OR "object detection" OR "player detection" OR "ball detection" OR "player
+tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR "multi-target
+tracking" OR "re-identification" OR "pose estimation" OR homograph* OR "camera calibration" OR "court
+detection" OR "field registration" OR "pitch registration" OR "action recognition" OR "action spotting" OR
+"event detection" OR "event recognition" OR "activity recognition" OR "trajectory prediction" OR "optical
+tracking" OR yolo*) OR (TITLE-ABS-KEY("deep learning" OR "machine learning" OR "artificial intelligence" OR
+"neural network*" OR convolutional OR transformer*) AND TITLE-ABS-KEY(video* OR footage OR broadcast* OR
+camera*))) AND TITLE-ABS-KEY(video* OR footage OR broadcast* OR camera* OR image* OR visual* OR vision) AND
+NOT (TITLE-ABS(robot* OR robocup OR humanoid* OR "american football" OR "australian football" OR "australian
+rules" OR rugby OR gaelic OR "national football league" OR nfl OR helmet* OR "video game*" OR esport* OR
+"e-sport*" OR neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR "perceptual-cognitive" OR "visual
+tracking abilit*" OR "tracking speed") OR TITLE(retracted OR teaching OR "physical education" OR "PE class*"
+OR classroom OR curriculum))) OR (TITLE-ABS-KEY(football* OR soccer OR futsal) AND (TITLE-ABS-KEY("expected
+goal*" OR xg OR "expected assist*" OR "expected threat" OR "possession value*" OR "action value*" OR vaep OR
+"goal probabilit*" OR "scoring probabilit*" OR "shot probabilit*" OR "shot quality" OR "valuing action*" OR
+"valuing player action*" OR "value of action*" OR "action valuation" OR "valuation of action*" OR "on-ball
+value*" OR "value of player action*") OR (TITLE-ABS-KEY("goal-scoring opportunit*" OR "goal scoring
+opportunit*") AND TITLE-ABS-KEY(predict* OR model* OR probabilit* OR "machine learning" OR expected))) AND NOT
+TITLE-ABS("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*"))) AND
+PUBYEAR > 2009 AND PUBYEAR < 2027 AND LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
+\end{lstlisting}
+\subsection*{A.2 Web of Science Core Collection (advanced search; editions: All; searched 12/11/2026)}
+\paragraph{\#1 Block A}
+\begin{lstlisting}
+(TS=(futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón"
+OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side") AND (TS=("match
+analys*" OR "game analys*" OR "performance analys*" OR notational OR "observational methodolog*" OR
+"systematic observation" OR "observational analys*" OR "observational stud*" OR "match performance" OR "game
+performance" OR "competitive performance" OR "performance indicator*" OR kpi* OR "match statistic*" OR "game
+statistic*" OR "match outcome*" OR "match result*" OR "game outcome*" OR "match status" OR "home advantage" OR
+"critical moment*" OR timeout* OR "time-out*" OR scout* OR "análise do jogo" OR "análisis del juego" OR
+"indicadores de rendimiento" OR "indicadores de desempenho" OR tactic* OR tatic* OR táctic* OR
+"technical-tactical" OR "technical and tactical" OR "technical action*" OR "technical performance" OR
+"technical fundamental*" OR "technical efficiency" OR "fundamentos técnicos" OR "acciones técnicas" OR "ações
+técnicas" OR "goal scor*" OR "goals scored" OR "goals conceded" OR scoring OR gol OR gols OR goles OR golo OR
+golos OR shots OR shooting OR finaliz* OR finalis* OR "set piece*" OR "set play*" OR "set ball*" OR "dead
+ball*" OR "bola parada" OR "balón parado" OR corner* OR "free kick*" OR penalt* OR "power play" OR "fly
+goalkeeper" OR "goalkeeper-player" OR attack* OR offensive OR ofensiv* OR defensive OR defensiv* OR
+counterattack* OR "counter-attack*" OR "contra-ataque" OR contraataque OR possession* OR "posse de bola" OR
+posesión OR "ball recovery" OR "playing system*" OR "game system*" OR "sistemas de jogo" OR "sistema de juego"
+OR "decision making" OR "tomada de decisão" OR "toma de decisiones" OR "game understanding" OR "game
+intelligence" OR "tactical knowledge" OR "interpersonal distance*" OR "interpersonal coordination" OR
+"interpersonal positioning" OR "pass* network*" OR "passing action*" OR "passing sequence*" OR "passing
+pattern*" OR "imbalance pass*" OR video* OR tracking OR "positional data" OR "position data" OR spatiotemporal
+OR "spatio-temporal" OR "collective behavio*" OR "team behavio*" OR synchron* OR "network analys*" OR
+"computer vision" OR "machine learning" OR "artificial intelligence" OR "deep learning" OR "neural network*"
+OR camera* OR homograph* OR "local positioning" OR "expected goal*" OR xg OR "match event*" OR "event data" OR
+"time-motion" OR "match demand*" OR "match running" OR "activity profile*" OR "worst-case scenario*" OR
+"locomotor demand*" OR "running demand*" OR "external load") OR TI=(goalkeeper* OR goleiro* OR goleira* OR
+portero* OR "guarda-redes"))) AND PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR
+"Proceedings Paper" OR Review OR "Early Access")
+\end{lstlisting}
+\paragraph{\#2 Block B}
+\begin{lstlisting}
+((TS=(basketball OR handball OR "indoor sport*" OR "indoor team sport*") AND (TS=("computer vision" OR "object
+detection" OR "player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object
+tracking" OR "multiple object tracking" OR "multi-target tracking" OR "re-identification" OR "pose estimation"
+OR homograph* OR "camera calibration" OR "court detection" OR "field registration" OR "pitch registration" OR
+"action recognition" OR "action spotting" OR "event detection" OR "event recognition" OR "activity
+recognition" OR "trajectory prediction" OR "optical tracking" OR yolo*) OR (TS=("deep learning" OR "machine
+learning" OR "artificial intelligence" OR "neural network*" OR convolutional OR transformer*) AND TS=(video*
+OR footage OR broadcast* OR camera*)))) NOT (TI=(neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR
+"perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR AB=(neurotracker OR "3D-MOT" OR
+"3D multiple object tracking" OR "perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR
+TI=(retracted OR teaching OR "physical education" OR "PE class*" OR classroom OR curriculum))) AND
+PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR "Proceedings Paper" OR Review OR
+"Early Access")
+\end{lstlisting}
+\paragraph{\#3 Block C}
+\begin{lstlisting}
+((TI=(football* OR soccer) AND (TS=("computer vision" OR "object detection" OR "player detection" OR "ball
+detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR
+"multi-target tracking" OR "re-identification" OR "pose estimation" OR homograph* OR "camera calibration" OR
+"court detection" OR "field registration" OR "pitch registration" OR "action recognition" OR "action spotting"
+OR "event detection" OR "event recognition" OR "activity recognition" OR "trajectory prediction" OR "optical
+tracking" OR yolo*) OR (TS=("deep learning" OR "machine learning" OR "artificial intelligence" OR "neural
+network*" OR convolutional OR transformer*) AND TS=(video* OR footage OR broadcast* OR camera*))) AND
+TS=(video* OR footage OR broadcast* OR camera* OR image* OR visual* OR vision)) NOT (TI=(robot* OR robocup OR
+humanoid* OR "american football" OR "australian football" OR "australian rules" OR rugby OR gaelic OR
+"national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*" OR neurotracker OR
+"3D-MOT" OR "3D multiple object tracking" OR "perceptual-cognitive" OR "visual tracking abilit*" OR "tracking
+speed") OR AB=(robot* OR robocup OR humanoid* OR "american football" OR "australian football" OR "australian
+rules" OR rugby OR gaelic OR "national football league" OR nfl OR helmet* OR "video game*" OR esport* OR
+"e-sport*" OR neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR "perceptual-cognitive" OR "visual
+tracking abilit*" OR "tracking speed") OR TI=(retracted OR teaching OR "physical education" OR "PE class*" OR
+classroom OR curriculum))) AND PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR
+"Proceedings Paper" OR Review OR "Early Access")
+\end{lstlisting}
+\paragraph{\#4 Block D}
+\begin{lstlisting}
+((TS=(football* OR soccer OR futsal) AND (TS=("expected goal*" OR xg OR "expected assist*" OR "expected
+threat" OR "possession value*" OR "action value*" OR vaep OR "goal probabilit*" OR "scoring probabilit*" OR
+"shot probabilit*" OR "shot quality" OR "valuing action*" OR "valuing player action*" OR "value of action*" OR
+"action valuation" OR "valuation of action*" OR "on-ball value*" OR "value of player action*") OR
+(TS=("goal-scoring opportunit*" OR "goal scoring opportunit*") AND TS=(predict* OR model* OR probabilit* OR
+"machine learning" OR expected)))) NOT (TI=("national football league" OR nfl OR helmet* OR "video game*" OR
+esport* OR "e-sport*") OR AB=("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR
+"e-sport*"))) AND PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR "Proceedings
+Paper" OR Review OR "Early Access")
+\end{lstlisting}
+\paragraph{\#5 Final}
+\begin{lstlisting}
+#1 OR #2 OR #3 OR #4
+\end{lstlisting}
+\subsection*{A.3 IEEE Xplore (command search; each block run separately; 2010--2026; searched 12/11/2026)}
+\paragraph{Block A}
+\begin{lstlisting}
+(futsal OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")
+\end{lstlisting}
+\paragraph{Block B}
+\begin{lstlisting}
+(("Document Title":basketball OR "Abstract":basketball OR "Index Terms":basketball OR "Document
+Title":handball OR "Abstract":handball OR "Index Terms":handball OR "Document Title":"indoor sports" OR
+"Abstract":"indoor sports" OR "Index Terms":"indoor sports") AND (("computer vision" OR "object detection" OR
+"player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR
+"multiple object tracking" OR "multi-target tracking" OR "re-identification" OR "pose estimation" OR
+homograph* OR "camera calibration" OR "court detection" OR "field registration" OR "pitch registration" OR
+"action recognition" OR "action spotting" OR "event detection" OR "event recognition" OR "activity
+recognition" OR "trajectory prediction" OR "optical tracking" OR yolo*) OR (("deep learning" OR "machine
+learning" OR "artificial intelligence" OR "neural network" OR "neural networks" OR convolutional OR
+transformer OR transformers) AND (video* OR footage OR broadcast OR camera*)))) NOT ("remote sensing" OR
+satellite OR "aerial images" OR "aerial imagery")
+\end{lstlisting}
+\paragraph{Block C}
+\begin{lstlisting}
+(("Document Title":football OR "Document Title":soccer) AND (("computer vision" OR "object detection" OR
+"player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR
+"multiple object tracking" OR "multi-target tracking" OR "re-identification" OR "pose estimation" OR
+homograph* OR "camera calibration" OR "court detection" OR "field registration" OR "pitch registration" OR
+"action recognition" OR "action spotting" OR "event detection" OR "event recognition" OR "activity
+recognition" OR "trajectory prediction" OR "optical tracking" OR yolo*) OR (("deep learning" OR "machine
+learning" OR "artificial intelligence" OR "neural network" OR "neural networks" OR convolutional OR
+transformer OR transformers) AND (video* OR footage OR broadcast OR camera*))) AND (video* OR footage OR
+broadcast OR camera* OR image* OR visual* OR vision)) NOT (robot OR robots OR robotic OR robocup OR humanoid
+OR "american football" OR "australian football" OR rugby OR "national football league" OR NFL OR helmet OR
+"video game" OR esports OR "remote sensing" OR "Document Title":teaching OR "Document Title":"physical
+education")
+\end{lstlisting}
+\paragraph{Block D}
+\begin{lstlisting}
+(("expected goals" OR xG OR "expected assists" OR "expected threat" OR "possession value" OR "action value" OR
+"action values" OR "valuing actions" OR VAEP OR "goal probability" OR "scoring probability" OR "shot
+probability" OR "shot quality" OR (("goal-scoring opportunities" OR "goal scoring opportunities") AND
+(predict* OR model*))) AND ("Document Title":football OR "Abstract":football OR "Index Terms":football OR
+"Document Title":soccer OR "Abstract":soccer OR "Index Terms":soccer OR "Abstract":futsal OR "Document
+Title":futsal)) NOT ("national football league" OR NFL OR helmet OR "video game" OR esports)
+\end{lstlisting}
+\subsection*{A.4 EBSCO/SPORTDiscus with Full Text (Boolean/phrase mode; expanders off; each block run separately; searched 12/11/2026, re-run and exported 17/11/2026)}
+\paragraph{Block A}
+\begin{lstlisting}
+(TI (futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón"
+OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side") OR AB (futsal OR
+"futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón" OR "futbol de
+salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side") OR SU (futsal OR "futebol de
+salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón" OR "futbol de salon" OR
+"indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side") OR KW (futsal OR "futebol de salão" OR
+"futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón" OR "futbol de salon" OR "indoor
+soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")) AND (("match analys*" OR "game analys*" OR
+"performance analys*" OR notational OR "observational methodolog*" OR "systematic observation" OR
+"observational analys*" OR "observational stud*" OR "match performance" OR "game performance" OR "competitive
+performance" OR "performance indicator*" OR kpi* OR "match statistic*" OR "game statistic*" OR "match
+outcome*" OR "match result*" OR "game outcome*" OR "match status" OR "home advantage" OR "critical moment*" OR
+timeout* OR "time-out*" OR scout* OR "análise do jogo" OR "análisis del juego" OR "indicadores de rendimiento"
+OR "indicadores de desempenho" OR tactic* OR tatic* OR táctic* OR "technical-tactical" OR "technical and
+tactical" OR "technical action*" OR "technical performance" OR "technical fundamental*" OR "technical
+efficiency" OR "fundamentos técnicos" OR "acciones técnicas" OR "ações técnicas" OR "goal scor*" OR "goals
+scored" OR "goals conceded" OR scoring OR gol OR gols OR goles OR golo OR golos OR shots OR shooting OR
+finaliz* OR finalis* OR "set piece*" OR "set play*" OR "set ball*" OR "dead ball*" OR "bola parada" OR "balón
+parado" OR corner* OR "free kick*" OR penalt* OR "power play" OR "fly goalkeeper" OR "goalkeeper-player" OR
+attack* OR offensive OR ofensiv* OR defensive OR defensiv* OR counterattack* OR "counter-attack*" OR
+"contra-ataque" OR contraataque OR possession* OR "posse de bola" OR posesión OR "ball recovery" OR "playing
+system*" OR "game system*" OR "sistemas de jogo" OR "sistema de juego" OR "decision making" OR "tomada de
+decisão" OR "toma de decisiones" OR "game understanding" OR "game intelligence" OR "tactical knowledge" OR
+"interpersonal distance*" OR "interpersonal coordination" OR "interpersonal positioning" OR "pass* network*"
+OR "passing action*" OR "passing sequence*" OR "passing pattern*" OR "imbalance pass*" OR video* OR tracking
+OR "positional data" OR "position data" OR spatiotemporal OR "spatio-temporal" OR "collective behavio*" OR
+"team behavio*" OR synchron* OR "network analys*" OR "computer vision" OR "machine learning" OR "artificial
+intelligence" OR "deep learning" OR "neural network*" OR camera* OR homograph* OR "local positioning" OR
+"expected goal*" OR xg OR "match event*" OR "event data" OR "time-motion" OR "match demand*" OR "match
+running" OR "activity profile*" OR "worst-case scenario*" OR "locomotor demand*" OR "running demand*" OR
+"external load") OR TI (goalkeeper* OR goleiro* OR goleira* OR portero* OR "guarda-redes")) AND DT
+20100101-20261231 AND LA (English OR Spanish OR Portuguese)
+\end{lstlisting}
+\paragraph{Block B}
+\begin{lstlisting}
+(((basketball OR handball OR "indoor sport*" OR "indoor team sport*") AND (("computer vision" OR "object
+detection" OR "player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object
+tracking" OR "multiple object tracking" OR "multi-target tracking" OR "re-identification" OR "pose estimation"
+OR homograph* OR "camera calibration" OR "court detection" OR "field registration" OR "pitch registration" OR
+"action recognition" OR "action spotting" OR "event detection" OR "event recognition" OR "activity
+recognition" OR "trajectory prediction" OR "optical tracking" OR yolo*) OR (("deep learning" OR "machine
+learning" OR "artificial intelligence" OR "neural network*" OR convolutional OR transformer*) AND (video* OR
+footage OR broadcast* OR camera*)))) NOT (TI (neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR
+"perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR AB (neurotracker OR "3D-MOT" OR
+"3D multiple object tracking" OR "perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR
+TI (retracted OR teaching OR "physical education" OR "PE class*" OR classroom OR curriculum))) AND DT
+20100101-20261231 AND LA (English OR Spanish OR Portuguese)
+\end{lstlisting}
+\paragraph{Block C}
+\begin{lstlisting}
+((TI (football* OR soccer) AND (("computer vision" OR "object detection" OR "player detection" OR "ball
+detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR
+"multi-target tracking" OR "re-identification" OR "pose estimation" OR homograph* OR "camera calibration" OR
+"court detection" OR "field registration" OR "pitch registration" OR "action recognition" OR "action spotting"
+OR "event detection" OR "event recognition" OR "activity recognition" OR "trajectory prediction" OR "optical
+tracking" OR yolo*) OR (("deep learning" OR "machine learning" OR "artificial intelligence" OR "neural
+network*" OR convolutional OR transformer*) AND (video* OR footage OR broadcast* OR camera*))) AND (video* OR
+footage OR broadcast* OR camera* OR image* OR visual* OR vision)) NOT (TI (robot* OR robocup OR humanoid* OR
+"american football" OR "australian football" OR "australian rules" OR rugby OR gaelic OR "national football
+league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*" OR neurotracker OR "3D-MOT" OR "3D
+multiple object tracking" OR "perceptual-cognitive" OR "visual tracking abilit*" OR "tracking speed") OR AB
+(robot* OR robocup OR humanoid* OR "american football" OR "australian football" OR "australian rules" OR rugby
+OR gaelic OR "national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*" OR
+neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR "perceptual-cognitive" OR "visual tracking
+abilit*" OR "tracking speed") OR TI (retracted OR teaching OR "physical education" OR "PE class*" OR classroom
+OR curriculum))) AND DT 20100101-20261231 AND LA (English OR Spanish OR Portuguese)
+\end{lstlisting}
+\paragraph{Block D}
+\begin{lstlisting}
+(((football* OR soccer OR futsal) AND (("expected goal*" OR xg OR "expected assist*" OR "expected threat" OR
+"possession value*" OR "action value*" OR vaep OR "goal probabilit*" OR "scoring probabilit*" OR "shot
+probabilit*" OR "shot quality" OR "valuing action*" OR "valuing player action*" OR "value of action*" OR
+"action valuation" OR "valuation of action*" OR "on-ball value*" OR "value of player action*") OR
+(("goal-scoring opportunit*" OR "goal scoring opportunit*") AND (predict* OR model* OR probabilit* OR "machine
+learning" OR expected)))) NOT (TI ("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR
+"e-sport*") OR AB ("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*")))
+AND DT 20100101-20261231 AND LA (English OR Spanish OR Portuguese)
+\end{lstlisting}
