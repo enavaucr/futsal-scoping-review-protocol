@@ -23,7 +23,10 @@ Computes:
 """
 
 from pathlib import Path
+from datetime import datetime, timezone
 import json
+import shutil
+import zipfile
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
@@ -47,6 +50,61 @@ VALID_REASONS = {
     "Wrong language",
     "Retracted",
 }
+
+
+def apply_m365_xlsx_metadata(
+    xlsx_path: Path,
+    title: str,
+    sheet_names: list,
+    subject: str = "PRISMA-ScR Futsal Video Analysis Scoping Review (UCR Pry01-135-2026)",
+    author: str = "Eduardo",
+    company: str = "Universidad de Costa Rica",
+) -> None:
+    """Stamp clean Microsoft 365 Excel OOXML properties (Author & Last Modified By = Eduardo)."""
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    core_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n'
+        '<cp:coreProperties '
+        'xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+        'xmlns:dcterms="http://purl.org/dc/terms/" '
+        'xmlns:dcmitype="http://purl.org/dc/dcmitype/" '
+        'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+        f'<dc:title>{title}</dc:title>'
+        f'<dc:subject>{subject}</dc:subject>'
+        f'<dc:creator>{author}</dc:creator>'
+        '<cp:keywords>futsal; PRISMA-ScR; video analysis; UCR Pry01-135-2026</cp:keywords>'
+        f'<cp:lastModifiedBy>{author}</cp:lastModifiedBy>'
+        f'<dcterms:created xsi:type="dcterms:W3CDTF">{now_iso}</dcterms:created>'
+        f'<dcterms:modified xsi:type="dcterms:W3CDTF">{now_iso}</dcterms:modified>'
+        '</cp:coreProperties>'
+    )
+    parts_xml = "".join(f"<vt:lpstr>{s}</vt:lpstr>" for s in sheet_names)
+    app_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n'
+        '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" '
+        'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+        '<Application>Microsoft Excel</Application>'
+        '<DocSecurity>0</DocSecurity>'
+        '<ScaleCrop>false</ScaleCrop>'
+        f'<HeadingPairs><vt:vector size="2" baseType="variant"><vt:variant><vt:lpstr>Hojas de cálculo</vt:lpstr></vt:variant><vt:variant><vt:i4>{len(sheet_names)}</vt:i4></vt:variant></vt:vector></HeadingPairs>'
+        f'<TitlesOfParts><vt:vector size="{len(sheet_names)}" baseType="lpstr">{parts_xml}</vt:vector></TitlesOfParts>'
+        f'<Company>{company}</Company>'
+        '<LinksUpToDate>false</LinksUpToDate>'
+        '<SharedDoc>false</SharedDoc>'
+        '<HyperlinksChanged>false</HyperlinksChanged>'
+        '<AppVersion>16.0300</AppVersion>'
+        '</Properties>'
+    )
+    tmp_path = xlsx_path.with_suffix(".xlsx.tmp")
+    with zipfile.ZipFile(xlsx_path, "r") as zin, zipfile.ZipFile(tmp_path, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            if item.filename in ("docProps/core.xml", "docProps/app.xml"):
+                continue
+            zout.writestr(item, zin.read(item.filename))
+        zout.writestr("docProps/core.xml", core_xml.encode("utf-8"))
+        zout.writestr("docProps/app.xml", app_xml.encode("utf-8"))
+    shutil.move(tmp_path, xlsx_path)
 
 
 def cohens_kappa(y1, y2, labels=None):
@@ -274,10 +332,16 @@ def evaluate_consolidated_workbook(orig_pilot_ids: set):
     adj["Consensus_Route"] = ""
     adj["Consensus_Reason"] = ""
     adj["Consensus_Rationale"] = ""
-    with pd.ExcelWriter(OUT_DIR / "pilot_maybe_adjudication_queue.xlsx", engine="openpyxl") as writer:
+    queue_xlsx = OUT_DIR / "pilot_maybe_adjudication_queue.xlsx"
+    with pd.ExcelWriter(queue_xlsx, engine="openpyxl") as writer:
         adj.to_excel(writer, sheet_name="Maybe_Queue_56", index=False)
         theme_df.to_excel(writer, sheet_name="Boundary_Themes", index=False)
         strata_df.to_excel(writer, sheet_name="Stratum_Summary", index=False)
+    apply_m365_xlsx_metadata(
+        queue_xlsx,
+        title="PRISMA-ScR Pilot Maybe Adjudication Queue (56 Cases)",
+        sheet_names=["Maybe_Queue_56", "Boundary_Themes", "Stratum_Summary"],
+    )
 
     # Multi-database exclusivity audit on human-screened inclusions
     single_db_mask = ~df["Databases"].fillna("").str.contains(";")

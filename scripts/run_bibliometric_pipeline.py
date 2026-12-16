@@ -1,14 +1,14 @@
 """
-Reproducible PRISMA-ScR Bibliometric, Two-Tier PRISMA-Aligned SNAM (Watson et al., 2021),
-and Nodal Evidence & Gap Map Pipeline (Version 4.0).
+Reproducible PRISMA-ScR Bibliometric, 300-Record Pilot Screening Audit,
+Two-Tier PRISMA-Aligned SNAM (Watson et al., 2021), and Nodal Evidence & Gap Map Pipeline.
 
-Project: UCR Pry01-135-2026 — Futsal PRISMA-ScR Protocol & Scoping Review
+Project: UCR Pry01-135-2026 - Futsal PRISMA-ScR Protocol & Scoping Review
 
-Scope (v4.0):
-  Strictly aligned with PRISMA-ScR evidence synthesis. Replaces synthetic football-to-futsal
-  geometric simulations with empirical PRISMA-S corpus auditing (N = 3,125), Two-Tier
-  PRISMA-aligned SNAM (Watson et al., 2021), and a 7-stage / RQ1-RQ5 Evidence & Gap Map
-  plus reproducibility audit of the curated nodal anchor corpus (N = 23).
+Scope:
+  Strictly aligned with PRISMA-ScR evidence synthesis: empirical PRISMA-S corpus auditing
+  (N = 3,125), 300-record pilot/extended screening audit, Two-Tier PRISMA-aligned SNAM
+  (Watson et al., 2021), and a 7-stage / RQ1-RQ5 Evidence & Gap Map plus reproducibility
+  audit of the curated nodal anchor corpus (N = 23).
 
 Inputs:
   - data/screening_corpus_master_3125.csv  (reconciled from Mariana & Yoselin .xlsx workbooks)
@@ -32,6 +32,7 @@ Outputs (data/outputs/):
 Figures (figures/*.{png,pdf}):
   - fig_search_corpus_audit.{png,pdf}
   - fig_corpus_bibliometrics_3125.{png,pdf}
+  - fig_pilot_screening_300.{png,pdf}
   - fig_snam_stratified_networks.{png,pdf}
   - fig_fiedler_seriated_heatmap.{png,pdf}
   - fig_nodal_evidence_gap_matrix.{png,pdf}
@@ -72,6 +73,46 @@ plt.rcParams.update({
     "axes.spines.top": False,
     "axes.spines.right": False,
 })
+
+
+def save_clean_figure(fig, stem: str, title: str, author: str = "Eduardo") -> None:
+    """Export publication PNG & PDF figures with clean authorship metadata (no generator stamps)."""
+    png_path = FIG_DIR / f"{stem}.png"
+    pdf_path = FIG_DIR / f"{stem}.pdf"
+    fig.savefig(
+        png_path,
+        bbox_inches="tight",
+        metadata={"Software": None, "Author": author, "Title": title},
+    )
+    fig.savefig(
+        pdf_path,
+        bbox_inches="tight",
+        metadata={
+            "Author": author,
+            "Creator": author,
+            "Title": title,
+            "Subject": "PRISMA-ScR Futsal Video Analysis Scoping Review (UCR Pry01-135-2026)",
+        },
+    )
+    try:
+        from pypdf import PdfReader, PdfWriter
+        reader = PdfReader(str(pdf_path))
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        writer.add_metadata({
+            "/Author": author,
+            "/Creator": author,
+            "/Producer": author,
+            "/Title": title,
+            "/Subject": "PRISMA-ScR Futsal Video Analysis Scoping Review (UCR Pry01-135-2026)",
+        })
+        tmp_pdf = pdf_path.with_suffix(".pdf.tmp")
+        with open(tmp_pdf, "wb") as f_out:
+            writer.write(f_out)
+        tmp_pdf.replace(pdf_path)
+    except Exception:
+        pass
 
 # Transparent, auditable 15-node methodological dictionary mapped to PRISMA-ScR RQ1-RQ5
 METHOD_PATTERNS = {
@@ -264,8 +305,7 @@ def generate_search_corpus_figure(search_df: pd.DataFrame, master_df: pd.DataFra
     )
 
     plt.tight_layout()
-    fig.savefig(FIG_DIR / "fig_search_corpus_audit.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_search_corpus_audit.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_search_corpus_audit", "PRISMA-S Multi-Database Search Audit and Screening Progress")
     plt.close(fig)
 
 
@@ -386,8 +426,7 @@ def generate_pilot_screening_figure(master_df: pd.DataFrame):
             transform=ax3.transAxes, ha="center", va="top", fontsize=7.3, color="#333333", style="italic",
         )
 
-    fig.savefig(FIG_DIR / "fig_pilot_screening_300.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_pilot_screening_300.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_pilot_screening_300", "Empirical 300-Record Pilot and Extended Screening Analysis")
     plt.close(fig)
     return int(len(sub))
 
@@ -516,8 +555,7 @@ def analyze_full_3125_corpus(master_df: pd.DataFrame, inc_df: pd.DataFrame):
     cbar = fig.colorbar(sc, ax=ax3, fraction=0.022, pad=0.015)
     cbar.set_label("Annual Record Share (%)", fontsize=8.4)
 
-    fig.savefig(FIG_DIR / "fig_corpus_bibliometrics_3125.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_corpus_bibliometrics_3125.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_corpus_bibliometrics_3125", "Bibliometric Landscape of the 3,125-Record Candidate Corpus")
     plt.close(fig)
     return corpus_stats
 
@@ -724,8 +762,7 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
         fontsize=11.5, fontweight="bold", y=0.99,
     )
     plt.tight_layout(rect=[0, 0.04, 1, 0.94])
-    fig.savefig(FIG_DIR / "fig_snam_stratified_networks.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_snam_stratified_networks.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_snam_stratified_networks", "Tier-1 PRISMA-Aligned Stratified SNAM Networks")
     plt.close(fig)
 
     # Figure 7: Fiedler-Vector Seriated Matrix + Cross-Sport Centrality Ranks
@@ -787,8 +824,7 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
     cbar2.set_label("Centrality Rank (1 = Core Hub, 15 = Periphery)", fontsize=8.4)
 
     plt.tight_layout()
-    fig.savefig(FIG_DIR / "fig_fiedler_seriated_heatmap.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_fiedler_seriated_heatmap.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_fiedler_seriated_heatmap", "Fiedler Spectral Seriation and Cross-Sport Method Centrality")
     plt.close(fig)
 
     return sum_df, ser_labels, results
@@ -1077,8 +1113,7 @@ def build_nodal_evidence_gap_map(nodal_df: pd.DataFrame, method_mat_df: pd.DataF
     ax2.legend(loc="lower center", bbox_to_anchor=(0.48, -0.175), ncol=1, frameon=False, fontsize=8.0)
     ax2.grid(axis="x", linestyle="--", alpha=0.35)
 
-    fig.savefig(FIG_DIR / "fig_nodal_evidence_gap_matrix.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_nodal_evidence_gap_matrix.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_nodal_evidence_gap_matrix", "Seven-Stage Nodal Evidence and Gap Map")
     plt.close(fig)
 
     egm_stats = {
@@ -1215,8 +1250,7 @@ def analyze_nodal_corpus(nodal_df: pd.DataFrame, master_df: pd.DataFrame):
     ax3.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, -0.22), ncol=3, fontsize=8)
 
     plt.tight_layout()
-    fig.savefig(FIG_DIR / "fig_nodal_bibliometrics.png", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_nodal_bibliometrics.pdf", bbox_inches="tight")
+    save_clean_figure(fig, "fig_nodal_bibliometrics", "Nodal Corpus Bibliometrics, Recall Audit, and Transparency")
     plt.close(fig)
 
     return bib_summary, audit_df, n_in_pool
