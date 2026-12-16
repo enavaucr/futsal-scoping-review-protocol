@@ -24,7 +24,7 @@
 | 16 | Critical appraisal results | Present transparency/reproducibility audit | Section 4.5 & Fig. 9 (Reproducibility & 19/23 recall audit of $N=23$) | Done (Nodal) |
 | 17 | Results of individual sources | Present data charted from nodal anchor sources | Section 4.3 (Table 4, Table 5 candidate xG predictors) & `data/nodal_papers_corpus.csv` | Done (Nodal) |
 | 18 | Synthesis of results | Present Two-Tier SNAM, Fiedler seriation & Nodal Evidence–Gap Map | Section 4.4 (Fig. 6 Nodal Evidence–Gap Map) & Section 4.5 (Table 6, Fig. 7 Tier-1 SNAM on 3,125, Fig. 8 Fiedler seriation) | Done (Tier 1 + Nodal) |
-| 19 | Summary of evidence | Link results to review objectives & UCR project | Section 5.1 (UCR Pry01-135-2026 applied roadmap) & Section 5.2 (Systemic gaps) | Done |
-| 20 | Limitations | Discuss limitations (incl. 2,825 pending, single-column consensus $\kappa$, Tier-1 SNAM & non-extrapolation) | Section 5.3 (database scope, 2,825 remaining & pairwise $\kappa$ caveat, Tier-1 denominator asymmetry & no synthetic simulation) | Done |
+| 19 | Summary of evidence | Link results to review objectives & UCR project | Section 5 (Discussion — unified synthesis of systemic gaps & UCR Pry01-135-2026 roadmap) | Done |
+| 20 | Limitations | Discuss limitations (incl. 2,825 pending, single-column consensus $\kappa$, Tier-1 SNAM & non-extrapolation) | Section 5 (Discussion — final paragraph on database scope, 2,825 remaining & pairwise $\kappa$ caveat, Tier-1 denominator asymmetry & no synthetic simulation) | Done |
 | 21 | Conclusions | General interpretation & next operational steps | Section 6 (Conclusions) | Done |
 | 22 | Funding / COI | Acknowledgments & conflicts of interest | Acknowledgments (UCR Cluster, VI, Sede Occidente, Project Pry01-135-2026, UCR futsal teams), Author contributions & COI | Done |
