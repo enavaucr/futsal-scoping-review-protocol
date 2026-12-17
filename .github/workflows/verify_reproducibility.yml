@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "pip"
@@ -31,9 +31,11 @@ jobs:
           import pandas as pd
           master = pd.read_csv('data/screening_corpus_master_3125.csv')
           nodal = pd.read_csv('data/nodal_papers_corpus.csv')
-          decided = master['Consolidated_Decision'].notna().sum()
+          decided = int(master['Decision_Consolidated'].notna().sum())
+          non_pending = int((master['Consolidated_Status'] != 'Pending').sum())
           assert len(master) == 3125, f'Expected 3125 master rows, got {len(master)}'
           assert decided >= 300, f'Expected >=300 decided rows, got {decided}'
+          assert non_pending == decided, f'Status mismatch: {non_pending} vs {decided}'
           assert len(nodal) == 23, f'Expected 23 nodal papers, got {len(nodal)}'
           print(f'Data integrity verified: {len(master)} master rows ({decided} decided), {len(nodal)} nodal papers.')
           "
