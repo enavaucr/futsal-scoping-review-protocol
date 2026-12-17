@@ -82,11 +82,13 @@ def save_clean_figure(fig, stem: str, title: str, author: str = "Eduardo") -> No
     fig.savefig(
         png_path,
         bbox_inches="tight",
+        pad_inches=0.12,
         metadata={"Software": None, "Author": author, "Title": title},
     )
     fig.savefig(
         pdf_path,
         bbox_inches="tight",
+        pad_inches=0.12,
         metadata={
             "Author": author,
             "Creator": author,
@@ -238,7 +240,7 @@ def load_all_datasets():
 # 2. Figure 3: PRISMA-S Search Audit & Blinded Reviewer Allocation
 # ---------------------------------------------------------------------------
 def generate_search_corpus_figure(search_df: pd.DataFrame, master_df: pd.DataFrame):
-    fig, axes = plt.subplots(1, 2, figsize=(13.4, 4.9), gridspec_kw={"width_ratios": [1.18, 1.02]})
+    fig, axes = plt.subplots(1, 2, figsize=(14.0, 5.2), gridspec_kw={"width_ratios": [1.14, 1.06], "wspace": 0.40})
 
     ax = axes[0]
     dbs = ["Scopus", "Web of Science", "IEEE Xplore", "SPORTDiscus"]
@@ -268,8 +270,8 @@ def generate_search_corpus_figure(search_df: pd.DataFrame, master_df: pd.DataFra
     ax.grid(axis="y", linestyle="--", alpha=0.35)
 
     excl = {db: int((master_df["Databases"].fillna("").str.strip() == db).sum()) for db in dbs}
-    uniq_str = "Exclusive records in 3,125 screening pool:  " + " | ".join(f"{d}: {excl[d]}" for d in dbs)
-    ax.text(0.5, -0.17, uniq_str, transform=ax.transAxes, ha="center", fontsize=7.9, color="#333333", style="italic")
+    uniq_str = "Exclusive records in 3,125 screening pool:\n" + "  |  ".join(f"{d}: {excl[d]}" for d in dbs)
+    ax.text(0.5, -0.15, uniq_str, transform=ax.transAxes, ha="center", va="top", fontsize=7.6, color="#333333", style="italic", linespacing=1.3)
 
     ax2 = axes[1]
     screened_n = int(master_df["Consolidated_Status"].isin(["Include", "Exclude", "Maybe"]).sum()) if "Consolidated_Status" in master_df.columns else 0
@@ -299,12 +301,11 @@ def generate_search_corpus_figure(search_df: pd.DataFrame, master_df: pd.DataFra
     ax2.set_title("(b) Pre-Screening Funnel & Live Screening Progress (300 / 3,125)")
     ax2.grid(axis="x", linestyle="--", alpha=0.35)
     ax2.text(
-        0.5, -0.17,
-        f"Completed to date: {screened_n}/3,125 ({100.0*screened_n/3125:.1f}%) — 154 Include (68 FT-*, 86 ABS-other), 56 Maybe, 90 Exclude; {rem_pending:,} pending.",
-        transform=ax2.transAxes, ha="center", fontsize=7.6, color="#333333", style="italic",
+        0.5, -0.15,
+        f"Completed to date: {screened_n}/3,125 ({100.0*screened_n/3125:.1f}%): 154 Include (68 FT-*, 86 ABS-other),\n56 Maybe, 90 Exclude; {rem_pending:,} records pending.",
+        transform=ax2.transAxes, ha="center", va="top", fontsize=7.6, color="#333333", style="italic", linespacing=1.3,
     )
 
-    plt.tight_layout()
     save_clean_figure(fig, "fig_search_corpus_audit", "PRISMA-S Multi-Database Search Audit and Screening Progress")
     plt.close(fig)
 
@@ -329,7 +330,7 @@ def generate_pilot_screening_figure(master_df: pd.DataFrame):
         ),
     )
 
-    fig, axes = plt.subplots(1, 3, figsize=(16.4, 5.15), gridspec_kw={"width_ratios": [1.02, 1.12, 1.18], "wspace": 0.54})
+    fig, axes = plt.subplots(1, 3, figsize=(16.8, 5.25), gridspec_kw={"width_ratios": [1.02, 1.12, 1.22], "wspace": 0.58})
 
     # Panel A: Pilot 100 vs Extended 200 stability + exact route shares
     ax = axes[0]
@@ -401,7 +402,7 @@ def generate_pilot_screening_figure(master_df: pd.DataFrame):
             ("Excluded", "Excluded", "#c0392b"),
             ("Confirmed Include — Full-Text (FT-*)", "Include: All FT-*", "#1b4f72"),
             ("Maybe (Pending Adjudication)", "Maybe (Adjudicate)", "#f39c12"),
-            ("Confirmed Include — Futsal Full-Text (FT-futsal)", "  ↳ Futsal FT only", "#16a085"),
+            ("Confirmed Include — Futsal Full-Text (FT-futsal)", "Futsal FT (subset)", "#16a085"),
         ]
         y_p = np.arange(len(pick))[::-1]
         vals, errs, lbls, cols = [], [], [], []
@@ -417,7 +418,7 @@ def generate_pilot_screening_figure(master_df: pd.DataFrame):
         ax3.set_yticks(y_p)
         ax3.set_yticklabels(lbls, fontsize=8.0, fontweight="bold")
         ax3.set_xlabel("Projected Records in Full Pool (N = 3,125; 95% CI)")
-        ax3.set_xlim(0, 1380)
+        ax3.set_xlim(0, 1460)
         ax3.set_title("(c) Stratified Full-Corpus Projections\n(Option B Cuts Full-Text Load by 57%)", fontsize=9.5, pad=8)
         ax3.grid(axis="x", linestyle="--", alpha=0.35)
         ax3.text(
@@ -480,15 +481,15 @@ def analyze_full_3125_corpus(master_df: pd.DataFrame, inc_df: pd.DataFrame):
     with open(OUT_DIR / "corpus_3125_bibliometrics.json", "w", encoding="utf-8") as f:
         json.dump(corpus_stats, f, indent=2)
 
-    fig = plt.figure(figsize=(15.2, 9.0))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.02, 1.08], width_ratios=[1.12, 1.0], hspace=0.42, wspace=0.56)
+    fig = plt.figure(figsize=(15.4, 9.1))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.02, 1.08], width_ratios=[1.08, 1.04], hspace=0.44, wspace=0.48)
 
     ax1 = fig.add_subplot(gs[0, 0])
     years_plot = list(range(2010, 2027))
     s_order = ["Futsal", "Indoor_Court", "Football", "Other_Multi"]
     s_labels = [
         f"Futsal (n={strata_counts.get('Futsal', 0)})",
-        f"Indoor Court — BB/HB/VB (n={strata_counts.get('Indoor_Court', 0)})",
+        f"Indoor Court (BB/HB/VB; n={strata_counts.get('Indoor_Court', 0)})",
         f"Association Football (n={strata_counts.get('Football', 0)})",
         f"Other / Generic CV (n={strata_counts.get('Other_Multi', 0)})",
     ]
@@ -509,12 +510,24 @@ def analyze_full_3125_corpus(master_df: pd.DataFrame, inc_df: pd.DataFrame):
 
     ax2 = fig.add_subplot(gs[0, 1])
     top10 = top_venues.head(10).iloc[::-1].copy()
-    short_v = [v if len(v) <= 34 else v[:31] + "..." for v in top10["Venue"]]
+    venue_clean_map = {
+        "Revista Brasileira de Futsal e Futebol": "Rev. Bras. Futsal e Futebol",
+        "International Journal of Performance Analysis in Sport": "Int. J. Perform. Anal. Sport",
+        "Lecture Notes in Computer Science (including subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics)": "Lecture Notes in Comput. Sci.",
+        "Scientific Reports": "Scientific Reports",
+        "IEEE Access": "IEEE Access",
+        "IEEE Computer Society Conference on Computer Vision and Pattern Recognition Workshops": "IEEE CVPR Workshops",
+        "Communications in Computer and Information Science": "Commun. Comput. Inf. Sci.",
+        "Proceedings of SPIE - The International Society for Optical Engineering": "Proceedings of SPIE",
+        "Frontiers in Psychology": "Frontiers in Psychology",
+        "Multimedia Tools and Applications": "Multimedia Tools and Appl.",
+    }
+    short_v = [venue_clean_map.get(v, v if len(v) <= 32 else v[:29] + "...") for v in top10["Venue"]]
     bars = ax2.barh(np.arange(len(top10)), top10["Records"].values, color="#2874a6", height=0.66, edgecolor="white")
     for b, val in zip(bars, top10["Records"].values):
         ax2.text(val + 2, b.get_y() + b.get_height() / 2, f"{val}", va="center", ha="left", fontsize=8.0, fontweight="bold")
     ax2.set_yticks(np.arange(len(top10)))
-    ax2.set_yticklabels(short_v, fontsize=7.8)
+    ax2.set_yticklabels(short_v, fontsize=8.0)
     ax2.set_xlabel("Unique Records in Pool")
     ax2.set_xlim(0, top10["Records"].max() * 1.16)
     ax2.set_title("(b) Top 10 Publication Venues (Case-Normalized)")
@@ -686,7 +699,7 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
     cent_all_df.to_csv(OUT_DIR / "snam_3125_centrality_by_sport.csv", index=False)
 
     # Figure 6: 3-Panel Stratified Strong-Tie SNAM Networks
-    fig, axes = plt.subplots(1, 3, figsize=(16.5, 6.1))
+    fig, axes = plt.subplots(1, 3, figsize=(17.6, 6.45), gridspec_kw={"wspace": 0.14})
     vision_nodes = [m for m in method_cols if METHOD_PATTERNS[m][1] == "Vision_CV"]
     tactic_nodes = [m for m in method_cols if METHOD_PATTERNS[m][1] == "Tactics_Analytics"]
     ordered_ring = vision_nodes + tactic_nodes
@@ -745,13 +758,13 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
                 ha=ha, va=va, color="#1a1a1a",
             )
 
-        ax.set_xlim(-1.82, 1.82)
-        ax.set_ylim(-1.55, 1.55)
+        ax.set_xlim(-1.95, 1.95)
+        ax.set_ylim(-1.62, 1.62)
         ax.set_aspect("equal")
         ax.axis("off")
         ax.set_title(
             title_tpl.format(sd=row_s["strong_tie_density"], cv=row_s["cv_track_calib_pct"], xg=row_s["xg_action_val_pct"]),
-            fontsize=9.6, fontweight="bold", pad=8,
+            fontsize=9.6, fontweight="bold", pad=14,
         )
 
     leg_cv = patches.Patch(color="#1f618d", label="Computer Vision, Tracking & Perception (7 nodes)")
@@ -759,9 +772,9 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
     fig.legend(handles=[leg_cv, leg_an], loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=True, facecolor="white", fontsize=9.0)
     fig.suptitle(
         "Pre-Screening PRISMA-ScR Candidate-Corpus SNAM Topology Across Sport Strata (N = 3,125; Edges ≥ 1% Stratum Co-Occurrence)",
-        fontsize=11.5, fontweight="bold", y=0.99,
+        fontsize=11.5, fontweight="bold", y=0.985,
     )
-    plt.tight_layout(rect=[0, 0.04, 1, 0.94])
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.84, bottom=0.08, wspace=0.14)
     save_clean_figure(fig, "fig_snam_stratified_networks", "Tier-1 PRISMA-Aligned Stratified SNAM Networks")
     plt.close(fig)
 
@@ -775,7 +788,7 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
     sim_ser = sim_mat[np.ix_(ser_order, ser_order)]
     ser_labels = [method_cols[i] for i in ser_order]
 
-    fig, axes = plt.subplots(1, 2, figsize=(14.6, 6.2), gridspec_kw={"width_ratios": [1.12, 1.05]})
+    fig, axes = plt.subplots(1, 2, figsize=(15.4, 6.4), gridspec_kw={"width_ratios": [1.12, 1.05], "wspace": 0.50})
 
     ax = axes[0]
     im = ax.imshow(sim_ser, cmap="RdYlBu_r", vmin=0.0, vmax=1.0, aspect="auto")
@@ -823,7 +836,6 @@ def run_prisma_aligned_snam(inc_df: pd.DataFrame):
     cbar2 = fig.colorbar(im2, ax=ax2, fraction=0.046, pad=0.04)
     cbar2.set_label("Centrality Rank (1 = Core Hub, 15 = Periphery)", fontsize=8.4)
 
-    plt.tight_layout()
     save_clean_figure(fig, "fig_fiedler_seriated_heatmap", "Fiedler Spectral Seriation and Cross-Sport Method Centrality")
     plt.close(fig)
 
@@ -955,7 +967,7 @@ def build_nodal_evidence_gap_map(nodal_df: pd.DataFrame, method_mat_df: pd.DataF
     cov_df.to_csv(OUT_DIR / "nodal_rq_coverage_summary.csv", index=False)
 
     # --- Build Publication-Ready 2-Panel Evidence & Gap Map Figure ---
-    fig, axes = plt.subplots(1, 2, figsize=(15.4, 7.6), gridspec_kw={"width_ratios": [1.28, 1.0], "wspace": 0.44})
+    fig, axes = plt.subplots(1, 2, figsize=(15.8, 7.7), gridspec_kw={"width_ratios": [1.26, 1.02], "wspace": 0.48})
 
     # Panel A: 23 x 7 Nodal Paper x Pipeline Stage Evidence Matrix
     ax = axes[0]
@@ -1094,7 +1106,7 @@ def build_nodal_evidence_gap_map(nodal_df: pd.DataFrame, method_mat_df: pd.DataF
         if tv >= 1:
             ax2.text(fv + tv / 2, yi, f"{int(tv)}", va="center", ha="center", color="white", fontsize=7.8, fontweight="bold")
         if tot == 0:
-            ax2.text(0.35, yi, "0 / 23  (Absolute gap!)", va="center", ha="left", color="#c0392b", fontsize=8.0, fontweight="bold")
+            ax2.text(0.35, yi, "0/23  (Complete gap)", va="center", ha="left", color="#c0392b", fontsize=8.0, fontweight="bold")
         elif int(fv) == 0:
             ax2.text(tot + 0.35, yi, f"{tot}/23  (0 in futsal)", va="center", ha="left", color="#922b21", fontsize=7.8, fontweight="bold")
         else:
@@ -1190,7 +1202,7 @@ def analyze_nodal_corpus(nodal_df: pd.DataFrame, master_df: pd.DataFrame):
     ])
     bib_summary.to_csv(OUT_DIR / "nodal_bibliometric_summary.csv", index=False)
 
-    fig, axes = plt.subplots(1, 3, figsize=(14.6, 4.6), gridspec_kw={"width_ratios": [1.12, 0.96, 1.22]})
+    fig, axes = plt.subplots(1, 3, figsize=(15.2, 4.75), gridspec_kw={"width_ratios": [1.10, 0.96, 1.24], "wspace": 0.40})
 
     ax = axes[0]
     years = list(range(int(nodal_df["year"].min()), int(nodal_df["year"].max()) + 1))
@@ -1235,12 +1247,12 @@ def analyze_nodal_corpus(nodal_df: pd.DataFrame, master_df: pd.DataFrame):
     ax3.barh(y_idx, no_pct, left=yes_pct + part_pct, color="#c0392b", label="No", height=0.58, edgecolor="white")
     for idx_i, (y_p, p_p, n_p, app_n) in enumerate(zip(yes_pct, part_pct, no_pct, audit_df["applicable_n"].values)):
         yi = y_idx[idx_i]
-        if y_p >= 12:
-            ax3.text(y_p / 2, yi, f"{y_p:.0f}%", va="center", ha="center", color="white", fontsize=8, fontweight="bold")
-        if p_p >= 12:
-            ax3.text(y_p + p_p / 2, yi, f"{p_p:.0f}%", va="center", ha="center", color="white", fontsize=8, fontweight="bold")
-        if n_p >= 12:
-            ax3.text(y_p + p_p + n_p / 2, yi, f"{n_p:.0f}%", va="center", ha="center", color="white", fontsize=8, fontweight="bold")
+        if y_p >= 9:
+            ax3.text(y_p / 2, yi, f"{y_p:.0f}%", va="center", ha="center", color="white", fontsize=7.8, fontweight="bold")
+        if p_p >= 9:
+            ax3.text(y_p + p_p / 2, yi, f"{p_p:.0f}%", va="center", ha="center", color="white", fontsize=7.8, fontweight="bold")
+        if n_p >= 9:
+            ax3.text(y_p + p_p + n_p / 2, yi, f"{n_p:.0f}%", va="center", ha="center", color="white", fontsize=7.8, fontweight="bold")
         ax3.text(102, yi, f"n={app_n}", va="center", ha="left", fontsize=7.5, color="#444444")
     ax3.set_yticks(y_idx)
     ax3.set_yticklabels(audit_df["indicator"].values, fontsize=8.2)
@@ -1249,7 +1261,6 @@ def analyze_nodal_corpus(nodal_df: pd.DataFrame, master_df: pd.DataFrame):
     ax3.set_title("(c) Reproducibility & Transparency Audit")
     ax3.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.45, -0.22), ncol=3, fontsize=8)
 
-    plt.tight_layout()
     save_clean_figure(fig, "fig_nodal_bibliometrics", "Nodal Corpus Bibliometrics, Recall Audit, and Transparency")
     plt.close(fig)
 

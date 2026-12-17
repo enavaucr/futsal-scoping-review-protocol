@@ -1,10 +1,11 @@
-% appendix_search_strings_v3.tex (2026-11-12). Needs \usepackage{listings}. Generated from the tested strings.
-\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true, frame=none, xleftmargin=0pt,
+% Verbatim PRISMA-S search strings (English)
+\providecommand{\queryblock}[1]{\par\needspace{4\baselineskip}\vspace{3.5pt}\noindent{\footnotesize\bfseries\color{navy}#1}\par\nopagebreak\vspace{1pt}}
+\lstset{basicstyle=\ttfamily\fontsize{6.6}{7.7}\selectfont, breaklines=true, breakatwhitespace=false, columns=fullflexible, keepspaces=true, frame=single, framerule=0.4pt, rulecolor=\color{rulegray}, backgroundcolor=\color{tint!45}, xleftmargin=3pt, xrightmargin=3pt, aboveskip=1.5pt, belowskip=3.5pt,
   literate={á}{{\'a}}1 {ã}{{\~a}}1 {ç}{{\c{c}}}1 {é}{{\'e}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1}
 \section*{Appendix A. Search strings}
 \addcontentsline{toc}{section}{Appendix A. Search strings}
-\subsection*{A.1 Scopus (advanced document search; searched 12/11/2026, re-run and exported 17/11/2026)}
-\paragraph{Block A}
+\needspace{8\baselineskip}\subsection*{A.1 Scopus (advanced document search; searched 12/11/2026, re-run and exported 17/11/2026)}
+\queryblock{Block A}
 \begin{lstlisting}
 ((TITLE-ABS-KEY(futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR
 "fútbol de salón" OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")
@@ -34,7 +35,7 @@ OR camera* OR homograph* OR "local positioning" OR "expected goal*" OR xg OR "ma
 portero* OR "guarda-redes")))) AND PUBYEAR > 2009 AND PUBYEAR < 2027 AND LANGUAGE(english OR spanish OR
 portuguese) AND DOCTYPE(ar OR cp OR re)
 \end{lstlisting}
-\paragraph{Block B}
+\queryblock{Block B}
 \begin{lstlisting}
 ((TITLE-ABS-KEY(basketball OR handball OR "indoor sport*" OR "indoor team sport*") AND
 (TITLE-ABS-KEY("computer vision" OR "object detection" OR "player detection" OR "ball detection" OR "player
@@ -49,7 +50,7 @@ camera*))) AND NOT (TITLE-ABS(neurotracker OR "3D-MOT" OR "3D multiple object tr
 "physical education" OR "PE class*" OR classroom OR curriculum)))) AND PUBYEAR > 2009 AND PUBYEAR < 2027 AND
 LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
 \end{lstlisting}
-\paragraph{Block C}
+\queryblock{Block C}
 \begin{lstlisting}
 ((TITLE(football* OR soccer) AND (TITLE-ABS-KEY("computer vision" OR "object detection" OR "player detection"
 OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object
@@ -66,7 +67,7 @@ game*" OR esport* OR "e-sport*" OR neurotracker OR "3D-MOT" OR "3D multiple obje
 "physical education" OR "PE class*" OR classroom OR curriculum)))) AND PUBYEAR > 2009 AND PUBYEAR < 2027 AND
 LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
 \end{lstlisting}
-\paragraph{Block D}
+\queryblock{Block D}
 \begin{lstlisting}
 ((TITLE-ABS-KEY(football* OR soccer OR futsal) AND (TITLE-ABS-KEY("expected goal*" OR xg OR "expected assist*"
 OR "expected threat" OR "possession value*" OR "action value*" OR vaep OR "goal probabilit*" OR "scoring
@@ -77,7 +78,7 @@ TITLE-ABS-KEY(predict* OR model* OR probabilit* OR "machine learning" OR expecte
 TITLE-ABS("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*"))) AND
 PUBYEAR > 2009 AND PUBYEAR < 2027 AND LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
 \end{lstlisting}
-\paragraph{Final query}
+\queryblock{Final query}
 \begin{lstlisting}
 ((TITLE-ABS-KEY(futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR
 "fútbol de salón" OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")
@@ -136,8 +137,8 @@ opportunit*") AND TITLE-ABS-KEY(predict* OR model* OR probabilit* OR "machine le
 TITLE-ABS("national football league" OR nfl OR helmet* OR "video game*" OR esport* OR "e-sport*"))) AND
 PUBYEAR > 2009 AND PUBYEAR < 2027 AND LANGUAGE(english OR spanish OR portuguese) AND DOCTYPE(ar OR cp OR re)
 \end{lstlisting}
-\subsection*{A.2 Web of Science Core Collection (advanced search; editions: All; searched 12/11/2026)}
-\paragraph{\#1 Block A}
+\needspace{8\baselineskip}\subsection*{A.2 Web of Science Core Collection (advanced search; editions: All; searched 12/11/2026)}
+\queryblock{\#1 Block A}
 \begin{lstlisting}
 (TS=(futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón"
 OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side") AND (TS=("match
@@ -167,7 +168,7 @@ OR camera* OR homograph* OR "local positioning" OR "expected goal*" OR xg OR "ma
 portero* OR "guarda-redes"))) AND PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR
 "Proceedings Paper" OR Review OR "Early Access")
 \end{lstlisting}
-\paragraph{\#2 Block B}
+\queryblock{\#2 Block B}
 \begin{lstlisting}
 ((TS=(basketball OR handball OR "indoor sport*" OR "indoor team sport*") AND (TS=("computer vision" OR "object
 detection" OR "player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object
@@ -183,7 +184,7 @@ TI=(retracted OR teaching OR "physical education" OR "PE class*" OR classroom OR
 PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR "Proceedings Paper" OR Review OR
 "Early Access")
 \end{lstlisting}
-\paragraph{\#3 Block C}
+\queryblock{\#3 Block C}
 \begin{lstlisting}
 ((TI=(football* OR soccer) AND (TS=("computer vision" OR "object detection" OR "player detection" OR "ball
 detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR
@@ -203,7 +204,7 @@ tracking abilit*" OR "tracking speed") OR TI=(retracted OR teaching OR "physical
 classroom OR curriculum))) AND PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR
 "Proceedings Paper" OR Review OR "Early Access")
 \end{lstlisting}
-\paragraph{\#4 Block D}
+\queryblock{\#4 Block D}
 \begin{lstlisting}
 ((TS=(football* OR soccer OR futsal) AND (TS=("expected goal*" OR xg OR "expected assist*" OR "expected
 threat" OR "possession value*" OR "action value*" OR vaep OR "goal probabilit*" OR "scoring probabilit*" OR
@@ -215,16 +216,16 @@ esport* OR "e-sport*") OR AB=("national football league" OR nfl OR helmet* OR "v
 "e-sport*"))) AND PY=(2010-2026) AND LA=(English OR Spanish OR Portuguese) AND DT=(Article OR "Proceedings
 Paper" OR Review OR "Early Access")
 \end{lstlisting}
-\paragraph{\#5 Final}
+\queryblock{\#5 Final}
 \begin{lstlisting}
 #1 OR #2 OR #3 OR #4
 \end{lstlisting}
-\subsection*{A.3 IEEE Xplore (command search; each block run separately; 2010--2026; searched 12/11/2026)}
-\paragraph{Block A}
+\needspace{8\baselineskip}\subsection*{A.3 IEEE Xplore (command search; each block run separately; 2010--2026; searched 12/11/2026)}
+\queryblock{Block A}
 \begin{lstlisting}
 (futsal OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side")
 \end{lstlisting}
-\paragraph{Block B}
+\queryblock{Block B}
 \begin{lstlisting}
 (("Document Title":basketball OR "Abstract":basketball OR "Index Terms":basketball OR "Document
 Title":handball OR "Abstract":handball OR "Index Terms":handball OR "Document Title":"indoor sports" OR
@@ -238,7 +239,7 @@ learning" OR "artificial intelligence" OR "neural network" OR "neural networks" 
 transformer OR transformers) AND (video* OR footage OR broadcast OR camera*)))) NOT ("remote sensing" OR
 satellite OR "aerial images" OR "aerial imagery")
 \end{lstlisting}
-\paragraph{Block C}
+\queryblock{Block C}
 \begin{lstlisting}
 (("Document Title":football OR "Document Title":soccer) AND (("computer vision" OR "object detection" OR
 "player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR
@@ -253,7 +254,7 @@ OR "american football" OR "australian football" OR rugby OR "national football l
 "video game" OR esports OR "remote sensing" OR "Document Title":teaching OR "Document Title":"physical
 education")
 \end{lstlisting}
-\paragraph{Block D}
+\queryblock{Block D}
 \begin{lstlisting}
 (("expected goals" OR xG OR "expected assists" OR "expected threat" OR "possession value" OR "action value" OR
 "action values" OR "valuing actions" OR VAEP OR "goal probability" OR "scoring probability" OR "shot
@@ -262,8 +263,8 @@ probability" OR "shot quality" OR (("goal-scoring opportunities" OR "goal scorin
 "Document Title":soccer OR "Abstract":soccer OR "Index Terms":soccer OR "Abstract":futsal OR "Document
 Title":futsal)) NOT ("national football league" OR NFL OR helmet OR "video game" OR esports)
 \end{lstlisting}
-\subsection*{A.4 EBSCO/SPORTDiscus with Full Text (Boolean/phrase mode; expanders off; each block run separately; searched 12/11/2026, re-run and exported 17/11/2026)}
-\paragraph{Block A}
+\needspace{8\baselineskip}\subsection*{A.4 EBSCO/SPORTDiscus with Full Text (Boolean/phrase mode; expanders off; each block run separately; searched 12/11/2026, re-run and exported 17/11/2026)}
+\queryblock{Block A}
 \begin{lstlisting}
 (TI (futsal OR "futebol de salão" OR "futebol de salao" OR "fútbol sala" OR "futbol sala" OR "fútbol de salón"
 OR "futbol de salon" OR "indoor soccer" OR "indoor football" OR "five-a-side" OR "5-a-side") OR AB (futsal OR
@@ -298,7 +299,7 @@ running" OR "activity profile*" OR "worst-case scenario*" OR "locomotor demand*"
 "external load") OR TI (goalkeeper* OR goleiro* OR goleira* OR portero* OR "guarda-redes")) AND DT
 20100101-20261231 AND LA (English OR Spanish OR Portuguese)
 \end{lstlisting}
-\paragraph{Block B}
+\queryblock{Block B}
 \begin{lstlisting}
 (((basketball OR handball OR "indoor sport*" OR "indoor team sport*") AND (("computer vision" OR "object
 detection" OR "player detection" OR "ball detection" OR "player tracking" OR "ball tracking" OR "multi-object
@@ -313,7 +314,7 @@ footage OR broadcast* OR camera*)))) NOT (TI (neurotracker OR "3D-MOT" OR "3D mu
 TI (retracted OR teaching OR "physical education" OR "PE class*" OR classroom OR curriculum))) AND DT
 20100101-20261231 AND LA (English OR Spanish OR Portuguese)
 \end{lstlisting}
-\paragraph{Block C}
+\queryblock{Block C}
 \begin{lstlisting}
 ((TI (football* OR soccer) AND (("computer vision" OR "object detection" OR "player detection" OR "ball
 detection" OR "player tracking" OR "ball tracking" OR "multi-object tracking" OR "multiple object tracking" OR
@@ -332,7 +333,7 @@ neurotracker OR "3D-MOT" OR "3D multiple object tracking" OR "perceptual-cogniti
 abilit*" OR "tracking speed") OR TI (retracted OR teaching OR "physical education" OR "PE class*" OR classroom
 OR curriculum))) AND DT 20100101-20261231 AND LA (English OR Spanish OR Portuguese)
 \end{lstlisting}
-\paragraph{Block D}
+\queryblock{Block D}
 \begin{lstlisting}
 (((football* OR soccer OR futsal) AND (("expected goal*" OR xg OR "expected assist*" OR "expected threat" OR
 "possession value*" OR "action value*" OR vaep OR "goal probabilit*" OR "scoring probabilit*" OR "shot
